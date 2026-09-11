@@ -1,0 +1,10 @@
+{
+  "name": "standard-bearer-academy",
+  "version": "1.0.0",
+  "private": true,
+  "description": "npm command wrappers for the Python/Flask application; build validates Python syntax without creating a frontend bundle.",
+  "scripts": {
+    "build": "python -m compileall -q app.py main.py content_loader.py db.py roles",
+    "start": "python app.py"
+  }
+}
