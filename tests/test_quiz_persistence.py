@@ -120,6 +120,39 @@ class QuizPersistenceTest(IsolatedPostgresTest):
     def test_committed_submission_visible_on_new_connection(self):
         self.submit_and_read()
 
+    def test_quiz_history_filters_by_student_grade_and_subject(self):
+        with closing(db.get_db()) as conn, conn, conn.cursor() as cur:
+            cur.execute("""
+                INSERT INTO students (id, username)
+                VALUES (2, 'history_a'), (3, 'history_b')
+            """)
+        # Distinct scores identify attempts, including retakes of the same quiz.
+        for student, grade, subject, score in [
+            (2, 'grade1', 'math', 1),
+            (2, 'grade1', 'math', 2),
+            (2, 'grade1', 'science', 3),
+            (2, 'grade2', 'math', 4),
+            (3, 'grade1', 'math', 5),
+            (3, 'grade2', 'science', 6),
+        ]:
+            db.record_quiz_score(student, grade, subject, 'quiz1', score, 10, score * 10)
+
+        for student, filters, scores in [
+            (2, {}, [1, 2, 3, 4]),
+            (2, {'grade': 'grade1'}, [1, 2, 3]),
+            (2, {'subject': 'math'}, [1, 2, 4]),
+            (2, {'grade': 'grade1', 'subject': 'math'}, [1, 2]),
+            (2, {'grade': 'grade2', 'subject': 'science'}, []),
+            (3, {}, [5, 6]),
+            (3, {'grade': 'grade1', 'subject': 'math'}, [5]),
+        ]:
+            with self.subTest(student=student, **filters):
+                history = db.get_quiz_history(student, **filters)
+                self.assertCountEqual(
+                    [(row['student_id'], row['score']) for row in history],
+                    [(student, score) for score in scores],
+                )
+
     def test_invalid_answers_leave_history_unchanged(self):
         quiz_id = load_course('grade1', 'math')['quiz_id']
         course = dict(grade='grade1', subject='math', quiz_id=quiz_id)
