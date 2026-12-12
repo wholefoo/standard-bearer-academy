@@ -11,6 +11,17 @@ from flask import template_rendered
 from content_loader import get_available_courses, load_course, load_lesson
 
 
+class CourseCards(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.paths = []
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if tag == "a" and "subject-card" in (attributes.get("class") or "").split():
+            self.paths.append(attributes.get("href") or "")
+
+
 class LessonLinks(HTMLParser):
     def __init__(self, response):
         super().__init__()
@@ -42,6 +53,30 @@ class LessonLinkTest(unittest.TestCase):
     def assert_unique(self, urls, source):
         duplicates = [url for url, count in Counter(urls).items() if count > 1]
         self.assertFalse(duplicates, f"Duplicate URLs in {source}: {duplicates}")
+
+    def test_grade_course_cards(self):
+        from app import GRADE_LEVELS
+
+        courses = get_available_courses()
+        self.assertTrue(courses, "No courses discovered")
+        grades = set(GRADE_LEVELS) | {course["grade"] for course in courses}
+        for grade in sorted(grades):
+            page = f"/grade/{grade}"
+            with self.subTest(page=page):
+                expected = {
+                    f"/course/{grade}/{course['subject']}"
+                    for course in courses if course["grade"] == grade
+                }
+                cards = CourseCards()
+                cards.feed(self.get_page(page).get_data(as_text=True))
+                cards.close()
+                counts = Counter(cards.paths)
+                missing = sorted(expected - counts.keys())
+                duplicates = sorted(path for path, n in counts.items() if n > 1)
+                unexpected = sorted(counts.keys() - expected)
+                if missing or duplicates or unexpected:
+                    self.fail(f"{page}: missing={missing}, duplicates={duplicates}, "
+                              f"wrong-grade or unexpected={unexpected}")
 
     def test_catalog_lesson_links(self):
         courses = get_available_courses()
