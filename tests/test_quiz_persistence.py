@@ -93,6 +93,32 @@ class StudentIdTest(IsolatedPostgresTest):
                                  ['default', 'first', 'second'])
 
 
+class RestartPersistenceTest(IsolatedPostgresTest):
+    def read_records(self):
+        with closing(db.get_db()) as conn, conn.cursor() as cur:
+            cur.execute("SELECT * FROM completed_lessons ORDER BY id")
+            lessons = cur.fetchall()
+            cur.execute("SELECT * FROM quiz_scores ORDER BY id")
+            return lessons, cur.fetchall()
+
+    def test_reinitialization_preserves_lessons_and_quiz_retakes(self):
+        db.init_db()
+        for lesson in ('lesson1', 'lesson2'):
+            db.record_completed_lesson(1, 'grade1', 'math', lesson, unit='unit1')
+        for score, answers in [(1, {'1': 0, '2': 0}), (2, {'1': 0, '2': 1})]:
+            db.record_quiz_score(1, 'grade1', 'math', 'quiz1', score, 2, score * 50,
+                                 answers=answers, unit='unit1')
+
+        lessons, attempts = self.read_records()
+        self.assertEqual([row['lesson_id'] for row in lessons], ['lesson1', 'lesson2'])
+        self.assertEqual([row['score'] for row in attempts], [1, 2])
+
+        # init_db logs setup errors instead of propagating them.
+        with self.assertNoLogs(db.logger, level='WARNING'):
+            db.init_db()
+        self.assertEqual(self.read_records(), (lessons, attempts))
+
+
 class QuizPersistenceTest(IsolatedPostgresTest):
     @classmethod
     def setUpClass(cls):
