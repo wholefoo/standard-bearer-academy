@@ -15,6 +15,14 @@ const grade = {
 };
 
 const stalled = () => new Promise(() => {});
+test('quiz results are a labelled region outside the regular tab order', () => {
+    const summary = html.match(/<div[^>]*id="resultsBox"[^>]*>/)[0];
+    assert.match(summary, /role="region"/);
+    assert.match(summary, /aria-label="Quiz results"/);
+    assert.match(summary, /tabindex="-1"/);
+    assert.match(html, /id="saveWarning"[^>]*>\s*<strong>Your score was not saved\.<\/strong> Write it down/);
+});
+
 for (const [scenario, failure] of Object.entries({
     'grading never responds': stalled,
     'connection lost': () => Promise.reject(new TypeError('offline')),
@@ -26,6 +34,17 @@ for (const [scenario, failure] of Object.entries({
         t.mock.timers.enable({apis: ['setTimeout']});
         const element = () => ({style: {}, classList: new Set(), scrollIntoView() {}});
         const nodes = Object.fromEntries([...html.matchAll(/ id="(\w+)"/g)].map(m => [m[1], element()]));
+        const focused = [];
+        nodes.resultsBox.setAttribute = function(name, value) { this[name] = value; };
+        nodes.resultsBox.focus = function() {
+            focused.push({
+                visible: this.classList.has('show'),
+                description: this['aria-describedby'],
+                score: nodes.scoreDisplay.textContent,
+                fraction: nodes.scoreFraction.textContent,
+                warningHidden: nodes.saveWarning.hidden,
+            });
+        };
         const button = nodes.submitQuiz;
         button.addEventListener = nodes.nextUnanswered.addEventListener = function(event, handler) {
             this[event] = handler;
@@ -67,7 +86,7 @@ for (const [scenario, failure] of Object.entries({
                 requests.push(JSON.parse(options.body));
                 if (requests.length === 1) return failure();
                 if (requests.length === 2) return delayedGrade.promise;
-                return Response.json(grade);
+                return Response.json({...grade, saved: false});
             },
         };
         vm.runInNewContext(script, {...page});
@@ -93,6 +112,7 @@ for (const [scenario, failure] of Object.entries({
         assert.deepEqual(checked(), requests[0].answers);
 
         const pending = button.click();
+        assert.deepEqual(focused, []);
         assert.ok(radios.every(input => input.disabled));
         groups[1][1].click();
         groups[2][0].click();
@@ -109,13 +129,20 @@ for (const [scenario, failure] of Object.entries({
         assert.equal(nodes.submissionError.hidden, true);
         assert.equal(button.style.display, 'none');
         assert.ok(nodes.resultsBox.classList.has('show'));
-        assert.equal(nodes.scoreDisplay.textContent, '100%');
+        const savedSummary = {
+            visible: true, description: 'scoreDisplay scoreFraction',
+            score: '100%', fraction: '2 out of 2 correct', warningHidden: true,
+        };
+        assert.deepEqual(focused, [savedSummary]);
 
         // Try Again loads the same template in a fresh document.
         assert.match(html, /href="\/quiz\/{{ grade }}\/{{ subject }}"[^>]*>Try Again/);
         button.disabled = false;
         vm.runInNewContext(script, {...page});
         await button.click();
+        assert.deepEqual(focused, [savedSummary, {
+            ...savedSummary, description: 'scoreDisplay scoreFraction saveWarning', warningHidden: false,
+        }]);
         assert.deepEqual(requests[2].answers, requests[0].answers);
         assert.notEqual(requests[2].attempt_id, requests[0].attempt_id);
     });

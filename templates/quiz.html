@@ -69,7 +69,7 @@
             <button class="btn btn-primary" id="submitQuiz" style="font-size: 18px; padding: 16px 48px;">Submit Quiz</button>
         </div>
 
-        <div class="results-box" id="resultsBox">
+        <div class="results-box" id="resultsBox" role="region" aria-label="Quiz results" tabindex="-1">
             <div class="score" id="scoreDisplay"></div>
             <div class="score-label" id="scoreFraction"></div>
             <p class="save-warning" id="saveWarning" role="alert" hidden>
@@ -231,9 +231,15 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
             message = 'Keep studying! Go through each lesson again and you will do better next time.';
         }
         document.getElementById('scoreMessage').textContent = message;
-        document.getElementById('resultsBox').classList.add('show');
-        document.getElementById('saveWarning').hidden = data.saved !== false;
-        document.getElementById('resultsBox').scrollIntoView({ behavior: 'smooth' });
+        const summary = document.getElementById('resultsBox');
+        const warning = document.getElementById('saveWarning');
+        warning.hidden = data.saved !== false;
+        // Hidden elements referenced by aria-describedby can still be read aloud.
+        summary.setAttribute('aria-describedby', warning.hidden
+            ? 'scoreDisplay scoreFraction' : 'scoreDisplay scoreFraction saveWarning');
+        summary.classList.add('show');
+        summary.focus({preventScroll: true});
+        summary.scrollIntoView({ behavior: 'smooth' });
     }, () => {
         for (const choice of choices) choice.disabled = false;
         this.disabled = false;
