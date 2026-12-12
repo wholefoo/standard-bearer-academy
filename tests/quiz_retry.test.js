@@ -32,10 +32,15 @@ for (const [scenario, failure] of Object.entries({
                 if (input.checked) selections[`input[name="q${id}"]:checked`] = input;
                 return {...element(), querySelector: () => input};
             });
-            cards[`[data-question-id="${id}"]`] = {querySelectorAll: () => options};
+            cards[`[data-question-id="${id}"]`] = {
+                dataset: {questionId: String(id)},
+                querySelector: () => selections[`input[name="q${id}"]:checked`],
+                querySelectorAll: () => options,
+            };
             nodes[`explanation-${id}`] = element();
         }
-        nodes.quizForm.querySelector = selector => selections[selector]?.checked && selections[selector];
+        nodes.quizForm.querySelectorAll = () => Object.values(cards);
+        nodes.quizForm.addEventListener = () => {};
         const requests = [];
         vm.runInNewContext(script, {
             document: {getElementById: id => nodes[id], querySelector: selector => cards[selector]},
@@ -64,3 +69,58 @@ for (const [scenario, failure] of Object.entries({
         assert.equal(nodes.scoreDisplay.textContent, '100%');
     });
 }
+
+test('incomplete attempts focus the first gap without grading or changing answers', () => {
+    const focus = [], scroll = [], requests = [];
+    const cards = [1, 2, 3, 4].map(id => {
+        const reminder = {hidden: true};
+        const inputs = [0, 1].map(value => ({
+            value: String(value), checked: (id === 1 && value === 0) || (id === 3 && value === 1),
+            focus() { focus.push([id, value]); },
+            scrollIntoView() { scroll.push(id); },
+        }));
+        return {dataset: {questionId: String(id)}, inputs, reminder, querySelector(selector) {
+            if (selector === '.answer-reminder') return reminder;
+            if (selector === 'input:checked') return inputs.find(input => input.checked);
+            if (selector === 'input[type="radio"]') return inputs[0];
+            assert.fail(selector);
+        }};
+    });
+    const nodes = {
+        quizForm: {
+            addEventListener(event, fn) { this[event] = fn; },
+            querySelectorAll: selector => selector === '.question-card' ? cards : [],
+            querySelector: () => cards.find(card => !card.reminder.hidden),
+        },
+        submitQuiz: {addEventListener(event, fn) { this[event] = fn; }, disabled: false},
+        submissionError: {hidden: true},
+    };
+    vm.runInNewContext(script.replace('totalQuestions = 2', 'totalQuestions = 4'), {
+        document: {getElementById: id => nodes[id]},
+        fetch(url, options) { requests.push(JSON.parse(options.body)); return new Promise(() => {}); },
+    });
+    const selected = () => cards.map(c => c.inputs.filter(i => i.checked).map(i => i.value));
+    const before = selected();
+    nodes.submitQuiz.click();
+    assert.deepEqual(focus, [[2, 0]]);
+    assert.deepEqual(scroll, [2]);
+    assert.deepEqual(selected(), before);
+    assert.equal(requests.length, 0);
+    assert.equal(nodes.submitQuiz.disabled, false);
+    assert.equal(cards[1].reminder.hidden, false);
+    assert.match(cards[1].reminder.textContent, /^2 questions left/);
+    cards[1].inputs[1].checked = true;
+    nodes.quizForm.change();
+    assert.equal(cards[1].reminder.hidden, true);
+    assert.equal(cards[3].reminder.hidden, false);
+    assert.match(cards[3].reminder.textContent, /^1 question left/);
+    nodes.submitQuiz.click();
+    assert.deepEqual(focus, [[2, 0], [4, 0]]);
+    assert.deepEqual(selected(), [['0'], ['1'], ['1'], []]);
+    assert.equal(requests.length, 0);
+    cards[3].inputs[0].checked = true;
+    nodes.quizForm.change();
+    assert.ok(cards.every(card => card.reminder.hidden));
+    nodes.submitQuiz.click();
+    assert.deepEqual(requests.map(r => r.answers), [{'1': 0, '2': 1, '3': 1, '4': 0}]);
+});

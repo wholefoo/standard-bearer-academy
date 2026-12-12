@@ -44,8 +44,9 @@
             {% for q in questions %}
             <div class="question-card" data-question-id="{{ q.id }}">
                 <div class="q-number">Question {{ q.id }} of {{ questions|length }}</div>
-                <h3>{{ q.question }}</h3>
-                <div class="options">
+                <h3 id="prompt-{{ q.id }}">{{ q.question }}</h3>
+                <p class="answer-reminder" id="reminder-{{ q.id }}" role="status" hidden></p>
+                <div class="options" role="radiogroup" aria-labelledby="prompt-{{ q.id }}" aria-describedby="reminder-{{ q.id }}">
                     {% for option in q.options %}
                     <label class="option-label" data-index="{{ loop.index0 }}">
                         <input type="radio" name="q{{ q.id }}" value="{{ loop.index0 }}">
@@ -83,25 +84,45 @@
 
 {% block scripts %}
 <script>
+const quizForm = document.getElementById('quizForm');
+const questionCards = Array.from(quizForm.querySelectorAll('.question-card'));
+
+function showRemaining(missing) {
+    for (const card of questionCards) {
+        const reminder = card.querySelector('.answer-reminder');
+        reminder.hidden = card !== missing[0];
+        reminder.textContent = reminder.hidden ? '' :
+            `${missing.length} ${missing.length === 1 ? 'question' : 'questions'} left. Choose an answer below.`;
+    }
+}
+
+quizForm.addEventListener('change', function() {
+    if (quizForm.querySelector('.answer-reminder:not([hidden])')) {
+        showRemaining(questionCards.filter(card => !card.querySelector('input:checked')));
+    }
+});
+
 document.getElementById('submitQuiz').addEventListener('click', function() {
     if (this.disabled) return;
 
-    const form = document.getElementById('quizForm');
     const answers = {};
-    let unanswered = 0;
+    const unanswered = [];
     const totalQuestions = {{ questions|length }};
 
-    for (let i = 1; i <= totalQuestions; i++) {
-        const selected = form.querySelector('input[name="q' + i + '"]:checked');
+    for (const card of questionCards) {
+        const selected = card.querySelector('input:checked');
         if (selected) {
-            answers[String(i)] = parseInt(selected.value);
+            answers[card.dataset.questionId] = Number(selected.value);
         } else {
-            unanswered++;
+            unanswered.push(card);
         }
     }
 
-    if (unanswered > 0) {
-        alert('Please answer all ' + totalQuestions + ' questions before submitting. You have ' + unanswered + ' unanswered.');
+    if (unanswered.length) {
+        showRemaining(unanswered);
+        const first = unanswered[0].querySelector('input[type="radio"]');
+        first.focus({preventScroll: true});
+        first.scrollIntoView({block: 'center'});
         return;
     }
 
