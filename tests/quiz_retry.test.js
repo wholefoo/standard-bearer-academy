@@ -14,13 +14,16 @@ const grade = {
         correct_answer: id - 1, explanation: 'Well done'})),
 };
 
+const stalled = () => new Promise(() => {});
 for (const [scenario, failure] of Object.entries({
+    'grading never responds': stalled,
     'connection lost': () => Promise.reject(new TypeError('offline')),
     'HTTP error even with a valid body': () => Response.json(grade, {status: 503}),
     'invalid JSON': () => new Response('broken'),
     'missing question result': () => Response.json({...grade, results: [grade.results[0], null]}),
 })) {
-    test(`retry without reselecting answers after ${scenario}`, async () => {
+    test(`retry without reselecting answers after ${scenario}`, async t => {
+        t.mock.timers.enable({apis: ['setTimeout']});
         const element = () => ({style: {}, classList: new Set(), scrollIntoView() {}});
         const nodes = Object.fromEntries([...html.matchAll(/ id="(\w+)"/g)].map(m => [m[1], element()]));
         const button = nodes.submitQuiz;
@@ -53,10 +56,12 @@ for (const [scenario, failure] of Object.entries({
         const delayedGrade = Promise.withResolvers();
         nodes.quizForm.addEventListener = () => {};
         const requests = [];
+        const signals = [];
         const page = {
-            crypto,
+            crypto, AbortController, setTimeout, clearTimeout,
             document: {getElementById: id => nodes[id], querySelector: selector => cards[selector]},
             async fetch(url, options) {
+                signals.push(options.signal);
                 requests.push(JSON.parse(options.body));
                 if (requests.length === 1) return failure();
                 if (requests.length === 2) return delayedGrade.promise;
@@ -65,7 +70,18 @@ for (const [scenario, failure] of Object.entries({
         };
         vm.runInNewContext(script, {...page});
 
-        await button.click();
+        const first = button.click();
+        if (failure === stalled) {
+            t.mock.timers.tick(14999);
+            assert.equal(signals[0].aborted, false);
+            assert.equal(button.disabled, true);
+            t.mock.timers.tick(1);
+            assert.equal(signals[0].aborted, true);
+        }
+        await first;
+        t.mock.timers.tick(30000);
+        assert.equal(requests.length, 1);
+        assert.equal(signals[0].aborted, failure === stalled);
         assert.equal(nodes.submissionError.hidden, false);
         assert.equal(button.disabled, false);
         assert.equal(button.textContent, 'Submit Quiz');
@@ -81,6 +97,8 @@ for (const [scenario, failure] of Object.entries({
         assert.deepEqual(checked(), requests[1].answers);
         delayedGrade.resolve(Response.json(grade));
         await pending;
+        t.mock.timers.tick(15000);
+        assert.equal(signals[1].aborted, false);
         assert.ok(radios.every(input => input.disabled));
         assert.deepEqual(checked(), Object.fromEntries(grade.results.map(r => [r.id, r.user_answer])));
         assert.deepEqual(requests[0].answers, {'1': 0, '2': 1});
@@ -101,7 +119,8 @@ for (const [scenario, failure] of Object.entries({
     });
 }
 
-test('incomplete attempts focus the first gap without grading or changing answers', () => {
+test('incomplete attempts focus the first gap without grading or changing answers', t => {
+    t.mock.timers.enable({apis: ['setTimeout']});
     const focus = [], scroll = [], requests = [];
     const cards = [1, 2, 3, 4].map(id => {
         const reminder = {hidden: true};
@@ -127,7 +146,7 @@ test('incomplete attempts focus the first gap without grading or changing answer
         submissionError: {hidden: true},
     };
     vm.runInNewContext(script.replace('totalQuestions = 2', 'totalQuestions = 4'), {
-        crypto,
+        crypto, AbortController, setTimeout, clearTimeout,
         document: {getElementById: id => nodes[id]},
         fetch(url, options) { requests.push(JSON.parse(options.body)); return new Promise(() => {}); },
     });

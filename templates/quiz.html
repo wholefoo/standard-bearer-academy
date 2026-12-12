@@ -88,6 +88,7 @@ const quizForm = document.getElementById('quizForm');
 const questionCards = Array.from(quizForm.querySelectorAll('.question-card'));
 // A fresh page (Try Again) starts over, even for identical answers.
 const attempts = new Map();
+const gradingTimeoutMs = 15000;
 
 function showRemaining(missing) {
     for (const card of questionCards) {
@@ -136,7 +137,9 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
     this.textContent = 'Submitting…';
     const submissionError = document.getElementById('submissionError');
     submissionError.hidden = true;
-    return fetch('/api/quiz/submit', {
+    const controller = new AbortController();
+    const grading = fetch('/api/quiz/submit', {
+        signal: controller.signal,
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -150,7 +153,17 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
     .then(response => {
         if (!response.ok) throw new Error('Quiz submission failed');
         return response.json();
-    })
+    });
+    // Bound both the request and the response body, even if abort is ignored.
+    let timer;
+    const timeout = new Promise((_, reject) => {
+        timer = setTimeout(() => {
+            controller.abort();
+            reject(controller.signal.reason);
+        }, gradingTimeoutMs);
+    });
+    return Promise.race([grading, timeout])
+    .finally(() => clearTimeout(timer))
     .then(data => {
         if (!Array.isArray(data?.results) || data.results.length !== totalQuestions ||
             data.total !== totalQuestions || !Number.isInteger(data.score) ||
