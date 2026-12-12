@@ -26,21 +26,31 @@ for (const [scenario, failure] of Object.entries({
         const button = nodes.submitQuiz;
         button.addEventListener = (event, handler) => { button[event] = handler; };
         const cards = {};
-        const selections = {};
+        const groups = {};
         for (const id of [1, 2]) {
-            const options = [0, 1].map(index => {
-                const input = {value: String(index), checked: index === id - 1, disabled: false};
-                if (input.checked) selections[`input[name="q${id}"]:checked`] = input;
-                return {...element(), querySelector: () => input};
-            });
+            const inputs = groups[id] = [0, 1].map(index => ({
+                value: String(index), checked: index === id - 1, disabled: false,
+                click() {
+                    if (!this.disabled) inputs.forEach(input => input.checked = input === this);
+                },
+            }));
+            const options = inputs.map(input => ({...element(), querySelector: () => input}));
             cards[`[data-question-id="${id}"]`] = {
                 dataset: {questionId: String(id)},
-                querySelector: () => selections[`input[name="q${id}"]:checked`],
+                querySelector: () => inputs.find(input => input.checked),
                 querySelectorAll: () => options,
             };
             nodes[`explanation-${id}`] = element();
         }
-        nodes.quizForm.querySelectorAll = () => Object.values(cards);
+        const radios = Object.values(groups).flat();
+        nodes.quizForm.querySelectorAll = selector => {
+            if (selector === '.question-card') return Object.values(cards);
+            assert.equal(selector, 'input[type="radio"]');
+            return radios;
+        };
+        const checked = () => Object.fromEntries(Object.entries(groups).map(([id, inputs]) =>
+            [id, Number(inputs.find(input => input.checked).value)]));
+        const delayedGrade = Promise.withResolvers();
         nodes.quizForm.addEventListener = () => {};
         const requests = [];
         const page = {
@@ -48,7 +58,9 @@ for (const [scenario, failure] of Object.entries({
             document: {getElementById: id => nodes[id], querySelector: selector => cards[selector]},
             async fetch(url, options) {
                 requests.push(JSON.parse(options.body));
-                return requests.length === 1 ? failure() : Response.json(grade);
+                if (requests.length === 1) return failure();
+                if (requests.length === 2) return delayedGrade.promise;
+                return Response.json(grade);
             },
         };
         vm.runInNewContext(script, {...page});
@@ -59,11 +71,18 @@ for (const [scenario, failure] of Object.entries({
         assert.equal(button.textContent, 'Submit Quiz');
         assert.notEqual(button.style.display, 'none');
         assert.equal(nodes.resultsBox.classList.has('show'), false);
-        for (const input of Object.values(selections)) {
-            assert.ok(input.checked && !input.disabled);
-        }
+        assert.ok(radios.every(input => !input.disabled));
+        assert.deepEqual(checked(), requests[0].answers);
 
-        await button.click();
+        const pending = button.click();
+        assert.ok(radios.every(input => input.disabled));
+        groups[1][1].click();
+        groups[2][0].click();
+        assert.deepEqual(checked(), requests[1].answers);
+        delayedGrade.resolve(Response.json(grade));
+        await pending;
+        assert.ok(radios.every(input => input.disabled));
+        assert.deepEqual(checked(), Object.fromEntries(grade.results.map(r => [r.id, r.user_answer])));
         assert.deepEqual(requests[0].answers, {'1': 0, '2': 1});
         assert.ok(requests[0].attempt_id);
         assert.deepEqual(requests[1], requests[0]);

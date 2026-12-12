@@ -130,6 +130,8 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
 
     const answerKey = JSON.stringify(answers);
     if (!attempts.has(answerKey)) attempts.set(answerKey, crypto.randomUUID());
+    const choices = quizForm.querySelectorAll('input[type="radio"]');
+    for (const choice of choices) choice.disabled = true;
     this.disabled = true;
     this.textContent = 'Submitting…';
     const submissionError = document.getElementById('submissionError');
@@ -178,7 +180,6 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
                 } else if (idx === r.user_answer && !r.correct) {
                     opt.classList.add('incorrect');
                 }
-                opt.querySelector('input').disabled = true;
             });
 
             const explanation = document.getElementById('explanation-' + r.id);
@@ -205,6 +206,7 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
         document.getElementById('saveWarning').hidden = data.saved !== false;
         document.getElementById('resultsBox').scrollIntoView({ behavior: 'smooth' });
     }, () => {
+        for (const choice of choices) choice.disabled = false;
         this.disabled = false;
         this.textContent = 'Submit Quiz';
         submissionError.hidden = false;
