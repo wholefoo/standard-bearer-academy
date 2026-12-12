@@ -45,6 +45,7 @@ class QuizPersistenceTest(unittest.TestCase):
         response = self.app.test_client().post('/api/quiz/submit', json={**course, 'answers': answers})
         self.assertEqual(response.status_code, 200)
         result = response.get_json()
+        self.assertIs(result['saved'], True)
         for key, value in expected.items():
             self.assertEqual(result[key], value)
         self.assertEqual([r['correct'] for r in result['results']], [False] + [True] * (total - 1))
@@ -72,3 +73,23 @@ class QuizPersistenceTest(unittest.TestCase):
 
     def test_committed_submission_visible_on_new_connection(self):
         self.submit_and_read()
+
+    def test_database_failure_returns_unsaved_score_and_feedback(self):
+        quiz_id = load_course('grade1', 'math')['quiz_id']
+        questions = load_quiz('grade1', 'math', quiz_id)['questions']
+        answers = {str(q['id']): q['correct'] for q in questions}
+        before = db.get_quiz_history(1)
+        with patch.object(db, 'get_db', side_effect=psycopg2.OperationalError('offline')), \
+                self.assertLogs(self.app.logger, level='ERROR'):
+            response = self.app.test_client().post('/api/quiz/submit', json={
+                'grade': 'grade1', 'subject': 'math', 'quiz_id': quiz_id, 'answers': answers
+            })
+        self.assertEqual(response.status_code, 200)
+        result = response.get_json()
+        self.assertIs(result['saved'], False)
+        self.assertEqual(result['score'], len(questions))
+        self.assertEqual(result['total'], len(questions))
+        self.assertEqual(result['percentage'], 100)
+        self.assertEqual([r['explanation'] for r in result['results']],
+                         [q['explanation'] for q in questions])
+        self.assertEqual(db.get_quiz_history(1), before)

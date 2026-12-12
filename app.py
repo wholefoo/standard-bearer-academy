@@ -233,10 +233,13 @@ def submit_quiz():
             percentage=percentage,
             answers=answers
         )
+        saved = True
     except Exception as e:
+        saved = False
         app.logger.error(f"Failed to save quiz score: {e}")
 
     return jsonify({
+        "saved": saved,
         "score": score,
         "total": total,
         "percentage": percentage,

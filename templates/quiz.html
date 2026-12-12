@@ -65,6 +65,9 @@
         <div class="results-box" id="resultsBox">
             <div class="score" id="scoreDisplay"></div>
             <div class="score-label" id="scoreFraction"></div>
+            <p class="save-warning" id="saveWarning" role="alert" hidden>
+                <strong>Your score was not saved.</strong> Write it down before leaving this page.
+            </p>
             <div class="message" id="scoreMessage"></div>
             <div style="display: flex; gap: 16px; justify-content: center;">
                 <a href="/quiz/{{ grade }}/{{ subject }}" class="btn btn-primary">Try Again</a>
@@ -145,6 +148,7 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
         }
         document.getElementById('scoreMessage').textContent = message;
         document.getElementById('resultsBox').classList.add('show');
+        document.getElementById('saveWarning').hidden = data.saved !== false;
         document.getElementById('resultsBox').scrollIntoView({ behavior: 'smooth' });
     });
 });
