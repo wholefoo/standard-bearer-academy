@@ -270,6 +270,32 @@ class QuizPersistenceTest(IsolatedPostgresTest):
                     [(student, score) for score in scores],
                 )
 
+    def test_quiz_history_newest_first_with_and_without_course_filters(self):
+        with closing(db.get_db()) as conn, conn, conn.cursor() as cur:
+            cur.execute("INSERT INTO students (id, username) VALUES (4, 'history_order')")
+            # Even within grade 1 math, neither insertion order nor its reverse is correct.
+            cur.executemany("""
+                INSERT INTO quiz_scores
+                    (student_id, grade, subject, quiz_id, score, total, percentage, completed_at)
+                VALUES (4, %s, %s, 'quiz1', %s, 10, %s, %s)
+            """, [
+                ('grade1', 'math', 1, 10, '2025-01-01 09:00'),
+                ('grade1', 'science', 2, 20, '2025-01-01 12:00'),
+                ('grade1', 'math', 3, 30, '2025-01-01 13:00'),
+                ('grade2', 'math', 4, 40, '2025-01-01 10:00'),
+                ('grade1', 'math', 5, 50, '2025-01-01 11:00'),
+            ])
+
+        for filters, expected in [
+            ({}, [3, 2, 5, 4, 1]),
+            ({'grade': 'grade1'}, [3, 2, 5, 1]),
+            ({'subject': 'math'}, [3, 5, 4, 1]),
+            ({'grade': 'grade1', 'subject': 'math'}, [3, 5, 1]),
+        ]:
+            with self.subTest(filters=filters):
+                history = db.get_quiz_history(4, **filters)
+                self.assertEqual([row['score'] for row in history], expected)
+
     def test_invalid_answers_leave_history_unchanged(self):
         quiz_id = load_course('grade1', 'math')['quiz_id']
         course = dict(grade='grade1', subject='math', quiz_id=quiz_id)
