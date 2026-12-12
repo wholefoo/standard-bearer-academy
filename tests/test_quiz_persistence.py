@@ -1,0 +1,74 @@
+"""Run with python -m unittest discover -s tests -v (requires initdb and pg_ctl)."""
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import Mock, patch
+
+import psycopg2
+from psycopg2.extras import RealDictCursor
+
+import db
+from content_loader import load_course, load_quiz
+
+
+class QuizPersistenceTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # A private socket and fresh cluster keep even app.py's import-time
+        # initialization and hardcoded student 1 away from the project database.
+        root = cls.enterClassContext(tempfile.TemporaryDirectory(dir='/tmp'))
+        data = f'{root}/data'
+        subprocess.run(['initdb', '-D', data, '-U', 'quiz_test', '-A', 'trust',
+                        '--no-locale', '-E', 'UTF8'], check=True, stdout=subprocess.DEVNULL)
+        ctl = ['pg_ctl', '-D', data, '-w']
+        subprocess.run(ctl + ['-l', f'{root}/postgres.log', '-o',
+                              f"-k {root} -c listen_addresses='' -p 5432", 'start'], check=True)
+        cls.addClassCleanup(subprocess.run, ctl + ['stop', '-m', 'fast'], check=True)
+        cls.enterClassContext(patch.object(db, 'get_db', side_effect=lambda: psycopg2.connect(
+            host=root, port=5432, user='quiz_test', dbname='postgres',
+            cursor_factory=RealDictCursor)))
+        from app import app
+        db.init_db()  # Also exercise initialization on an existing schema.
+        cls.app = app
+
+    def submit_and_read(self):
+        quiz_id = load_course('grade1', 'math')['quiz_id']
+        questions = load_quiz('grade1', 'math', quiz_id)['questions']
+        self.assertGreater(len(questions), 1)
+        answers = {str(q['id']): q['correct'] for q in questions}
+        first = questions[0]
+        answers[str(first['id'])] = (first['correct'] + 1) % len(first['options'])
+        total = len(questions)
+        expected = dict(score=total - 1, total=total, percentage=round(100 * (total - 1) / total))
+        course = dict(grade='grade1', subject='math', quiz_id=quiz_id)
+        prior_ids = {row['id'] for row in db.get_quiz_history(1)}
+        response = self.app.test_client().post('/api/quiz/submit', json={**course, 'answers': answers})
+        self.assertEqual(response.status_code, 200)
+        result = response.get_json()
+        for key, value in expected.items():
+            self.assertEqual(result[key], value)
+        self.assertEqual([r['correct'] for r in result['results']], [False] + [True] * (total - 1))
+        self.assertEqual({str(r['id']): r['user_answer'] for r in result['results']}, answers)
+
+        history = db.get_quiz_history(1, grade='grade1', subject='math')
+        history = [row for row in history if row['id'] not in prior_ids]
+        self.assertEqual(len(history), 1)
+        for key, value in dict(**course, **expected, answers=answers, student_id=1).items():
+            self.assertEqual(history[0][key], value, key)
+
+    def test_submission_rolled_back(self):
+        before = db.get_quiz_history(1)
+        conn = db.get_db()
+        try:
+            # Keep the real SQL on one transaction until the test rolls it back.
+            borrowed = Mock(cursor=conn.cursor)
+            with patch.object(db, 'get_db', return_value=borrowed):
+                self.submit_and_read()
+                borrowed.commit.assert_called_once_with()
+        finally:
+            conn.rollback()
+            conn.close()
+        self.assertEqual(db.get_quiz_history(1), before)
+
+    def test_committed_submission_visible_on_new_connection(self):
+        self.submit_and_read()
