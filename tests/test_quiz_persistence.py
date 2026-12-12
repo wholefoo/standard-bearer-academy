@@ -94,6 +94,43 @@ class StudentIdTest(IsolatedPostgresTest):
                                  ['default', 'first', 'second'])
 
 
+class StudentProgressTest(IsolatedPostgresTest):
+    def test_completed_lessons_by_student_grade_and_subject(self):
+        db.init_db()
+        with closing(db.get_db()) as conn, conn, conn.cursor() as cur:
+            cur.execute("INSERT INTO students (username) VALUES ('peer') RETURNING id")
+            peer = cur.fetchone()['id']
+
+        math1 = (1, 'grade1', 'math', 'lesson1')
+        math1_next = (1, 'grade1', 'math', 'lesson2')
+        science1 = (1, 'grade1', 'science', 'lesson1')
+        math2 = (1, 'grade2', 'math', 'lesson1')
+        peer_math = (peer, 'grade1', 'math', 'lesson1')
+        peer_science = (peer, 'grade2', 'science', 'lesson1')
+        for completion in (math1, math1_next, science1, math2, peer_math, peer_science):
+            db.record_completed_lesson(*completion)
+
+        for student, filters, expected in [
+            (1, {}, [math1, math1_next, science1, math2]),
+            (1, {'grade': 'grade1'}, [math1, math1_next, science1]),
+            (1, {'subject': 'math'}, [math1, math1_next, math2]),
+            (1, {'grade': 'grade1', 'subject': 'math'}, [math1, math1_next]),
+            (1, {'grade': 'grade2', 'subject': 'science'}, []),
+            (peer, {}, [peer_math, peer_science]),
+            (peer, {'grade': 'grade2'}, [peer_science]),
+            (peer, {'subject': 'math'}, [peer_math]),
+            (peer, {'grade': 'grade1', 'subject': 'math'}, [peer_math]),
+            (peer, {'grade': 'grade1', 'subject': 'science'}, []),
+        ]:
+            with self.subTest(student=student, **filters):
+                progress = db.get_student_progress(student, **filters)
+                self.assertCountEqual(
+                    [(row['student_id'], row['grade'], row['subject'], row['lesson_id'])
+                     for row in progress],
+                    expected,
+                )
+
+
 class RestartPersistenceTest(IsolatedPostgresTest):
     def read_records(self):
         with closing(db.get_db()) as conn, conn.cursor() as cur:
