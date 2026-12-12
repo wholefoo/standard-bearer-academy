@@ -69,6 +69,30 @@ class ConcurrentStartupTest(IsolatedPostgresTest):
             self.assertEqual(cur.fetchall(), [(1, 'default', 'Default Student', 'student')])
 
 
+class StudentIdTest(IsolatedPostgresTest):
+    def test_generated_ids_survive_reinitialization(self):
+        db.init_db()
+        with closing(db.get_db()) as conn, conn.cursor() as cur:
+            with conn:
+                cur.execute("INSERT INTO students (username) VALUES ('first') RETURNING id")
+                first = cur.fetchone()['id']
+                self.assertEqual(first, 2)
+                # Reserve an ID without inserting a row, as a rollback would.
+                cur.execute("SELECT nextval('students_id_seq') AS reserved")
+                reserved = cur.fetchone()['reserved']
+
+            with self.assertNoLogs(db.logger, level='WARNING'):
+                db.init_db()
+                db.init_db()
+
+            with conn:
+                cur.execute("INSERT INTO students (username) VALUES ('second') RETURNING id")
+                self.assertEqual(cur.fetchone()['id'], reserved + 1)
+                cur.execute("SELECT username FROM students ORDER BY id")
+                self.assertEqual([row['username'] for row in cur.fetchall()],
+                                 ['default', 'first', 'second'])
+
+
 class QuizPersistenceTest(IsolatedPostgresTest):
     @classmethod
     def setUpClass(cls):

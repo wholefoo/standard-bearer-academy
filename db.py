@@ -58,9 +58,16 @@ def init_db():
                     answers JSONB,
                     completed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 );
+                -- Keep inserts from advancing the sequence during the check.
+                LOCK TABLE students IN SHARE ROW EXCLUSIVE MODE;
                 INSERT INTO students (id, username, display_name, role)
                 VALUES (1, 'default', 'Default Student', 'student')
                 ON CONFLICT (id) DO NOTHING;
+
+                -- An uncalled SERIAL sequence returns last_value on its first use.
+                SELECT setval('students_id_seq', max_id)
+                FROM students_id_seq, (SELECT MAX(id) AS max_id FROM students) AS existing
+                WHERE last_value < max_id OR (last_value = max_id AND NOT is_called);
             """)
         logger.info("Database initialized successfully")
     except Exception as e:
