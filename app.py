@@ -187,8 +187,10 @@ def quiz(grade, subject):
 
 @app.route("/api/quiz/submit", methods=["POST"])
 def submit_quiz():
-    data = request.get_json()
-    answers = data.get("answers", {})
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({"error": "Submit the quiz as a JSON object."}), 400
+    answers = data.get("answers")
     grade = data.get("grade", "")
     subject = data.get("subject", "")
     quiz_id = data.get("quiz_id", "")
@@ -203,12 +205,20 @@ def submit_quiz():
         return jsonify({"error": "Quiz not found"}), 404
 
     questions = quiz_data["questions"]
+    if not isinstance(answers, dict) or answers.keys() != {str(q["id"]) for q in questions}:
+        return jsonify({"error": "Provide one answer for every question and no extra answers."}), 400
+
+    for q in questions:
+        index = answers[str(q["id"])]
+        if type(index) is not int or not 0 <= index < len(q["options"]):
+            return jsonify({"error": f"Select a valid option for question {q['id']}."}), 400
+
     results = []
     score = 0
     total = len(questions)
 
     for q in questions:
-        user_answer = answers.get(str(q["id"]))
+        user_answer = answers[str(q["id"])]
         is_correct = user_answer == q["correct"]
         if is_correct:
             score += 1

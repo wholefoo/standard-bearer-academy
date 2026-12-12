@@ -74,6 +74,32 @@ class QuizPersistenceTest(unittest.TestCase):
     def test_committed_submission_visible_on_new_connection(self):
         self.submit_and_read()
 
+    def test_invalid_answers_leave_history_unchanged(self):
+        quiz_id = load_course('grade1', 'math')['quiz_id']
+        course = dict(grade='grade1', subject='math', quiz_id=quiz_id)
+        questions = load_quiz(**course)['questions']
+        answers = {str(q['id']): q['correct'] for q in questions}
+        last = str(questions[-1]['id'])
+        partial = answers.copy()
+        del partial[last]
+        cases = [
+            None, [], course,
+            *[dict(course, answers=value) for value in (
+                None, [], {}, partial, {**answers, 'extra': 0}, {**partial, 'extra': 0}
+            )],
+            *[dict(course, answers={**answers, last: value}) for value in (
+                -1, len(questions[-1]['options']), True, 1.0, '0', None, [], {}
+            )],
+        ]
+        client = self.app.test_client()
+        before = db.get_quiz_history(1)
+        for payload in cases:
+            with self.subTest(payload=payload):
+                response = client.post('/api/quiz/submit', json=payload)
+                self.assertEqual(response.status_code, 400)
+                self.assertTrue(response.get_json()['error'])
+                self.assertEqual(db.get_quiz_history(1), before)
+
     def test_database_failure_returns_unsaved_score_and_feedback(self):
         quiz_id = load_course('grade1', 'math')['quiz_id']
         questions = load_quiz('grade1', 'math', quiz_id)['questions']
