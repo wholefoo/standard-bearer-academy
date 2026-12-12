@@ -120,6 +120,16 @@ python app.py
 
 The application runs on **port 5000**. The database tables are initialized automatically on startup via `init_db()`.
 
+### Before publishing
+
+Run the Gunicorn smoke test separately from the syntax-only `npm run build`:
+
+```bash
+python -m unittest discover -s tests -p test_gunicorn.py -v
+```
+
+It checks the `.replit` deployment command, starts both workers on a temporary Unix socket without project database access, and requests the homepage, a course, a lesson, and the sitemap. It can run alongside the development server.
+
 ### Environment Variables
 - `DATABASE_URL` — PostgreSQL connection string (or individual `PG*` variables)
 - `FLASK_DEBUG` — set to `true` to enable debug mode (optional)
