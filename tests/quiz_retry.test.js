@@ -27,7 +27,9 @@ for (const [scenario, failure] of Object.entries({
         const element = () => ({style: {}, classList: new Set(), scrollIntoView() {}});
         const nodes = Object.fromEntries([...html.matchAll(/ id="(\w+)"/g)].map(m => [m[1], element()]));
         const button = nodes.submitQuiz;
-        button.addEventListener = (event, handler) => { button[event] = handler; };
+        button.addEventListener = nodes.nextUnanswered.addEventListener = function(event, handler) {
+            this[event] = handler;
+        };
         const cards = {};
         const groups = {};
         for (const id of [1, 2]) {
@@ -129,7 +131,9 @@ test('incomplete attempts focus the first gap without grading or changing answer
             focus() { focus.push([id, value]); },
             scrollIntoView() { scroll.push(id); },
         }));
-        return {dataset: {questionId: String(id)}, inputs, reminder, querySelector(selector) {
+        return {dataset: {questionId: String(id)}, inputs, reminder,
+            appendChild(child) { child.parentElement = this; },
+            querySelector(selector) {
             if (selector === '.answer-reminder') return reminder;
             if (selector === 'input:checked') return inputs.find(input => input.checked);
             if (selector === 'input[type="radio"]') return inputs[0];
@@ -140,8 +144,9 @@ test('incomplete attempts focus the first gap without grading or changing answer
         quizForm: {
             addEventListener(event, fn) { this[event] = fn; },
             querySelectorAll: selector => selector === '.question-card' ? cards : [],
-            querySelector: () => cards.find(card => !card.reminder.hidden),
         },
+        gapNavigation: {hidden: true},
+        nextUnanswered: {addEventListener(event, fn) { this[event] = fn; }},
         submitQuiz: {addEventListener(event, fn) { this[event] = fn; }, disabled: false},
         submissionError: {hidden: true},
     };
@@ -152,6 +157,10 @@ test('incomplete attempts focus the first gap without grading or changing answer
     });
     const selected = () => cards.map(c => c.inputs.filter(i => i.checked).map(i => i.value));
     const before = selected();
+    assert.match(html, /<div id="gapNavigation" hidden[^>]*>\s*<button type="button"[^>]*id="nextUnanswered">Next unanswered question<\/button>/);
+    const change = card => nodes.quizForm.change({target: {closest: () => card}});
+    change(cards[0]);
+    assert.equal(nodes.gapNavigation.hidden, true);
     nodes.submitQuiz.click();
     assert.deepEqual(focus, [[2, 0]]);
     assert.deepEqual(scroll, [2]);
@@ -160,17 +169,32 @@ test('incomplete attempts focus the first gap without grading or changing answer
     assert.equal(nodes.submitQuiz.disabled, false);
     assert.equal(cards[1].reminder.hidden, false);
     assert.match(cards[1].reminder.textContent, /^2 questions left/);
+    assert.equal(nodes.gapNavigation.hidden, false);
+    assert.equal(nodes.gapNavigation.parentElement, cards[1]);
+
+    // Skip without selecting, then wrap back to the first gap.
+    nodes.nextUnanswered.click();
+    assert.equal(nodes.gapNavigation.parentElement, cards[3]);
+    assert.equal(cards[3].reminder.hidden, false);
+    nodes.nextUnanswered.click();
+    assert.deepEqual(focus, [[2, 0], [4, 0], [2, 0]]);
+    assert.deepEqual(scroll, [2, 4, 2]);
+    assert.deepEqual(selected(), before);
     cards[1].inputs[1].checked = true;
-    nodes.quizForm.change();
+    change(cards[1]);
+    assert.equal(nodes.gapNavigation.parentElement, cards[1]);
+    assert.equal(nodes.gapNavigation.hidden, false);
     assert.equal(cards[1].reminder.hidden, true);
     assert.equal(cards[3].reminder.hidden, false);
     assert.match(cards[3].reminder.textContent, /^1 question left/);
-    nodes.submitQuiz.click();
-    assert.deepEqual(focus, [[2, 0], [4, 0]]);
+    nodes.nextUnanswered.click();
+    assert.deepEqual(focus, [[2, 0], [4, 0], [2, 0], [4, 0]]);
+    assert.deepEqual(scroll, [2, 4, 2, 4]);
     assert.deepEqual(selected(), [['0'], ['1'], ['1'], []]);
     assert.equal(requests.length, 0);
     cards[3].inputs[0].checked = true;
-    nodes.quizForm.change();
+    change(cards[3]);
+    assert.equal(nodes.gapNavigation.hidden, true);
     assert.ok(cards.every(card => card.reminder.hidden));
     nodes.submitQuiz.click();
     assert.deepEqual(requests.map(r => r.answers), [{'1': 0, '2': 1, '3': 1, '4': 0}]);

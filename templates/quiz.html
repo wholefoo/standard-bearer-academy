@@ -57,6 +57,9 @@
                 <div class="explanation" id="explanation-{{ q.id }}"></div>
             </div>
             {% endfor %}
+            <div id="gapNavigation" hidden style="margin-top: 16px;">
+                <button type="button" class="btn btn-primary" id="nextUnanswered">Next unanswered question</button>
+            </div>
         </form>
 
         <div class="quiz-actions">
@@ -90,26 +93,46 @@ const questionCards = Array.from(quizForm.querySelectorAll('.question-card'));
 const attempts = new Map();
 const gradingTimeoutMs = 15000;
 
-function showRemaining(missing) {
+const gapNavigation = document.getElementById('gapNavigation');
+
+function showRemaining(missing, target) {
+    gapNavigation.hidden = !missing.length;
     for (const card of questionCards) {
         const reminder = card.querySelector('.answer-reminder');
-        reminder.hidden = card !== missing[0];
+        reminder.hidden = card !== target;
         reminder.textContent = reminder.hidden ? '' :
             `${missing.length} ${missing.length === 1 ? 'question' : 'questions'} left. Choose an answer below.`;
     }
 }
 
-quizForm.addEventListener('change', function() {
-    if (quizForm.querySelector('.answer-reminder:not([hidden])')) {
-        showRemaining(questionCards.filter(card => !card.querySelector('input:checked')));
-    }
+function updateGaps(current, moveFocus) {
+    const missing = questionCards.filter(card => !card.querySelector('input:checked'));
+    const index = questionCards.indexOf(current);
+    const target = missing.find(card => questionCards.indexOf(card) > index) || missing[0];
+    showRemaining(missing, target);
+    if (!target) return;
+    // Keep the button next in tab order without interrupting radio-key navigation.
+    const host = moveFocus ? target : current;
+    host.appendChild(gapNavigation);
+    if (!moveFocus) return;
+    const first = target.querySelector('input[type="radio"]');
+    first.focus({preventScroll: true});
+    first.scrollIntoView({block: 'center'});
+}
+
+document.getElementById('nextUnanswered').addEventListener('click', function() {
+    updateGaps(gapNavigation.parentElement, true);
+});
+
+quizForm.addEventListener('change', function(event) {
+    if (gapNavigation.hidden) return;
+    updateGaps(event.target.closest('.question-card'), false);
 });
 
 document.getElementById('submitQuiz').addEventListener('click', function() {
     if (this.disabled) return;
 
     const answers = {};
-    const unanswered = [];
     const totalQuestions = {{ questions|length }};
 
     for (const card of questionCards) {
@@ -117,16 +140,9 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
         if (selected) {
             answers[card.dataset.questionId] = Number(selected.value);
         } else {
-            unanswered.push(card);
+            updateGaps(null, true);
+            return;
         }
-    }
-
-    if (unanswered.length) {
-        showRemaining(unanswered);
-        const first = unanswered[0].querySelector('input[type="radio"]');
-        first.focus({preventScroll: true});
-        first.scrollIntoView({block: 'center'});
-        return;
     }
 
     const answerKey = JSON.stringify(answers);
