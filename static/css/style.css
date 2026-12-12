@@ -642,6 +642,7 @@ nav a:hover, nav a.active {
     margin-bottom: 16px;
 }
 
+.quiz-actions #submissionError,
 .results-box .save-warning {
     color: #713f12;
     background: #fef3c7;
