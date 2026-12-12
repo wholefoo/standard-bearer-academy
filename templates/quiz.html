@@ -81,6 +81,8 @@
 {% block scripts %}
 <script>
 document.getElementById('submitQuiz').addEventListener('click', function() {
+    if (this.disabled) return;
+
     const form = document.getElementById('quizForm');
     const answers = {};
     let unanswered = 0;
@@ -100,6 +102,8 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
         return;
     }
 
+    this.disabled = true;
+    this.textContent = 'Submitting…';
     fetch('/api/quiz/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -110,7 +114,16 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
             quiz_id: '{{ quiz_data.id }}'
         })
     })
-    .then(r => r.json())
+    .then(response => {
+        if (!response.ok) throw new Error('Quiz submission failed');
+        return response.json();
+    })
+    .then(data => {
+        if (!Array.isArray(data?.results) || data.results.length !== totalQuestions) {
+            throw new Error('Incomplete quiz results');
+        }
+        return data;
+    })
     .then(data => {
         this.style.display = 'none';
 
@@ -150,6 +163,10 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
         document.getElementById('resultsBox').classList.add('show');
         document.getElementById('saveWarning').hidden = data.saved !== false;
         document.getElementById('resultsBox').scrollIntoView({ behavior: 'smooth' });
+    }, () => {
+        this.disabled = false;
+        this.textContent = 'Submit Quiz';
+        alert('Could not confirm your quiz submission. Please try again.');
     });
 });
 </script>
