@@ -1,5 +1,6 @@
 import os
 import logging
+from contextlib import closing
 import psycopg2
 from psycopg2.extras import RealDictCursor, Json
 
@@ -23,8 +24,9 @@ def get_db():
 
 def init_db():
     try:
-        conn = get_db()
-        with conn.cursor() as cur:
+        with closing(get_db()) as conn, conn, conn.cursor() as cur:
+            # IF NOT EXISTS alone can race when workers create the same sequence.
+            cur.execute("SELECT pg_advisory_xact_lock(hashtext('academy.init_db'))")
             cur.execute("""
                 CREATE TABLE IF NOT EXISTS students (
                     id SERIAL PRIMARY KEY,
@@ -60,8 +62,6 @@ def init_db():
                 VALUES (1, 'default', 'Default Student', 'student')
                 ON CONFLICT (id) DO NOTHING;
             """)
-        conn.commit()
-        conn.close()
         logger.info("Database initialized successfully")
     except Exception as e:
         logger.warning(f"Database initialization skipped: {e}")

@@ -1,7 +1,9 @@
 """Run with python -m unittest discover -s tests -v (requires initdb and pg_ctl)."""
+import multiprocessing
 import subprocess
 import tempfile
 import unittest
+from contextlib import closing
 from unittest.mock import Mock, patch
 
 import psycopg2
@@ -11,7 +13,7 @@ import db
 from content_loader import load_course, load_quiz
 
 
-class QuizPersistenceTest(unittest.TestCase):
+class IsolatedPostgresTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         # A private socket and fresh cluster keep even app.py's import-time
@@ -24,9 +26,53 @@ class QuizPersistenceTest(unittest.TestCase):
         subprocess.run(ctl + ['-l', f'{root}/postgres.log', '-o',
                               f"-k {root} -c listen_addresses='' -p 5432", 'start'], check=True)
         cls.addClassCleanup(subprocess.run, ctl + ['stop', '-m', 'fast'], check=True)
+        cls.connection = dict(host=root, port=5432, user='quiz_test', dbname='postgres')
         cls.enterClassContext(patch.object(db, 'get_db', side_effect=lambda: psycopg2.connect(
-            host=root, port=5432, user='quiz_test', dbname='postgres',
-            cursor_factory=RealDictCursor)))
+            **cls.connection, cursor_factory=RealDictCursor)))
+
+
+def initialize_worker(connection, barrier):
+    # Release both workers immediately before the first SQL statement.
+    with closing(psycopg2.connect(**connection)) as conn, \
+            patch.object(db, 'get_db', return_value=conn):
+        barrier.wait(timeout=10)
+        # init_db catches setup exceptions, so a normal return isn't enough.
+        with unittest.TestCase().assertLogs(db.logger, level='INFO') as logs:
+            db.init_db()
+        if logs.output != ['INFO:db:Database initialized successfully']:
+            raise AssertionError(logs.output)
+
+
+class ConcurrentStartupTest(IsolatedPostgresTest):
+    def test_two_workers_initialize_empty_database(self):
+        ctx = multiprocessing.get_context('spawn')
+        barrier = ctx.Barrier(2)
+        workers = [ctx.Process(target=initialize_worker, args=(self.connection, barrier))
+                   for _ in range(2)]
+        try:
+            for worker in workers:
+                worker.start()
+            for worker in workers:
+                worker.join(timeout=20)
+            self.assertEqual([worker.exitcode for worker in workers], [0, 0])
+        finally:
+            for worker in workers:
+                if worker.is_alive():
+                    worker.kill()
+                    worker.join()
+
+        with closing(psycopg2.connect(**self.connection)) as conn, conn.cursor() as cur:
+            cur.execute("SELECT tablename FROM pg_tables WHERE schemaname = 'public'")
+            self.assertTrue({'students', 'completed_lessons', 'quiz_scores'} <=
+                            {row[0] for row in cur.fetchall()})
+            cur.execute("SELECT id, username, display_name, role FROM students")
+            self.assertEqual(cur.fetchall(), [(1, 'default', 'Default Student', 'student')])
+
+
+class QuizPersistenceTest(IsolatedPostgresTest):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
         from app import app
         db.init_db()  # Also exercise initialization on an existing schema.
         cls.app = app
