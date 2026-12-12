@@ -58,6 +58,11 @@ def init_db():
                     answers JSONB,
                     completed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 );
+                -- Older scores have no attempt key and remain distinct.
+                ALTER TABLE quiz_scores ADD COLUMN IF NOT EXISTS attempt_id UUID,
+                                        ADD COLUMN IF NOT EXISTS results JSONB;
+                CREATE UNIQUE INDEX IF NOT EXISTS quiz_scores_attempt
+                    ON quiz_scores (student_id, grade, subject, quiz_id, attempt_id);
                 -- Keep inserts from advancing the sequence during the check.
                 LOCK TABLE students IN SHARE ROW EXCLUSIVE MODE;
                 INSERT INTO students (id, username, display_name, role)
@@ -88,15 +93,27 @@ def record_completed_lesson(student_id, grade, subject, lesson_id, unit=None):
         conn.close()
 
 
-def record_quiz_score(student_id, grade, subject, quiz_id, score, total, percentage, answers=None, unit=None):
+def record_quiz_score(student_id, grade, subject, quiz_id, score, total, percentage,
+                      answers=None, unit=None, *, attempt_id=None, results=None):
     conn = get_db()
     try:
         with conn.cursor() as cur:
             cur.execute("""
-                INSERT INTO quiz_scores (student_id, grade, subject, unit, quiz_id, score, total, percentage, answers)
-                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                INSERT INTO quiz_scores (student_id, grade, subject, unit, quiz_id, score,
+                                         total, percentage, answers, attempt_id, results)
+                VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                ON CONFLICT (student_id, grade, subject, quiz_id, attempt_id) DO NOTHING
             """, (student_id, grade, subject, unit, quiz_id, score, total, percentage,
-                  Json(answers) if answers else None))
+                  Json(answers) if answers else None, attempt_id,
+                  Json(results) if results is not None else None))
+            if cur.rowcount == 0:
+                # A separate statement sees the winner even if the insert waited on it.
+                cur.execute("""
+                    SELECT score, total, percentage, results, answers FROM quiz_scores
+                    WHERE student_id = %s AND grade = %s AND subject = %s
+                      AND quiz_id = %s AND attempt_id = %s
+                """, (student_id, grade, subject, quiz_id, attempt_id))
+                return cur.fetchone()
         conn.commit()
     finally:
         conn.close()

@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from contextlib import closing
 from unittest.mock import Mock, patch
+from uuid import uuid4
 
 import psycopg2
 from psycopg2.extras import RealDictCursor
@@ -169,6 +170,35 @@ class QuizPersistenceTest(IsolatedPostgresTest):
 
     def test_committed_submission_visible_on_new_connection(self):
         self.submit_and_read()
+
+    def test_lost_response_replays_original_feedback_but_retake_saves_again(self):
+        client = self.app.test_client()
+        url = '/api/quiz/submit'
+        quiz_id = load_course('grade1', 'math')['quiz_id']
+        quiz = load_quiz('grade1', 'math', quiz_id)
+        answers = {str(q['id']): q['correct'] for q in quiz['questions']}
+        payload = dict(grade='grade1', subject='math', quiz_id=quiz_id,
+                       answers=answers, attempt_id=str(uuid4()))
+        before = len(db.get_quiz_history(1))
+        # The caller never receives this response, but its transaction committed.
+        original = client.post(url, json=payload).get_json()
+        self.assertTrue(original['saved'])
+        committed = db.get_quiz_history(1)
+        self.assertEqual(len(committed), before + 1)
+        first = quiz['questions'][0]
+        revised = dict(first, explanation='Updated after submission')
+        with patch('app.load_quiz', return_value=dict(quiz, questions=[revised, *quiz['questions'][1:]])):
+            retry = client.post(url, json=payload)
+        self.assertEqual(retry.status_code, 200)
+        self.assertEqual(retry.get_json(), original)
+        changed = answers.copy()
+        changed[str(first['id'])] = (first['correct'] + 1) % len(first['options'])
+        self.assertEqual(client.post(url, json=dict(payload, answers=changed)).status_code, 409)
+        self.assertEqual(db.get_quiz_history(1), committed)
+
+        retake = client.post(url, json=dict(payload, attempt_id=str(uuid4())))
+        self.assertEqual(retake.get_json(), original)
+        self.assertEqual(len(db.get_quiz_history(1)), before + 2)
 
     def test_quiz_history_filters_by_student_grade_and_subject(self):
         with closing(db.get_db()) as conn, conn, conn.cursor() as cur:

@@ -3,6 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
+const crypto = require('node:crypto');
 
 const html = fs.readFileSync(`${__dirname}/../templates/quiz.html`, 'utf8');
 const script = html.split('<script>')[1].split('</script>')[0]
@@ -42,13 +43,15 @@ for (const [scenario, failure] of Object.entries({
         nodes.quizForm.querySelectorAll = () => Object.values(cards);
         nodes.quizForm.addEventListener = () => {};
         const requests = [];
-        vm.runInNewContext(script, {
+        const page = {
+            crypto,
             document: {getElementById: id => nodes[id], querySelector: selector => cards[selector]},
             async fetch(url, options) {
                 requests.push(JSON.parse(options.body));
                 return requests.length === 1 ? failure() : Response.json(grade);
             },
-        });
+        };
+        vm.runInNewContext(script, {...page});
 
         await button.click();
         assert.equal(nodes.submissionError.hidden, false);
@@ -62,11 +65,20 @@ for (const [scenario, failure] of Object.entries({
 
         await button.click();
         assert.deepEqual(requests[0].answers, {'1': 0, '2': 1});
+        assert.ok(requests[0].attempt_id);
         assert.deepEqual(requests[1], requests[0]);
         assert.equal(nodes.submissionError.hidden, true);
         assert.equal(button.style.display, 'none');
         assert.ok(nodes.resultsBox.classList.has('show'));
         assert.equal(nodes.scoreDisplay.textContent, '100%');
+
+        // Try Again loads the same template in a fresh document.
+        assert.match(html, /href="\/quiz\/{{ grade }}\/{{ subject }}"[^>]*>Try Again/);
+        button.disabled = false;
+        vm.runInNewContext(script, {...page});
+        await button.click();
+        assert.deepEqual(requests[2].answers, requests[0].answers);
+        assert.notEqual(requests[2].attempt_id, requests[0].attempt_id);
     });
 }
 
@@ -96,6 +108,7 @@ test('incomplete attempts focus the first gap without grading or changing answer
         submissionError: {hidden: true},
     };
     vm.runInNewContext(script.replace('totalQuestions = 2', 'totalQuestions = 4'), {
+        crypto,
         document: {getElementById: id => nodes[id]},
         fetch(url, options) { requests.push(JSON.parse(options.body)); return new Promise(() => {}); },
     });

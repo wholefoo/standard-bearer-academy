@@ -86,6 +86,8 @@
 <script>
 const quizForm = document.getElementById('quizForm');
 const questionCards = Array.from(quizForm.querySelectorAll('.question-card'));
+// A fresh page (Try Again) starts over, even for identical answers.
+const attempts = new Map();
 
 function showRemaining(missing) {
     for (const card of questionCards) {
@@ -126,6 +128,8 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
         return;
     }
 
+    const answerKey = JSON.stringify(answers);
+    if (!attempts.has(answerKey)) attempts.set(answerKey, crypto.randomUUID());
     this.disabled = true;
     this.textContent = 'Submitting…';
     const submissionError = document.getElementById('submissionError');
@@ -134,6 +138,7 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+            attempt_id: attempts.get(answerKey),
             answers: answers,
             grade: '{{ grade }}',
             subject: '{{ subject }}',

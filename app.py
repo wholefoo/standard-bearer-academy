@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, jsonify, redirect, url_for, R
 import os
 import logging
 from datetime import datetime
+from uuid import UUID
 from content_loader import (
     load_course, load_lesson, load_quiz,
     get_all_lessons_for_course, get_lesson_navigation,
@@ -194,6 +195,12 @@ def submit_quiz():
     grade = data.get("grade", "")
     subject = data.get("subject", "")
     quiz_id = data.get("quiz_id", "")
+    attempt_id = None
+    if "attempt_id" in data:
+        try:
+            attempt_id = str(UUID(str(data["attempt_id"])))
+        except ValueError:
+            return jsonify({"error": "Invalid quiz attempt identifier."}), 400
 
     course_data = load_course(grade, subject)
     if not course_data:
@@ -233,7 +240,7 @@ def submit_quiz():
     percentage = round((score / total) * 100) if total > 0 else 0
 
     try:
-        record_quiz_score(
+        previous = record_quiz_score(
             student_id=1,
             grade=grade,
             subject=subject,
@@ -241,8 +248,14 @@ def submit_quiz():
             score=score,
             total=total,
             percentage=percentage,
-            answers=answers
+            answers=answers,
+            attempt_id=attempt_id,
+            results=results if attempt_id else None,
         )
+        if previous is not None:
+            if previous.pop("answers") != answers:
+                return jsonify({"error": "Attempt already saved with different answers."}), 409
+            return jsonify(saved=True, **previous)
         saved = True
     except Exception as e:
         saved = False
