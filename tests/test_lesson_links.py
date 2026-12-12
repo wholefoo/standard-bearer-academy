@@ -1,0 +1,99 @@
+"""Run with python -m unittest discover -s tests -p test_lesson_links.py -v."""
+from collections import Counter
+from html.parser import HTMLParser
+import unittest
+from unittest.mock import patch
+from urllib.parse import urlsplit
+from xml.etree import ElementTree
+
+from flask import template_rendered
+
+from content_loader import get_available_courses, load_course, load_lesson
+
+
+class LessonLinks(HTMLParser):
+    def __init__(self, response):
+        super().__init__()
+        self.paths = []
+        self.feed(response.get_data(as_text=True))
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            href = dict(attrs).get("href") or ""
+            if urlsplit(href).path.startswith("/lesson/"):
+                self.paths.append(href)
+
+
+class LessonLinkTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # The content routes don't need the database initialized at import.
+        with patch("db.init_db"):
+            from app import app
+        cls.client = app.test_client()
+
+    def get_page(self, path):
+        response = self.client.get(path, follow_redirects=False)
+        self.assertEqual(response.status_code, 200,
+                         f"{path}: {response.status} {response.location or ''}")
+        return response
+
+    def assert_unique(self, urls, source):
+        duplicates = [url for url, count in Counter(urls).items() if count > 1]
+        self.assertFalse(duplicates, f"Duplicate URLs in {source}: {duplicates}")
+
+    def test_catalog_lesson_links(self):
+        courses = get_available_courses()
+        self.assertTrue(courses, "No courses discovered")
+        expected = []
+        rendered = []
+
+        def capture(sender, template, **kwargs):
+            rendered.append(template.name)
+
+        secondary_rendered = False
+        for course in courses:
+            grade, subject = course["grade"], course["subject"]
+            course_path = f"/course/{grade}/{subject}"
+            # Read the manifest directly: get_all_lessons_for_course skips
+            # missing files, which also hides them from the sitemap.
+            manifest = load_course(grade, subject)
+            ids = [lid for unit in manifest["units"] for lid in unit["lessons"]]
+            paths = [f"/lesson/{grade}/{subject}/{lid}" for lid in ids]
+            expected.extend(paths)
+            with self.subTest(course=course_path):
+                self.assertTrue(paths, "Empty lesson list")
+                links = LessonLinks(self.get_page(course_path)).paths
+                self.assert_unique(links, course_path)
+                self.assertEqual(links, paths)
+
+            for index, (lesson_id, path) in enumerate(zip(ids, paths)):
+                with self.subTest(lesson=path):
+                    lesson = load_lesson(grade, subject, lesson_id)
+                    self.assertIsNotNone(lesson, f"Missing lessons/{grade}/{subject}/{lesson_id}.json")
+                    self.assertEqual(lesson["id"], lesson_id)
+                    rendered.clear()
+                    with template_rendered.connected_to(capture, self.client.application):
+                        page = self.get_page(path)
+                    template = "lesson_civics.html" if "scripture_connection" in lesson else "lesson.html"
+                    self.assertEqual(rendered, [template])
+                    if template == "lesson_civics.html" and grade in {
+                        f"grade{n}" for n in range(6, 13)
+                    }:
+                        secondary_rendered = True
+                    neighbors = paths[max(0, index - 1):index] + paths[index + 1:index + 2]
+                    self.assertEqual(LessonLinks(page).paths, neighbors)
+
+        with self.subTest(source="catalog"):
+            self.assert_unique(expected, "course manifests")
+            self.assertTrue(secondary_rendered, "No secondary lesson rendered lesson_civics.html")
+
+        sitemap = self.get_page("/sitemap.xml")
+        root = ElementTree.fromstring(sitemap.data)
+        locations = [node.text for node in root.findall("{*}url/{*}loc")]
+        with self.subTest(source="sitemap"):
+            self.assert_unique(locations, "sitemap")
+            lessons = [url for url in locations if urlsplit(url).path.startswith("/lesson/")]
+            origin = sitemap.request.url_root.rstrip("/")
+            self.assertCountEqual(lessons, [origin + path for path in expected])
