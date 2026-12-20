@@ -186,6 +186,22 @@ class RestartPersistenceTest(IsolatedPostgresTest):
             db.init_db()
         self.assertEqual(self.read_records(), (lessons, attempts))
 
+        db.record_completed_lesson(1, 'grade1', 'math', 'lesson3', unit='unit1')
+        answers = {'1': 1, '2': 0}
+        db.record_quiz_score(1, 'grade1', 'math', 'quiz1', 0, 2, 0,
+                             answers=answers, unit='unit1')
+
+        progress = sorted(db.get_student_progress(1), key=lambda row: row['id'])
+        history = sorted(db.get_quiz_history(1), key=lambda row: row['id'])
+        self.assertEqual(progress[:-1], lessons)
+        self.assertEqual(history[:-1], attempts)
+        self.assertGreater(progress[-1]['id'], lessons[-1]['id'])
+        self.assertGreater(history[-1]['id'], attempts[-1]['id'])
+        self.assertEqual(progress[-1]['lesson_id'], 'lesson3')
+        self.assertEqual(history[-1]['quiz_id'], 'quiz1')
+        self.assertEqual(history[-1]['score'], 0)
+        self.assertEqual(history[-1]['answers'], answers)
+
 
 class GuestIdentityTest(IsolatedPostgresTest):
     def test_named_student_at_guest_id_keeps_original_history(self):
