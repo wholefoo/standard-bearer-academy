@@ -70,6 +70,32 @@ class ConcurrentStartupTest(IsolatedPostgresTest):
             self.assertEqual(cur.fetchall(), [(1, 'default', 'Default Student', 'student')])
 
 
+class StartupRecoveryTest(IsolatedPostgresTest):
+    def test_retry_after_connection_failure(self):
+        outage = psycopg2.OperationalError('temporary outage')
+        with patch.object(db, 'get_db', side_effect=outage), \
+                self.assertLogs(db.logger, level='WARNING') as logs:
+            db.init_db()
+        self.assertEqual(logs.output, [
+            'WARNING:db:Database initialization skipped: temporary outage'
+        ])
+
+        with self.assertNoLogs(db.logger, level='WARNING'):
+            db.init_db()
+        with closing(psycopg2.connect(**self.connection)) as conn, conn.cursor() as cur:
+            cur.execute("SELECT id, username, display_name, role FROM students")
+            self.assertEqual(cur.fetchall(), [(1, 'default', 'Default Student', 'student')])
+
+        answers = {'1': 0, '2': 1}
+        db.record_quiz_score(1, 'grade1', 'math', 'quiz1', 1, 2, 50, answers=answers)
+        history = db.get_quiz_history(1)
+        self.assertEqual(len(history), 1)
+        fields = ('student_id', 'grade', 'subject', 'quiz_id', 'score', 'total',
+                  'percentage', 'answers')
+        self.assertEqual(tuple(history[0][key] for key in fields),
+                         (1, 'grade1', 'math', 'quiz1', 1, 2, 50, answers))
+
+
 class StudentIdTest(IsolatedPostgresTest):
     def test_generated_ids_survive_reinitialization(self):
         db.init_db()
