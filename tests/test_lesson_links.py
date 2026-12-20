@@ -11,14 +11,15 @@ from flask import template_rendered
 from content_loader import get_available_courses, load_course, load_lesson
 
 
-class CourseCards(HTMLParser):
-    def __init__(self):
+class CardLinks(HTMLParser):
+    def __init__(self, card_class):
         super().__init__()
+        self.card_class = card_class
         self.paths = []
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
-        if tag == "a" and "subject-card" in (attributes.get("class") or "").split():
+        if tag == "a" and self.card_class in (attributes.get("class") or "").split():
             self.paths.append(attributes.get("href") or "")
 
 
@@ -54,6 +55,24 @@ class LessonLinkTest(unittest.TestCase):
         duplicates = [url for url, count in Counter(urls).items() if count > 1]
         self.assertFalse(duplicates, f"Duplicate URLs in {source}: {duplicates}")
 
+    def assert_card_links(self, page, card_class, expected):
+        cards = CardLinks(card_class)
+        cards.feed(self.get_page(page).get_data(as_text=True))
+        cards.close()
+        counts = Counter(cards.paths)
+        missing = sorted(expected - counts.keys())
+        duplicates = sorted(path for path, n in counts.items() if n > 1)
+        unknown = sorted(counts.keys() - expected)
+        if missing or duplicates or unknown:
+            self.fail(f"{page} {card_class}: missing={missing}, duplicates={duplicates}, "
+                      f"unknown={unknown}")
+
+    def test_homepage_grade_cards(self):
+        from app import GRADE_LEVELS
+
+        self.assertTrue(GRADE_LEVELS, "No grades configured")
+        self.assert_card_links("/", "grade-card", {f"/grade/{grade}" for grade in GRADE_LEVELS})
+
     def test_grade_course_cards(self):
         from app import GRADE_LEVELS
 
@@ -67,16 +86,7 @@ class LessonLinkTest(unittest.TestCase):
                     f"/course/{grade}/{course['subject']}"
                     for course in courses if course["grade"] == grade
                 }
-                cards = CourseCards()
-                cards.feed(self.get_page(page).get_data(as_text=True))
-                cards.close()
-                counts = Counter(cards.paths)
-                missing = sorted(expected - counts.keys())
-                duplicates = sorted(path for path, n in counts.items() if n > 1)
-                unexpected = sorted(counts.keys() - expected)
-                if missing or duplicates or unexpected:
-                    self.fail(f"{page}: missing={missing}, duplicates={duplicates}, "
-                              f"wrong-grade or unexpected={unexpected}")
+                self.assert_card_links(page, "subject-card", expected)
 
     def test_catalog_lesson_links(self):
         courses = get_available_courses()
