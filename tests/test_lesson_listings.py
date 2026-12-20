@@ -6,6 +6,19 @@ import content_loader
 
 
 class LessonListingTest(unittest.TestCase):
+    def test_course_metadata_matches_directories(self):
+        root = Path(content_loader.LESSONS_DIR)
+        paths = sorted(root.glob("*/*/course.json"))
+        self.assertTrue(paths, "No course.json files found under lessons/")
+        for path in paths:
+            grade, subject = path.parent.relative_to(root).parts
+            course = content_loader.load_course(grade, subject)
+            for field, expected in (("grade", grade), ("subject", subject)):
+                with self.subTest(path=str(path.relative_to(root.parent)), field=field):
+                    actual = course.get(field, "<missing>")
+                    self.assertEqual(actual, expected,
+                                     f"{field} is {actual!r}, directory is {expected!r}")
+
     def test_unlisted_lessons(self):
         root = Path(content_loader.LESSONS_DIR)
         folders = sorted({path.parent for path in root.glob("*/*/*.json")})
