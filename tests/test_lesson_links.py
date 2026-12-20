@@ -16,11 +16,28 @@ class CardLinks(HTMLParser):
         super().__init__()
         self.card_class = card_class
         self.paths = []
+        self.headings = {}
+        self.current_path = None
+        self.in_heading = False
 
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
         if tag == "a" and self.card_class in (attributes.get("class") or "").split():
-            self.paths.append(attributes.get("href") or "")
+            self.current_path = attributes.get("href") or ""
+            self.paths.append(self.current_path)
+            self.headings[self.current_path] = ""
+        elif tag == "h3" and self.current_path is not None:
+            self.in_heading = True
+
+    def handle_data(self, data):
+        if self.in_heading:
+            self.headings[self.current_path] += data
+
+    def handle_endtag(self, tag):
+        if tag in ("h3", "a"):
+            self.in_heading = False
+        if tag == "a":
+            self.current_path = None
 
 
 class LessonLinks(HTMLParser):
@@ -66,6 +83,7 @@ class LessonLinkTest(unittest.TestCase):
         if missing or duplicates or unknown:
             self.fail(f"{page} {card_class}: missing={missing}, duplicates={duplicates}, "
                       f"unknown={unknown}")
+        return cards
 
     def test_homepage_grade_cards(self):
         from app import GRADE_LEVELS
@@ -82,11 +100,16 @@ class LessonLinkTest(unittest.TestCase):
         for grade in sorted(grades):
             page = f"/grade/{grade}"
             with self.subTest(page=page):
-                expected = {
-                    f"/course/{grade}/{course['subject']}"
+                titles = {
+                    f"/course/{grade}/{course['subject']}": course["title"]
                     for course in courses if course["grade"] == grade
                 }
-                self.assert_card_links(page, "subject-card", expected)
+                cards = self.assert_card_links(page, "subject-card", set(titles))
+                for path, title in titles.items():
+                    with self.subTest(course=path):
+                        heading = " ".join(cards.headings[path].split())
+                        self.assertTrue(heading, "Missing or blank course card heading")
+                        self.assertEqual(heading, " ".join(title.split()))
 
     def test_catalog_lesson_links(self):
         courses = get_available_courses()
