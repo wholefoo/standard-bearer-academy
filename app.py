@@ -242,6 +242,7 @@ def submit_quiz():
     try:
         previous = record_quiz_score(
             student_id=1,
+            expected_username="default",
             grade=grade,
             subject=subject,
             quiz_id=actual_quiz_id,

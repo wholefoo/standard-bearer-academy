@@ -94,10 +94,18 @@ def record_completed_lesson(student_id, grade, subject, lesson_id, unit=None):
 
 
 def record_quiz_score(student_id, grade, subject, quiz_id, score, total, percentage,
-                      answers=None, unit=None, *, attempt_id=None, results=None):
+                      answers=None, unit=None, *, attempt_id=None, results=None,
+                      expected_username=None):
     conn = get_db()
     try:
         with conn.cursor() as cur:
+            if expected_username is not None:
+                # Prevent a rename between the identity check and insert or replay.
+                cur.execute("""
+                    SELECT 1 FROM students WHERE id = %s AND username = %s FOR SHARE
+                """, (student_id, expected_username))
+                if cur.fetchone() is None:
+                    raise ValueError("Quiz score recipient does not match the expected account")
             cur.execute("""
                 INSERT INTO quiz_scores (student_id, grade, subject, unit, quiz_id, score,
                                          total, percentage, answers, attempt_id, results)

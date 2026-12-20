@@ -157,6 +157,38 @@ class RestartPersistenceTest(IsolatedPostgresTest):
         self.assertEqual(self.read_records(), (lessons, attempts))
 
 
+class GuestIdentityTest(IsolatedPostgresTest):
+    def test_named_student_at_guest_id_keeps_original_history(self):
+        from app import app
+        db.init_db()
+        with closing(db.get_db()) as conn, conn, conn.cursor() as cur:
+            cur.execute("UPDATE students SET username = 'named' WHERE id = 1")
+        db.init_db()
+        quiz_id = load_course('grade1', 'math')['quiz_id']
+        questions = load_quiz('grade1', 'math', quiz_id)['questions']
+        answers = {str(q['id']): q['correct'] for q in questions}
+        existing = str(uuid4())
+        db.record_quiz_score(1, 'grade1', 'math', quiz_id, 0, len(questions), 0,
+                             answers={}, attempt_id=existing)
+        before = db.get_quiz_history(1)
+        self.assertEqual(len(before), 1)
+        for extra in ({}, {'attempt_id': str(uuid4())}, {'attempt_id': existing}):
+            with self.subTest(extra=extra):
+                response = app.test_client().post('/api/quiz/submit', json={
+                    'grade': 'grade1', 'subject': 'math', 'quiz_id': quiz_id,
+                    'answers': answers, **extra
+                })
+                self.assertEqual(response.status_code, 200)
+                result = response.get_json()
+                self.assertIs(result['saved'], False)
+                self.assertEqual(result['score'], len(questions))
+                self.assertEqual(result['total'], len(questions))
+                self.assertEqual(result['percentage'], 100)
+                self.assertEqual([r['explanation'] for r in result['results']],
+                                 [q['explanation'] for q in questions])
+                self.assertEqual(db.get_quiz_history(1), before)
+
+
 class QuizPersistenceTest(IsolatedPostgresTest):
     @classmethod
     def setUpClass(cls):
