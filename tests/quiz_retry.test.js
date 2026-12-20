@@ -134,6 +134,32 @@ test('retry save keeps feedback and sends one original attempt until saving reco
     for (const request of requests) assert.deepEqual(request, requests[0]);
 });
 
+test('edited retries get a distinct attempt ID and restoring answers reuses the original', async () => {
+    const {nodes, button, groups, requests} = quizPage(count => {
+        if (count <= 2) throw new TypeError('offline');
+        return Response.json(grade);
+    });
+
+    await button.click();
+    assert.equal(nodes.submissionError.hidden, false);
+    assert.deepEqual(requests[0].answers, {'1': 0, '2': 1});
+    assert.ok(requests[0].attempt_id);
+
+    groups[2][0].click();
+    await button.click();
+    assert.equal(nodes.submissionError.hidden, false);
+    assert.deepEqual(requests[1].answers, {'1': 0, '2': 0});
+    assert.ok(requests[1].attempt_id);
+    assert.notEqual(requests[1].attempt_id, requests[0].attempt_id);
+
+    groups[2][1].click();
+    await button.click();
+    assert.equal(requests.length, 3);
+    assert.deepEqual(requests[2], requests[0]);
+    assert.equal(nodes.submissionError.hidden, true);
+    assert.ok(nodes.resultsBox.classList.has('show'));
+});
+
 for (const [scenario, failure] of Object.entries({
     'grading never responds': stalled,
     'connection lost': () => Promise.reject(new TypeError('offline')),
