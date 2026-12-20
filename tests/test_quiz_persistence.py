@@ -3,7 +3,9 @@ import multiprocessing
 import subprocess
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
+from threading import Barrier, Event
 from unittest.mock import Mock, patch
 from uuid import uuid4
 
@@ -311,6 +313,55 @@ class QuizPersistenceTest(IsolatedPostgresTest):
 
     def test_committed_submission_visible_on_new_connection(self):
         self.submit_and_read()
+
+    def test_simultaneous_submissions_share_one_saved_attempt(self):
+        quiz_id = load_course('grade1', 'math')['quiz_id']
+        quiz = load_quiz('grade1', 'math', quiz_id)
+        first, *rest = quiz['questions']
+        answers = {str(q['id']): q['correct'] for q in quiz['questions']}
+        payload = dict(grade='grade1', subject='math', quiz_id=quiz_id,
+                       answers=answers, attempt_id=str(uuid4()))
+        before = {row['id'] for row in db.get_quiz_history(1)}
+        overlapped = Event()
+        barrier = Barrier(2, action=overlapped.set, timeout=10)
+
+        class SynchronizedCursor(RealDictCursor):
+            def execute(self, query, vars=None):
+                if query.lstrip().startswith('INSERT INTO quiz_scores'):
+                    barrier.wait()
+                return super().execute(query, vars)
+
+        def connect():
+            return psycopg2.connect(**self.connection, cursor_factory=SynchronizedCursor,
+                                    options='-c statement_timeout=15000')
+
+        def submit():
+            return self.app.test_client().post('/api/quiz/submit', json=payload)
+
+        # Distinguish replaying the winner's feedback from returning local grading.
+        revised = dict(quiz, questions=[dict(first, explanation='Revised feedback'), *rest])
+        with patch.object(db, 'get_db', side_effect=connect), \
+                patch('app.load_quiz', side_effect=[quiz, revised]), \
+                ThreadPoolExecutor(max_workers=2) as pool:
+            requests = [pool.submit(submit) for _ in range(2)]
+            responses = [request.result(timeout=30) for request in requests]
+
+        self.assertTrue(overlapped.is_set())
+        self.assertEqual([r.status_code for r in responses], [200, 200])
+        result = responses[0].get_json()
+        self.assertEqual(responses[1].get_json(), result)
+        self.assertIs(result['saved'], True)
+        self.assertEqual(result['score'], len(answers))
+        self.assertEqual(len(result['results']), len(answers))
+
+        with closing(db.get_db()) as conn, conn.cursor() as cur:
+            cur.execute("SELECT * FROM quiz_scores WHERE student_id = 1")
+            added = [row for row in cur.fetchall() if row['id'] not in before]
+        self.assertEqual(len(added), 1)
+        for key, value in payload.items():
+            self.assertEqual(added[0][key], value, key)
+        for key in ('score', 'total', 'percentage', 'results'):
+            self.assertEqual(added[0][key], result[key], key)
 
     def test_lost_response_replays_original_feedback_but_retake_saves_again(self):
         client = self.app.test_client()
