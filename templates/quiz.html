@@ -75,6 +75,10 @@
             <p class="save-warning" id="saveWarning" role="alert" hidden>
                 <strong>Your score was not saved.</strong> Write it down before leaving this page.
             </p>
+            <div id="saveStatus" role="status"></div>
+            <div id="retrySaveActions" hidden>
+                <button type="button" class="btn btn-primary" id="retrySave">Retry save</button>
+            </div>
             <div class="message" id="scoreMessage"></div>
             <div style="display: flex; gap: 16px; justify-content: center;">
                 <a href="/quiz/{{ grade }}/{{ subject }}" class="btn btn-primary">Try Again</a>
@@ -129,42 +133,13 @@ quizForm.addEventListener('change', function(event) {
     updateGaps(event.target.closest('.question-card'), false);
 });
 
-document.getElementById('submitQuiz').addEventListener('click', function() {
-    if (this.disabled) return;
-
-    const answers = {};
-    const totalQuestions = {{ questions|length }};
-
-    for (const card of questionCards) {
-        const selected = card.querySelector('input:checked');
-        if (selected) {
-            answers[card.dataset.questionId] = Number(selected.value);
-        } else {
-            updateGaps(null, true);
-            return;
-        }
-    }
-
-    const answerKey = JSON.stringify(answers);
-    if (!attempts.has(answerKey)) attempts.set(answerKey, crypto.randomUUID());
-    const choices = quizForm.querySelectorAll('input[type="radio"]');
-    for (const choice of choices) choice.disabled = true;
-    this.disabled = true;
-    this.textContent = 'Submitting…';
-    const submissionError = document.getElementById('submissionError');
-    submissionError.hidden = true;
+function requestGrade(body, answers, totalQuestions) {
     const controller = new AbortController();
     const grading = fetch('/api/quiz/submit', {
         signal: controller.signal,
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            attempt_id: attempts.get(answerKey),
-            answers: answers,
-            grade: '{{ grade }}',
-            subject: '{{ subject }}',
-            quiz_id: '{{ quiz_data.id }}'
-        })
+        body
     })
     .then(response => {
         if (!response.ok) throw new Error('Quiz submission failed');
@@ -195,7 +170,68 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
             }
         }
         return data;
-    })
+    });
+}
+
+function offerSaveRetry(submitAttempt, original, summary, warning) {
+    const actions = document.getElementById('retrySaveActions');
+    const retry = document.getElementById('retrySave');
+    const status = document.getElementById('saveStatus');
+    actions.hidden = false;
+    retry.addEventListener('click', async () => {
+        if (retry.disabled) return;
+        retry.disabled = true;
+        status.textContent = 'Saving…';
+        try {
+            const data = await submitAttempt();
+            if (data.saved !== true || data.score !== original.score || data.percentage !== original.percentage) {
+                throw new Error('Score save not confirmed');
+            }
+        } catch {
+            status.textContent = 'We couldn’t confirm the save. Please try again.';
+            retry.disabled = false;
+            return;
+        }
+        actions.hidden = true;
+        warning.hidden = true;
+        summary.setAttribute('aria-describedby', 'scoreDisplay scoreFraction saveStatus');
+        status.textContent = 'Your score was saved.';
+    });
+}
+
+document.getElementById('submitQuiz').addEventListener('click', function() {
+    if (this.disabled) return;
+
+    const answers = {};
+    const totalQuestions = {{ questions|length }};
+
+    for (const card of questionCards) {
+        const selected = card.querySelector('input:checked');
+        if (selected) {
+            answers[card.dataset.questionId] = Number(selected.value);
+        } else {
+            updateGaps(null, true);
+            return;
+        }
+    }
+
+    const answerKey = JSON.stringify(answers);
+    if (!attempts.has(answerKey)) attempts.set(answerKey, crypto.randomUUID());
+    const choices = quizForm.querySelectorAll('input[type="radio"]');
+    for (const choice of choices) choice.disabled = true;
+    this.disabled = true;
+    this.textContent = 'Submitting…';
+    const submissionError = document.getElementById('submissionError');
+    submissionError.hidden = true;
+    const body = JSON.stringify({
+        attempt_id: attempts.get(answerKey),
+        answers,
+        grade: '{{ grade }}',
+        subject: '{{ subject }}',
+        quiz_id: '{{ quiz_data.id }}'
+    });
+    const submitAttempt = () => requestGrade(body, answers, totalQuestions);
+    return submitAttempt()
     .then(data => {
         this.style.display = 'none';
 
@@ -234,6 +270,7 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
         const summary = document.getElementById('resultsBox');
         const warning = document.getElementById('saveWarning');
         warning.hidden = data.saved !== false;
+        if (!warning.hidden) offerSaveRetry(submitAttempt, data, summary, warning);
         // Hidden elements referenced by aria-describedby can still be read aloud.
         summary.setAttribute('aria-describedby', warning.hidden
             ? 'scoreDisplay scoreFraction' : 'scoreDisplay scoreFraction saveWarning');

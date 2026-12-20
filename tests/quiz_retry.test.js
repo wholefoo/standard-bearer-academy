@@ -23,6 +23,117 @@ test('quiz results are a labelled region outside the regular tab order', () => {
     assert.match(html, /id="saveWarning"[^>]*>\s*<strong>Your score was not saved\.<\/strong> Write it down/);
 });
 
+function quizPage(respond) {
+    const element = () => ({style: {}, classList: new Set(), scrollIntoView() {}});
+    const nodes = Object.fromEntries([...html.matchAll(/ id="(\w+)"/g)].map(m => [m[1], element()]));
+    const focused = [];
+    nodes.resultsBox.setAttribute = function(name, value) { this[name] = value; };
+    nodes.resultsBox.focus = function() {
+        focused.push({
+            visible: this.classList.has('show'),
+            description: this['aria-describedby'],
+            score: nodes.scoreDisplay.textContent,
+            fraction: nodes.scoreFraction.textContent,
+            warningHidden: nodes.saveWarning.hidden,
+        });
+    };
+    const button = nodes.submitQuiz;
+    button.addEventListener = nodes.retrySave.addEventListener = nodes.nextUnanswered.addEventListener = function(event, handler) {
+        this[event] = handler;
+    };
+    const cards = {};
+    const groups = {};
+    for (const id of [1, 2]) {
+        const inputs = groups[id] = [0, 1].map(index => ({
+            value: String(index), checked: index === id - 1, disabled: false,
+            click() {
+                if (!this.disabled) inputs.forEach(input => input.checked = input === this);
+            },
+        }));
+        const options = inputs.map(input => ({...element(), querySelector: () => input}));
+        cards[`[data-question-id="${id}"]`] = {
+            dataset: {questionId: String(id)},
+            querySelector: () => inputs.find(input => input.checked),
+            querySelectorAll: () => options,
+        };
+        nodes[`explanation-${id}`] = element();
+    }
+    const radios = Object.values(groups).flat();
+    nodes.quizForm.querySelectorAll = selector => {
+        if (selector === '.question-card') return Object.values(cards);
+        assert.equal(selector, 'input[type="radio"]');
+        return radios;
+    };
+    const checked = () => Object.fromEntries(Object.entries(groups).map(([id, inputs]) =>
+        [id, Number(inputs.find(input => input.checked).value)]));
+    nodes.quizForm.addEventListener = () => {};
+    const requests = [];
+    const signals = [];
+    const page = {
+        crypto, AbortController, setTimeout, clearTimeout,
+        document: {getElementById: id => nodes[id], querySelector: selector => cards[selector]},
+        async fetch(url, options) {
+            signals.push(options.signal);
+            requests.push(JSON.parse(options.body));
+            return respond(requests.length);
+        },
+    };
+    vm.runInNewContext(script, {...page});
+
+    return {nodes, button, focused, groups, radios, checked, signals, requests, page};
+}
+
+test('retry save keeps feedback and sends one original attempt until saving recovers', async () => {
+    const recovered = Promise.withResolvers();
+    const {nodes, button, focused, radios, requests} = quizPage(count => {
+        if (count === 2) throw new TypeError('offline');
+        if (count === 4) return recovered.promise;
+        return Response.json({...grade, saved: false});
+    });
+    await button.click();
+    const retry = nodes.retrySave;
+    function checkFeedback() {
+        assert.ok(nodes.resultsBox.classList.has('show'));
+        assert.equal(nodes.scoreDisplay.textContent, '100%');
+        assert.equal(nodes.scoreFraction.textContent, '2 out of 2 correct');
+        assert.ok(nodes['explanation-1'].classList.has('show'));
+        assert.match(nodes['explanation-1'].textContent, /Well done/);
+        assert.ok(radios.every(input => input.disabled));
+        assert.equal(button.style.display, 'none');
+        assert.equal(nodes.submissionError.hidden, true);
+        assert.equal(focused.length, 1);
+    }
+    assert.equal(nodes.retrySaveActions.hidden, false);
+    assert.ok(requests[0].attempt_id);
+    // Saving must use the submission snapshot, not read the form again.
+    radios[0].value = '1';
+    for (let count = 2; count <= 3; count++) {
+        await retry.click();
+        assert.equal(requests.length, count);
+        assert.equal(nodes.saveWarning.hidden, false);
+        assert.equal(nodes.retrySaveActions.hidden, false);
+        assert.equal(retry.disabled, false);
+        assert.match(nodes.saveStatus.textContent, /try again/);
+        checkFeedback();
+    }
+    const pending = retry.click();
+    retry.click();
+    assert.equal(requests.length, 4);
+    assert.equal(retry.disabled, true);
+    assert.equal(nodes.saveStatus.textContent, 'Saving…');
+    checkFeedback();
+    recovered.resolve(Response.json(grade));
+    await pending;
+    checkFeedback();
+    assert.equal(nodes.saveWarning.hidden, true);
+    assert.equal(nodes.retrySaveActions.hidden, true);
+    assert.equal(nodes.saveStatus.textContent, 'Your score was saved.');
+    assert.equal(nodes.resultsBox['aria-describedby'], 'scoreDisplay scoreFraction saveStatus');
+    await retry.click();
+    assert.equal(requests.length, 4);
+    for (const request of requests) assert.deepEqual(request, requests[0]);
+});
+
 for (const [scenario, failure] of Object.entries({
     'grading never responds': stalled,
     'connection lost': () => Promise.reject(new TypeError('offline')),
@@ -32,64 +143,12 @@ for (const [scenario, failure] of Object.entries({
 })) {
     test(`retry without reselecting answers after ${scenario}`, async t => {
         t.mock.timers.enable({apis: ['setTimeout']});
-        const element = () => ({style: {}, classList: new Set(), scrollIntoView() {}});
-        const nodes = Object.fromEntries([...html.matchAll(/ id="(\w+)"/g)].map(m => [m[1], element()]));
-        const focused = [];
-        nodes.resultsBox.setAttribute = function(name, value) { this[name] = value; };
-        nodes.resultsBox.focus = function() {
-            focused.push({
-                visible: this.classList.has('show'),
-                description: this['aria-describedby'],
-                score: nodes.scoreDisplay.textContent,
-                fraction: nodes.scoreFraction.textContent,
-                warningHidden: nodes.saveWarning.hidden,
-            });
-        };
-        const button = nodes.submitQuiz;
-        button.addEventListener = nodes.nextUnanswered.addEventListener = function(event, handler) {
-            this[event] = handler;
-        };
-        const cards = {};
-        const groups = {};
-        for (const id of [1, 2]) {
-            const inputs = groups[id] = [0, 1].map(index => ({
-                value: String(index), checked: index === id - 1, disabled: false,
-                click() {
-                    if (!this.disabled) inputs.forEach(input => input.checked = input === this);
-                },
-            }));
-            const options = inputs.map(input => ({...element(), querySelector: () => input}));
-            cards[`[data-question-id="${id}"]`] = {
-                dataset: {questionId: String(id)},
-                querySelector: () => inputs.find(input => input.checked),
-                querySelectorAll: () => options,
-            };
-            nodes[`explanation-${id}`] = element();
-        }
-        const radios = Object.values(groups).flat();
-        nodes.quizForm.querySelectorAll = selector => {
-            if (selector === '.question-card') return Object.values(cards);
-            assert.equal(selector, 'input[type="radio"]');
-            return radios;
-        };
-        const checked = () => Object.fromEntries(Object.entries(groups).map(([id, inputs]) =>
-            [id, Number(inputs.find(input => input.checked).value)]));
         const delayedGrade = Promise.withResolvers();
-        nodes.quizForm.addEventListener = () => {};
-        const requests = [];
-        const signals = [];
-        const page = {
-            crypto, AbortController, setTimeout, clearTimeout,
-            document: {getElementById: id => nodes[id], querySelector: selector => cards[selector]},
-            async fetch(url, options) {
-                signals.push(options.signal);
-                requests.push(JSON.parse(options.body));
-                if (requests.length === 1) return failure();
-                if (requests.length === 2) return delayedGrade.promise;
-                return Response.json({...grade, saved: false});
-            },
-        };
-        vm.runInNewContext(script, {...page});
+        const {nodes, button, focused, groups, radios, checked, signals, requests, page} = quizPage(count => {
+            if (count === 1) return failure();
+            if (count === 2) return delayedGrade.promise;
+            return Response.json({...grade, saved: false});
+        });
 
         const first = button.click();
         if (failure === stalled) {
