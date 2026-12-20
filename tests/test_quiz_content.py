@@ -1,10 +1,35 @@
 """Run with python -m unittest discover -s tests -p test_quiz_content.py -v."""
+import json
+from pathlib import Path
 import unittest
 
+import content_loader
 from content_loader import get_available_courses, load_course, load_quiz
 
 
 class QuizContentTest(unittest.TestCase):
+    def test_unreferenced_quizzes(self):
+        root = Path(content_loader.LESSONS_DIR)
+        unreferenced = []
+        for path in sorted(root.rglob("*.json")):
+            if path.name == "course.json":
+                continue
+            data = json.loads(path.read_text(encoding="utf-8"))
+            # Match the draft quiz distinction used by the lesson listing test.
+            if "questions" not in data or "content" in data:
+                continue
+            parts = path.relative_to(root).parts
+            if len(parts) == 3:
+                grade, subject, _ = parts
+                course = load_course(grade, subject) or {}
+                if path.stem == course.get("quiz_id"):
+                    continue
+            unreferenced.append(str(path.relative_to(root.parent)))
+
+        if unreferenced:
+            self.fail("Quizzes not referenced by their course.json quiz_id "
+                      "(check for drafts or omissions):\n" + "\n".join(unreferenced))
+
     def test_course_quiz_questions(self):
         courses = get_available_courses()
         self.assertTrue(courses, "No courses discovered")
