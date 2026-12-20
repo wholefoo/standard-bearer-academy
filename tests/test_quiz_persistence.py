@@ -94,6 +94,36 @@ class StudentIdTest(IsolatedPostgresTest):
                                  ['default', 'first', 'second'])
 
 
+class StudentForeignKeyTest(IsolatedPostgresTest):
+    def test_unknown_student_rejected_before_valid_writes(self):
+        db.init_db()
+        unknown = 999
+        lesson = ('grade1', 'math', 'lesson1')
+        quiz = ('grade1', 'math', 'quiz1', 1, 2, 50)
+
+        with self.assertRaises(psycopg2.errors.ForeignKeyViolation):
+            db.record_completed_lesson(unknown, *lesson)
+        with self.assertRaises(psycopg2.errors.ForeignKeyViolation):
+            db.record_quiz_score(unknown, *quiz)
+
+        with closing(psycopg2.connect(**self.connection)) as conn, conn.cursor() as cur:
+            cur.execute("SELECT student_id FROM completed_lessons")
+            self.assertEqual(cur.fetchall(), [])
+            cur.execute("SELECT student_id FROM quiz_scores")
+            self.assertEqual(cur.fetchall(), [])
+
+        db.record_completed_lesson(1, *lesson)
+        db.record_quiz_score(1, *quiz)
+        with closing(psycopg2.connect(**self.connection)) as conn, conn.cursor() as cur:
+            cur.execute("SELECT student_id, grade, subject, lesson_id FROM completed_lessons")
+            self.assertEqual(cur.fetchall(), [(1, *lesson)])
+            cur.execute("""
+                SELECT student_id, grade, subject, quiz_id, score, total, percentage
+                FROM quiz_scores
+            """)
+            self.assertEqual(cur.fetchall(), [(1, *quiz)])
+
+
 class StudentProgressTest(IsolatedPostgresTest):
     def test_completed_lessons_by_student_grade_and_subject(self):
         db.init_db()
