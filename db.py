@@ -158,7 +158,7 @@ def get_quiz_history(student_id, grade=None, subject=None):
             if subject:
                 query += " AND subject = %s"
                 params.append(subject)
-            query += " ORDER BY completed_at DESC, id DESC"
+            query += " ORDER BY completed_at DESC NULLS LAST, id DESC"
             cur.execute(query, params)
             return cur.fetchall()
     finally:

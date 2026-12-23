@@ -491,13 +491,16 @@ class QuizPersistenceTest(IsolatedPostgresTest):
                 # Tied retakes should appear in descending ID order, not score order.
                 ('grade1', 'math', 8, 80, '2025-01-01 11:00'),
                 ('grade1', 'math', 6, 60, '2025-01-01 11:00'),
+                # Undated retakes come last, still in descending ID order.
+                ('grade1', 'math', 9, 90, None),
+                ('grade1', 'math', 7, 70, None),
             ])
 
         for filters, expected in [
-            ({}, [3, 2, 6, 8, 5, 4, 1]),
-            ({'grade': 'grade1'}, [3, 2, 6, 8, 5, 1]),
-            ({'subject': 'math'}, [3, 6, 8, 5, 4, 1]),
-            ({'grade': 'grade1', 'subject': 'math'}, [3, 6, 8, 5, 1]),
+            ({}, [3, 2, 6, 8, 5, 4, 1, 7, 9]),
+            ({'grade': 'grade1'}, [3, 2, 6, 8, 5, 1, 7, 9]),
+            ({'subject': 'math'}, [3, 6, 8, 5, 4, 1, 7, 9]),
+            ({'grade': 'grade1', 'subject': 'math'}, [3, 6, 8, 5, 1, 7, 9]),
         ]:
             with self.subTest(filters=filters):
                 history = db.get_quiz_history(4, **filters)
