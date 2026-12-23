@@ -152,6 +152,29 @@ class StudentForeignKeyTest(IsolatedPostgresTest):
             self.assertEqual(cur.fetchall(), [(1, *quiz)])
 
 
+class LessonRetryTest(IsolatedPostgresTest):
+    def test_retry_preserves_original_completion(self):
+        db.init_db()
+        lesson = (1, 'grade1', 'math', 'lesson1')
+
+        def read_completions():
+            with closing(db.get_db()) as conn, conn.cursor() as cur:
+                cur.execute("""
+                    SELECT id, completed_at FROM completed_lessons
+                    WHERE student_id = %s AND grade = %s AND subject = %s AND lesson_id = %s
+                """, lesson)
+                return cur.fetchall()
+
+        db.record_completed_lesson(*lesson)
+        original = read_completions()
+        self.assertEqual(len(original), 1)
+        self.assertIsNotNone(original[0]['completed_at'])
+
+        # Each call opens a fresh connection through the isolated database fixture.
+        db.record_completed_lesson(*lesson)
+        self.assertEqual(read_completions(), original)
+
+
 class StudentProgressTest(IsolatedPostgresTest):
     def test_completed_lessons_by_student_grade_and_subject(self):
         db.init_db()
