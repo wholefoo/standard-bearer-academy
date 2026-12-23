@@ -91,6 +91,16 @@ class LessonLinkTest(unittest.TestCase):
         self.assertTrue(GRADE_LEVELS, "No grades configured")
         self.assert_card_links("/", "grade-card", {f"/grade/{grade}" for grade in GRADE_LEVELS})
 
+    def test_dashboard_grade_cards(self):
+        from app import GRADE_LEVELS, USER_ROLES
+
+        self.assertTrue(USER_ROLES, "No roles configured")
+        self.assertTrue(GRADE_LEVELS, "No grades configured")
+        expected = {f"/grade/{grade}" for grade in GRADE_LEVELS}
+        for role in USER_ROLES:
+            with self.subTest(role=role):
+                self.assert_card_links(f"/dashboard?role={role}", "grade-card", expected)
+
     def test_grade_course_cards(self):
         from app import GRADE_LEVELS
 
