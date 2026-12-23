@@ -83,6 +83,42 @@ function quizPage(respond, total = 2) {
     return {nodes, button, focused, groups, radios, checked, signals, requests, page};
 }
 
+test('rapid submit clicks keep one request and lock controls until grading settles', async () => {
+    const response = Promise.withResolvers();
+    const body = Promise.withResolvers();
+    const {nodes, button, radios, requests, focused} = quizPage(() => response.promise);
+
+    function checkPending() {
+        assert.equal(requests.length, 1);
+        assert.equal(button.disabled, true);
+        assert.equal(button.textContent, 'Submitting…');
+        assert.ok(radios.every(input => input.disabled));
+        assert.equal(nodes.resultsBox.classList.has('show'), false);
+        assert.equal(nodes.submissionError.hidden, true);
+    }
+
+    const pending = button.click();
+    checkPending();
+    // The harness calls the handler directly, even when the button is disabled.
+    button.click();
+    button.click();
+    checkPending();
+
+    response.resolve({ok: true, json: () => body.promise});
+    await new Promise(resolve => setImmediate(resolve));
+    checkPending();
+    button.click();
+    checkPending();
+
+    body.resolve(grade);
+    await pending;
+    assert.equal(requests.length, 1);
+    assert.equal(button.style.display, 'none');
+    assert.ok(radios.every(input => input.disabled));
+    assert.equal(nodes.scoreDisplay.textContent, '100%');
+    assert.equal(focused.length, 1);
+});
+
 test('retry save keeps feedback and sends one original attempt until saving recovers', async () => {
     const recovered = Promise.withResolvers();
     const {nodes, button, focused, radios, requests} = quizPage(count => {
