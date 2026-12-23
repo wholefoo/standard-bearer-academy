@@ -93,6 +93,7 @@
 <script>
 const quizForm = document.getElementById('quizForm');
 const questionCards = Array.from(quizForm.querySelectorAll('.question-card'));
+const cardsById = new Map(questionCards.map(card => [card.dataset.questionId, card]));
 // A fresh page (Try Again) starts over, even for identical answers.
 const attempts = new Map();
 const gradingTimeoutMs = 15000;
@@ -166,7 +167,10 @@ function requestGrade(body, answers, totalQuestions) {
         for (const result of data.results) {
             if (!result || !remaining.delete(String(result.id)) ||
                 result.user_answer !== answers[result.id] || typeof result.correct !== 'boolean' ||
-                !Number.isInteger(result.correct_answer) || typeof result.explanation !== 'string') {
+                !Number.isInteger(result.correct_answer) || result.correct_answer < 0 ||
+                result.correct_answer >= cardsById.get(String(result.id)).querySelectorAll('.option-label').length ||
+                result.correct !== (result.user_answer === result.correct_answer) ||
+                typeof result.explanation !== 'string') {
                 throw new Error('Invalid question result');
             }
             if (result.correct) correctCount++;
@@ -245,7 +249,7 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
         this.style.display = 'none';
 
         data.results.forEach(r => {
-            const card = document.querySelector('[data-question-id="' + r.id + '"]');
+            const card = cardsById.get(String(r.id));
             const options = card.querySelectorAll('.option-label');
 
             options.forEach((opt, idx) => {

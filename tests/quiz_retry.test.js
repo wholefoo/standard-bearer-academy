@@ -185,6 +185,13 @@ for (const [scenario, failure] of Object.entries({
     'HTTP error even with a valid body': () => Response.json(grade, {status: 503}),
     'invalid JSON': () => new Response('broken'),
     'missing question result': () => Response.json({...grade, results: [grade.results[0], null]}),
+    'different answers marked correct': () => Response.json({...grade,
+        results: [grade.results[0], {...grade.results[1], correct_answer: 0}]}),
+    'matching answers marked incorrect': () => Response.json({...grade, score: 1, percentage: 50,
+        results: [grade.results[0], {...grade.results[1], correct: false}]}),
+    ...Object.fromEntries([-1, 2].map(index => [`unavailable correct option ${index}`, () =>
+        Response.json({...grade, score: 1, percentage: 50,
+            results: [grade.results[0], {...grade.results[1], correct: false, correct_answer: index}]})])),
     'score contradicts correct results': () => Response.json({...grade, score: 1, percentage: 50}),
     'negative score': () => Response.json({...grade, score: -1}),
     'score exceeds total': () => Response.json({...grade, score: 3}),
@@ -220,7 +227,13 @@ for (const [scenario, failure] of Object.entries({
         assert.equal(nodes.resultsBox.classList.has('show'), false);
         assert.equal(nodes.scoreDisplay.textContent, undefined);
         assert.equal(nodes.scoreFraction.textContent, undefined);
-        assert.equal(nodes['explanation-1'].classList.has('show'), false);
+        for (const {id} of grade.results) {
+            assert.equal(nodes[`explanation-${id}`].classList.has('show'), false);
+            const card = page.document.querySelector(`[data-question-id="${id}"]`);
+            for (const option of card.querySelectorAll('.option-label')) {
+                assert.ok(!option.classList.has('correct') && !option.classList.has('incorrect'));
+            }
+        }
         assert.ok(radios.every(input => !input.disabled));
         assert.deepEqual(checked(), requests[0].answers);
 
