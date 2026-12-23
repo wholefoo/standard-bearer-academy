@@ -162,12 +162,21 @@ function requestGrade(body, answers, totalQuestions) {
             throw new Error('Incomplete quiz results');
         }
         const remaining = new Set(Object.keys(answers));
+        let correctCount = 0;
         for (const result of data.results) {
             if (!result || !remaining.delete(String(result.id)) ||
                 result.user_answer !== answers[result.id] || typeof result.correct !== 'boolean' ||
                 !Number.isInteger(result.correct_answer) || typeof result.explanation !== 'string') {
                 throw new Error('Invalid question result');
             }
+            if (result.correct) correctCount++;
+        }
+        // Python's round() chooses the even integer on exact half ties.
+        const percent = totalQuestions ? (correctCount / totalQuestions) * 100 : 0;
+        const lower = Math.floor(percent);
+        const expected = percent - lower === 0.5 ? lower + lower % 2 : Math.round(percent);
+        if (data.score !== correctCount || data.percentage !== expected) {
+            throw new Error('Inconsistent quiz score');
         }
         return data;
     });

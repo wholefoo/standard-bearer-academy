@@ -23,7 +23,7 @@ test('quiz results are a labelled region outside the regular tab order', () => {
     assert.match(html, /id="saveWarning"[^>]*>\s*<strong>Your score was not saved\.<\/strong> Write it down/);
 });
 
-function quizPage(respond) {
+function quizPage(respond, total = 2) {
     const element = () => ({style: {}, classList: new Set(), scrollIntoView() {}});
     const nodes = Object.fromEntries([...html.matchAll(/ id="(\w+)"/g)].map(m => [m[1], element()]));
     const focused = [];
@@ -43,9 +43,9 @@ function quizPage(respond) {
     };
     const cards = {};
     const groups = {};
-    for (const id of [1, 2]) {
+    for (let id = 1; id <= total; id++) {
         const inputs = groups[id] = [0, 1].map(index => ({
-            value: String(index), checked: index === id - 1, disabled: false,
+            value: String(index), checked: index === (id - 1) % 2, disabled: false,
             click() {
                 if (!this.disabled) inputs.forEach(input => input.checked = input === this);
             },
@@ -78,7 +78,7 @@ function quizPage(respond) {
             return respond(requests.length);
         },
     };
-    vm.runInNewContext(script, {...page});
+    vm.runInNewContext(script.replace('totalQuestions = 2', `totalQuestions = ${total}`), {...page});
 
     return {nodes, button, focused, groups, radios, checked, signals, requests, page};
 }
@@ -160,12 +160,37 @@ test('edited retries get a distinct attempt ID and restoring answers reuses the 
     assert.ok(nodes.resultsBox.classList.has('show'));
 });
 
+for (const [score, percentage] of [[1, 12], [3, 38]]) {
+    test(`rounds ${score}/8 to ${percentage}% like the server`, async () => {
+        const results = Array.from({length: 8}, (_, i) => ({
+            id: i + 1, correct: i < score, user_answer: i % 2,
+            correct_answer: i < score ? i % 2 : 1 - i % 2, explanation: '',
+        }));
+        const {nodes, button} = quizPage(count => Response.json({
+            total: 8, score, results, saved: true,
+            percentage: count === 1 ? (score === 1 ? 13 : 37) : percentage,
+        }), 8);
+        await button.click();
+        assert.equal(nodes.submissionError.hidden, false);
+        assert.equal(nodes.resultsBox.classList.has('show'), false);
+        await button.click();
+        assert.equal(nodes.scoreDisplay.textContent, `${percentage}%`);
+        assert.equal(nodes.resultsBox.classList.has('show'), true);
+    });
+}
+
 for (const [scenario, failure] of Object.entries({
     'grading never responds': stalled,
     'connection lost': () => Promise.reject(new TypeError('offline')),
     'HTTP error even with a valid body': () => Response.json(grade, {status: 503}),
     'invalid JSON': () => new Response('broken'),
     'missing question result': () => Response.json({...grade, results: [grade.results[0], null]}),
+    'score contradicts correct results': () => Response.json({...grade, score: 1, percentage: 50}),
+    'negative score': () => Response.json({...grade, score: -1}),
+    'score exceeds total': () => Response.json({...grade, score: 3}),
+    'percentage contradicts score': () => Response.json({...grade, percentage: 99}),
+    'negative percentage': () => Response.json({...grade, percentage: -1}),
+    'percentage exceeds 100': () => Response.json({...grade, percentage: 101}),
 })) {
     test(`retry without reselecting answers after ${scenario}`, async t => {
         t.mock.timers.enable({apis: ['setTimeout']});
@@ -193,6 +218,9 @@ for (const [scenario, failure] of Object.entries({
         assert.equal(button.textContent, 'Submit Quiz');
         assert.notEqual(button.style.display, 'none');
         assert.equal(nodes.resultsBox.classList.has('show'), false);
+        assert.equal(nodes.scoreDisplay.textContent, undefined);
+        assert.equal(nodes.scoreFraction.textContent, undefined);
+        assert.equal(nodes['explanation-1'].classList.has('show'), false);
         assert.ok(radios.every(input => !input.disabled));
         assert.deepEqual(checked(), requests[0].answers);
 
