@@ -10,3 +10,6 @@ dependencies = [
     "psycopg2-binary>=2.9.13",
     "werkzeug>=3.1.9",
 ]
+
+[dependency-groups]
+dev = ["selenium>=4.26,<5"]

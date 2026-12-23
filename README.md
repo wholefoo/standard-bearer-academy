@@ -120,6 +120,20 @@ python app.py
 
 The application runs on **port 5000**. The database tables are initialized automatically on startup via `init_db()`.
 
+### Quiz keyboard tests
+
+Run the simulated DOM suite and the separate Firefox integration test from the project root.
+Firefox and geckodriver must be on PATH (configured in `.replit`). Install the development
+dependencies once in the active Python environment:
+
+```bash
+uv export --locked --only-group dev --no-emit-project | uv pip install -r -
+node --test tests/quiz_retry.test.js
+python -m unittest discover -s tests/browser -v
+```
+
+The browser test starts its own temporary Flask server and blocks score submissions.
+
 ### Before publishing
 
 Run the Gunicorn smoke test separately from the syntax-only `npm run build`:

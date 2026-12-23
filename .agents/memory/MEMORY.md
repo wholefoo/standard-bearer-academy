@@ -1,0 +1,1 @@
+- [Firefox keyboard checks](firefox-focus.md) — allow native focus outlines to finish appearing.
