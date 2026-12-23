@@ -69,7 +69,7 @@
       "name": "How many courses and lessons are available?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The platform currently offers {{ curriculum_stats.course_count }} courses containing {{ curriculum_stats.lesson_count }} lessons and {{ curriculum_stats.quiz_count }} course quizzes. The curriculum spans 15 grade levels (PreK through 12th grade)."
+        "text": "The platform currently offers {{ curriculum_stats.course_count }} courses containing {{ curriculum_stats.lesson_count }} lessons and {{ curriculum_stats.quiz_count }} course quizzes. The curriculum spans {{ grades|length }} grade levels (PreK through 12th grade)."
       }
     },
     {
@@ -425,7 +425,7 @@
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>The platform currently offers <strong>115 courses</strong> containing over <strong>900 individual lessons and quizzes</strong>. Each course typically includes 6 detailed lessons and a comprehensive quiz. The curriculum spans 15 grade levels (PreK through 12th grade) and covers every subject at every applicable grade level.</p>
+                        <p>The platform currently offers <strong>115 courses</strong> containing over <strong>900 individual lessons and quizzes</strong>. Each course typically includes 6 detailed lessons and a comprehensive quiz. The curriculum spans {{ grades|length }} grade levels (PreK through 12th grade) and covers every subject at every applicable grade level.</p>
                     </div>
                 </div>
 
