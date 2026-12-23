@@ -101,7 +101,6 @@ const gradingTimeoutMs = 15000;
 const gapNavigation = document.getElementById('gapNavigation');
 
 function showRemaining(missing, target) {
-    gapNavigation.hidden = !missing.length;
     for (const card of questionCards) {
         const reminder = card.querySelector('.answer-reminder');
         reminder.hidden = card !== target;
@@ -115,7 +114,11 @@ function updateGaps(current, moveFocus) {
     const index = questionCards.indexOf(current);
     const target = missing.find(card => questionCards.indexOf(card) > index) || missing[0];
     showRemaining(missing, target);
-    if (!target) return;
+    const jumpToSubmit = !target && current && current !== questionCards.at(-1);
+    gapNavigation.hidden = !target && !jumpToSubmit;
+    if (gapNavigation.hidden) return;
+    document.getElementById('nextUnanswered').textContent = target
+        ? 'Next unanswered question' : 'Jump to Submit Quiz';
     // Keep the button next in tab order without interrupting radio-key navigation.
     const host = moveFocus ? target : current;
     host.appendChild(gapNavigation);
@@ -126,6 +129,12 @@ function updateGaps(current, moveFocus) {
 }
 
 document.getElementById('nextUnanswered').addEventListener('click', function() {
+    if (questionCards.every(card => card.querySelector('input:checked'))) {
+        const submit = document.getElementById('submitQuiz');
+        submit.focus({preventScroll: true});
+        submit.scrollIntoView({block: 'center'});
+        return;
+    }
     updateGaps(gapNavigation.parentElement, true);
 });
 
@@ -228,6 +237,7 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
         }
     }
 
+    gapNavigation.hidden = true;
     const answerKey = JSON.stringify(answers);
     if (!attempts.has(answerKey)) attempts.set(answerKey, crypto.randomUUID());
     const choices = quizForm.querySelectorAll('input[type="radio"]');

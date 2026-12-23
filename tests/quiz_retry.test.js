@@ -359,7 +359,7 @@ for (const [scenario, failure] of Object.entries({
     });
 }
 
-test('incomplete attempts focus the first gap without grading or changing answers', t => {
+function incompleteQuiz(t) {
     t.mock.timers.enable({apis: ['setTimeout']});
     const focus = [], scroll = [], requests = [];
     const cards = [1, 2, 3, 4].map(id => {
@@ -385,7 +385,11 @@ test('incomplete attempts focus the first gap without grading or changing answer
         },
         gapNavigation: {hidden: true},
         nextUnanswered: {addEventListener(event, fn) { this[event] = fn; }},
-        submitQuiz: {addEventListener(event, fn) { this[event] = fn; }, disabled: false},
+        submitQuiz: {
+            addEventListener(event, fn) { this[event] = fn; }, disabled: false,
+            focus() { focus.push('submit'); },
+            scrollIntoView() { scroll.push('submit'); },
+        },
         submissionError: {hidden: true},
     };
     vm.runInNewContext(script.replace('totalQuestions = 2', 'totalQuestions = 4'), {
@@ -394,9 +398,14 @@ test('incomplete attempts focus the first gap without grading or changing answer
         fetch(url, options) { requests.push(JSON.parse(options.body)); return new Promise(() => {}); },
     });
     const selected = () => cards.map(c => c.inputs.filter(i => i.checked).map(i => i.value));
+    const change = card => nodes.quizForm.change({target: {closest: () => card}});
+    return {nodes, cards, selected, change, focus, scroll, requests};
+}
+
+test('incomplete attempts focus the first gap without grading or changing answers', t => {
+    const {nodes, cards, selected, change, focus, scroll, requests} = incompleteQuiz(t);
     const before = selected();
     assert.match(html, /<div id="gapNavigation" hidden[^>]*>\s*<button type="button"[^>]*id="nextUnanswered">Next unanswered question<\/button>/);
-    const change = card => nodes.quizForm.change({target: {closest: () => card}});
     change(cards[0]);
     assert.equal(nodes.gapNavigation.hidden, true);
     nodes.submitQuiz.click();
@@ -435,5 +444,30 @@ test('incomplete attempts focus the first gap without grading or changing answer
     assert.equal(nodes.gapNavigation.hidden, true);
     assert.ok(cards.every(card => card.reminder.hidden));
     nodes.submitQuiz.click();
+    assert.deepEqual(requests.map(r => r.answers), [{'1': 0, '2': 1, '3': 1, '4': 0}]);
+});
+
+test('filling an earlier gap offers a separate jump to Submit without grading', t => {
+    const {nodes, cards, selected, change, focus, scroll, requests} = incompleteQuiz(t);
+    cards[3].inputs[0].checked = true;
+    nodes.submitQuiz.click();
+    assert.equal(nodes.nextUnanswered.textContent, 'Next unanswered question');
+    cards[1].inputs[1].checked = true;
+    change(cards[1]);
+    assert.deepEqual(focus, [[2, 0]]);
+    assert.deepEqual(scroll, [2]);
+    assert.ok(cards.every(card => card.reminder.hidden));
+    assert.equal(nodes.gapNavigation.hidden, false);
+    assert.equal(nodes.gapNavigation.parentElement, cards[1]);
+    assert.equal(nodes.nextUnanswered.textContent, 'Jump to Submit Quiz');
+    assert.equal(requests.length, 0);
+
+    nodes.nextUnanswered.click();
+    assert.deepEqual(focus, [[2, 0], 'submit']);
+    assert.deepEqual(scroll, [2, 'submit']);
+    assert.equal(requests.length, 0);
+    assert.deepEqual(selected(), [['0'], ['1'], ['1'], ['0']]);
+    nodes.submitQuiz.click();
+    assert.equal(nodes.gapNavigation.hidden, true);
     assert.deepEqual(requests.map(r => r.answers), [{'1': 0, '2': 1, '3': 1, '4': 0}]);
 });
