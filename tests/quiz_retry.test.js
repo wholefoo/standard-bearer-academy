@@ -262,6 +262,7 @@ for (const [score, percentage] of [[1, 12], [3, 38]]) {
 
 for (const [scenario, failure] of Object.entries({
     'grading never responds': stalled,
+    'grade download never finishes': () => ({ok: true, json: stalled}),
     'connection lost': () => Promise.reject(new TypeError('offline')),
     'HTTP error even with a valid body': () => Response.json(grade, {status: 503}),
     'invalid JSON': () => new Response('broken'),
@@ -289,8 +290,11 @@ for (const [scenario, failure] of Object.entries({
             return Response.json({...grade, saved: false});
         });
 
+        const timesOut = ['grading never responds', 'grade download never finishes'].includes(scenario);
         const first = button.click();
-        if (failure === stalled) {
+        if (timesOut) {
+            // Let a received response reach json() before time advances.
+            await new Promise(setImmediate);
             t.mock.timers.tick(14999);
             assert.equal(signals[0].aborted, false);
             assert.equal(button.disabled, true);
@@ -300,7 +304,7 @@ for (const [scenario, failure] of Object.entries({
         await first;
         t.mock.timers.tick(30000);
         assert.equal(requests.length, 1);
-        assert.equal(signals[0].aborted, failure === stalled);
+        assert.equal(signals[0].aborted, timesOut);
         assert.equal(nodes.submissionError.hidden, false);
         assert.equal(button.disabled, false);
         assert.equal(button.textContent, 'Submit Quiz');
