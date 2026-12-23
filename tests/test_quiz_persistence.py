@@ -176,6 +176,32 @@ class LessonRetryTest(IsolatedPostgresTest):
 
 
 class StudentProgressTest(IsolatedPostgresTest):
+    def test_completed_lessons_newest_first_with_and_without_course_filters(self):
+        db.init_db()
+        with closing(db.get_db()) as conn, conn, conn.cursor() as cur:
+            cur.execute("INSERT INTO students (username) VALUES ('progress_order') RETURNING id")
+            student = cur.fetchone()['id']
+            # Grade 1 math alone also differs from insertion order and its reverse.
+            cur.executemany("""
+                INSERT INTO completed_lessons
+                    (student_id, grade, subject, lesson_id, completed_at)
+                VALUES (%s, %s, %s, %s, %s)
+            """, [
+                (student, 'grade1', 'math', 'lesson1', '2025-01-01 09:00'),
+                (student, 'grade1', 'science', 'lesson2', '2025-01-01 12:00'),
+                (student, 'grade1', 'math', 'lesson3', '2025-01-01 13:00'),
+                (student, 'grade2', 'math', 'lesson4', '2025-01-01 10:00'),
+                (student, 'grade1', 'math', 'lesson5', '2025-01-01 11:00'),
+            ])
+
+        for filters, expected in [
+            ({}, ['lesson3', 'lesson2', 'lesson5', 'lesson4', 'lesson1']),
+            ({'grade': 'grade1', 'subject': 'math'}, ['lesson3', 'lesson5', 'lesson1']),
+        ]:
+            with self.subTest(filters=filters):
+                progress = db.get_student_progress(student, **filters)
+                self.assertEqual([row['lesson_id'] for row in progress], expected)
+
     def test_completed_lessons_by_student_grade_and_subject(self):
         db.init_db()
         with closing(db.get_db()) as conn, conn, conn.cursor() as cur:
