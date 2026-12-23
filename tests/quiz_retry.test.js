@@ -23,7 +23,7 @@ test('quiz results are a labelled region outside the regular tab order', () => {
     assert.match(html, /id="saveWarning"[^>]*>\s*<strong>Your score was not saved\.<\/strong> Write it down/);
 });
 
-function quizPage(respond, total = 2) {
+function quizPage(respond, total = 2, matchMedia) {
     const element = () => ({
         style: {}, classList: new Set(),
         scrollIntoView() { this.scrolled = true; },
@@ -75,7 +75,7 @@ function quizPage(respond, total = 2) {
     const requests = [];
     const signals = [];
     const page = {
-        crypto, AbortController, setTimeout, clearTimeout,
+        crypto, AbortController, setTimeout, clearTimeout, matchMedia,
         document: {getElementById: id => nodes[id], querySelector: selector => cards[selector]},
         async fetch(url, options) {
             signals.push(options.signal);
@@ -86,6 +86,22 @@ function quizPage(respond, total = 2) {
     vm.runInNewContext(script.replace('totalQuestions = 2', `totalQuestions = ${total}`), {...page});
 
     return {nodes, button, focused, groups, radios, checked, signals, requests, page};
+}
+
+for (const [reduceMotion, behavior] of [[true, 'instant'], [false, 'smooth']]) {
+    test(`results keep summary focus with ${behavior} scrolling`, async () => {
+        const {nodes, button, focused} = quizPage(() => Response.json(grade), 2, query => {
+            assert.equal(query, '(prefers-reduced-motion: reduce)');
+            return {matches: reduceMotion};
+        });
+        const scrolls = [];
+        nodes.resultsBox.scrollIntoView = options => scrolls.push(options.behavior);
+        await button.click();
+        assert.equal(focused.length, 1);
+        assert.equal(focused[0].visible, true);
+        assert.equal(focused[0].score, '100%');
+        assert.deepEqual(scrolls, [behavior]);
+    });
 }
 
 test('perfect scores leave missed-question controls hidden', async () => {

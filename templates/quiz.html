@@ -342,7 +342,8 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
             ? 'scoreDisplay scoreFraction' : 'scoreDisplay scoreFraction saveWarning');
         summary.classList.add('show');
         summary.focus({preventScroll: true});
-        summary.scrollIntoView({ behavior: 'smooth' });
+        const reduceMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+        summary.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth' });
     }, () => {
         for (const choice of choices) choice.disabled = false;
         this.disabled = false;
