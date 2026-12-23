@@ -160,6 +160,51 @@ test('edited retries get a distinct attempt ID and restoring answers reuses the 
     assert.ok(nodes.resultsBox.classList.has('show'));
 });
 
+test('a late grade after timeout cannot replace manual retry feedback', async t => {
+    t.mock.timers.enable({apis: ['setTimeout']});
+    const late = Promise.withResolvers();
+    const retryGrade = {
+        total: 2, score: 1, percentage: 50, saved: false,
+        results: [
+            {...grade.results[0], explanation: 'Good start'},
+            {...grade.results[1], user_answer: 0, correct: false, explanation: 'Review question two'},
+        ],
+    };
+    const {nodes, button, groups, signals, focused} = quizPage(count =>
+        count === 1 ? late.promise : Response.json(retryGrade));
+
+    const first = button.click();
+    t.mock.timers.tick(15000);
+    await first;
+    assert.ok(signals[0].aborted);
+    assert.equal(nodes.submissionError.hidden, false);
+    assert.equal(button.disabled, false);
+
+    groups[2][0].click();
+    await button.click();
+    function checkRetryFeedback() {
+        assert.equal(nodes.submissionError.hidden, true);
+        assert.ok(nodes.resultsBox.classList.has('show'));
+        assert.equal(nodes.scoreDisplay.textContent, '50%');
+        assert.equal(nodes.scoreFraction.textContent, '1 out of 2 correct');
+        for (const {id, explanation} of retryGrade.results) {
+            const feedback = nodes[`explanation-${id}`];
+            assert.ok(feedback.classList.has('show'));
+            assert.ok(feedback.textContent.includes(explanation));
+        }
+        assert.equal(nodes.saveWarning.hidden, false);
+        assert.equal(nodes.retrySaveActions.hidden, false);
+        assert.equal(nodes.resultsBox['aria-describedby'], 'scoreDisplay scoreFraction saveWarning');
+        assert.equal(focused.length, 1);
+    }
+    checkRetryFeedback();
+
+    // Ignore abort and let the original saved 100% response finish processing.
+    late.resolve(Response.json(grade));
+    await new Promise(resolve => setImmediate(resolve));
+    checkRetryFeedback();
+});
+
 for (const [score, percentage] of [[1, 12], [3, 38]]) {
     test(`rounds ${score}/8 to ${percentage}% like the server`, async () => {
         const results = Array.from({length: 8}, (_, i) => ({
