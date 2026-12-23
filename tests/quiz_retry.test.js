@@ -24,10 +24,15 @@ test('quiz results are a labelled region outside the regular tab order', () => {
 });
 
 function quizPage(respond, total = 2) {
-    const element = () => ({style: {}, classList: new Set(), scrollIntoView() {}});
-    const nodes = Object.fromEntries([...html.matchAll(/ id="(\w+)"/g)].map(m => [m[1], element()]));
+    const element = () => ({
+        style: {}, classList: new Set(),
+        scrollIntoView() { this.scrolled = true; },
+        setAttribute(name, value) { this[name] = value; },
+        addEventListener(event, handler) { this[event] = handler; },
+    });
+    const nodes = Object.fromEntries([...html.matchAll(/ id="(\w+)"[^>]*>/g)]
+        .map(m => [m[1], {...element(), hidden: /\bhidden\b/.test(m[0])}]));
     const focused = [];
-    nodes.resultsBox.setAttribute = function(name, value) { this[name] = value; };
     nodes.resultsBox.focus = function() {
         focused.push({
             visible: this.classList.has('show'),
@@ -38,9 +43,6 @@ function quizPage(respond, total = 2) {
         });
     };
     const button = nodes.submitQuiz;
-    button.addEventListener = nodes.retrySave.addEventListener = nodes.nextUnanswered.addEventListener = function(event, handler) {
-        this[event] = handler;
-    };
     const cards = {};
     const groups = {};
     for (let id = 1; id <= total; id++) {
@@ -52,6 +54,9 @@ function quizPage(respond, total = 2) {
         }));
         const options = inputs.map(input => ({...element(), querySelector: () => input}));
         cards[`[data-question-id="${id}"]`] = {
+            ...element(),
+            appendChild(child) { child.parentElement = this; },
+            focus() { focused.push(id); },
             dataset: {questionId: String(id)},
             querySelector: () => inputs.find(input => input.checked),
             querySelectorAll: () => options,
@@ -82,6 +87,58 @@ function quizPage(respond, total = 2) {
 
     return {nodes, button, focused, groups, radios, checked, signals, requests, page};
 }
+
+test('perfect scores leave missed-question controls hidden', async () => {
+    const {nodes, button, focused} = quizPage(() => Response.json(grade));
+    await button.click();
+    assert.equal(focused[0].score, '100%');
+    assert.equal(nodes.reviewAction.hidden, true);
+    assert.equal(nodes.reviewNavigation.hidden, true);
+});
+
+test('review focuses missed explanations in quiz order and returns to unsaved results', async () => {
+    for (const id of ['reviewMissed', 'nextMissed', 'previousMissed', 'backToResults']) {
+        assert.match(html, new RegExp(`<button type="button"[^>]*id="${id}">`));
+    }
+    const results = [4, 3, 2, 1].map(id => ({
+        id, user_answer: (id - 1) % 2, correct_answer: 0, correct: id % 2 === 1,
+        explanation: `Feedback ${id}`,
+    }));
+    const {nodes, button, focused, requests, radios, checked} = quizPage(() =>
+        Response.json({total: 4, score: 2, percentage: 50, saved: false, results}), 4);
+    await button.click();
+    assert.equal(focused[0].score, '50%');
+    assert.equal(nodes.reviewAction.hidden, false);
+    assert.equal(nodes.reviewNavigation.hidden, true);
+
+    function checkQuestion(id) {
+        assert.equal(focused.at(-1), id);
+        const card = nodes.reviewNavigation.parentElement;
+        assert.equal(card.dataset.questionId, String(id));
+        assert.equal(card.tabIndex, -1);
+        assert.equal(card.scrolled, true);
+        assert.equal(card['aria-labelledby'], `prompt-${id}`);
+        assert.equal(card['aria-describedby'], `explanation-${id}`);
+        assert.equal(nodes[`explanation-${id}`].textContent, `✗ Incorrect. Feedback ${id}`);
+        assert.equal(nodes.reviewNavigation.hidden, false);
+        assert.equal(nodes.previousMissedAction.hidden, id === 2);
+        assert.equal(nodes.nextMissedAction.hidden, id === 4);
+    }
+    nodes.reviewMissed.click();
+    checkQuestion(2);
+    nodes.nextMissed.click();
+    checkQuestion(4);
+    nodes.previousMissed.click();
+    checkQuestion(2);
+    nodes.backToResults.click();
+    assert.deepEqual(focused.at(-1), focused[0]);
+    assert.equal(nodes.reviewNavigation.hidden, true);
+    assert.equal(nodes.saveWarning.hidden, false);
+    assert.equal(nodes.retrySaveActions.hidden, false);
+    assert.equal(requests.length, 1);
+    assert.deepEqual(checked(), requests[0].answers);
+    assert.ok(radios.every(input => input.disabled));
+});
 
 test('rapid submit clicks keep one request and lock controls until grading settles', async () => {
     const response = Promise.withResolvers();

@@ -60,6 +60,13 @@
             <div id="gapNavigation" hidden style="margin-top: 16px;">
                 <button type="button" class="btn btn-primary" id="nextUnanswered">Next unanswered question</button>
             </div>
+            <div id="reviewNavigation" hidden style="margin-top: 16px;">
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <span id="nextMissedAction"><button type="button" class="btn btn-primary" id="nextMissed">Next missed question</button></span>
+                    <span id="previousMissedAction"><button type="button" class="btn btn-primary" id="previousMissed">Previous missed question</button></span>
+                    <button type="button" class="btn btn-primary" id="backToResults">Back to results</button>
+                </div>
+            </div>
         </form>
 
         <div class="quiz-actions">
@@ -80,7 +87,8 @@
                 <button type="button" class="btn btn-primary" id="retrySave">Retry save</button>
             </div>
             <div class="message" id="scoreMessage"></div>
-            <div style="display: flex; gap: 16px; justify-content: center;">
+            <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;">
+                <span id="reviewAction" hidden><button type="button" class="btn btn-primary" id="reviewMissed">Review missed questions</button></span>
                 <a href="/quiz/{{ grade }}/{{ subject }}" class="btn btn-primary">Try Again</a>
                 <a href="/course/{{ grade }}/{{ subject }}" class="btn btn-outline" style="color: var(--primary); border-color: var(--primary);">Back to Course</a>
             </div>
@@ -195,6 +203,40 @@ function requestGrade(body, answers, totalQuestions) {
     });
 }
 
+function offerReview(results, summary) {
+    const missedIds = new Set(results.filter(r => !r.correct).map(r => String(r.id)));
+    const missed = questionCards.filter(card => missedIds.has(card.dataset.questionId));
+    if (!missed.length) return;
+
+    const navigation = document.getElementById('reviewNavigation');
+    let index;
+    function showMissed(position) {
+        index = position;
+        const card = missed[index];
+        const id = card.dataset.questionId;
+        card.tabIndex = -1;
+        card.setAttribute('role', 'group');
+        card.setAttribute('aria-labelledby', 'prompt-' + id);
+        card.setAttribute('aria-describedby', 'explanation-' + id);
+        card.appendChild(navigation);
+        navigation.hidden = false;
+        document.getElementById('previousMissedAction').hidden = index === 0;
+        document.getElementById('nextMissedAction').hidden = index === missed.length - 1;
+        card.focus({preventScroll: true});
+        card.scrollIntoView({block: 'center'});
+    }
+
+    document.getElementById('reviewAction').hidden = false;
+    document.getElementById('reviewMissed').addEventListener('click', () => showMissed(0));
+    document.getElementById('nextMissed').addEventListener('click', () => showMissed(index + 1));
+    document.getElementById('previousMissed').addEventListener('click', () => showMissed(index - 1));
+    document.getElementById('backToResults').addEventListener('click', () => {
+        navigation.hidden = true;
+        summary.focus({preventScroll: true});
+        summary.scrollIntoView({block: 'center'});
+    });
+}
+
 function offerSaveRetry(submitAttempt, original, summary, warning) {
     const actions = document.getElementById('retrySaveActions');
     const retry = document.getElementById('retrySave');
@@ -280,7 +322,7 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
         document.getElementById('scoreFraction').textContent = data.score + ' out of ' + data.total + ' correct';
 
         let message = '';
-        if (data.percentage === 100) {
+        if (data.score === data.total) {
             message = 'Perfect score! Outstanding work!';
         } else if (data.percentage >= 80) {
             message = 'Great job! You have a strong understanding of the material!';
@@ -291,6 +333,7 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
         }
         document.getElementById('scoreMessage').textContent = message;
         const summary = document.getElementById('resultsBox');
+        offerReview(data.results, summary);
         const warning = document.getElementById('saveWarning');
         warning.hidden = data.saved !== false;
         if (!warning.hidden) offerSaveRetry(submitAttempt, data, summary, warning);
