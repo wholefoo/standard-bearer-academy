@@ -123,6 +123,14 @@ class StudentIdTest(IsolatedPostgresTest):
 
 
 class StudentForeignKeyTest(IsolatedPostgresTest):
+    def test_missing_student_rejected_before_connecting(self):
+        with patch.object(db, 'get_db') as connect:
+            with self.assertRaisesRegex(ValueError, 'student_id'):
+                db.record_completed_lesson(None, 'grade1', 'math', 'lesson1')
+            with self.assertRaisesRegex(ValueError, 'student_id'):
+                db.record_quiz_score(None, 'grade1', 'math', 'quiz1', 1, 2, 50)
+            connect.assert_not_called()
+
     def test_unknown_student_rejected_before_valid_writes(self):
         db.init_db()
         unknown = 999
@@ -150,6 +158,47 @@ class StudentForeignKeyTest(IsolatedPostgresTest):
                 FROM quiz_scores
             """)
             self.assertEqual(cur.fetchall(), [(1, *quiz)])
+
+
+class StudentIdUpgradeTest(IsolatedPostgresTest):
+    def test_new_and_upgraded_tables_require_ids_without_rewriting_history(self):
+        inserts = [
+            """INSERT INTO completed_lessons (student_id, grade, subject, lesson_id)
+               VALUES (%s, 'grade1', 'math', 'lesson1')""",
+            """INSERT INTO quiz_scores (student_id, grade, subject, quiz_id, score, total, percentage)
+               VALUES (%s, 'grade1', 'math', 'quiz1', 1, 2, 50)""",
+        ]
+        with closing(psycopg2.connect(**self.connection)) as conn, conn.cursor() as cur:
+            def history():
+                with conn:
+                    cur.execute("SELECT * FROM completed_lessons ORDER BY id")
+                    lessons = cur.fetchall()
+                    cur.execute("SELECT * FROM quiz_scores ORDER BY id")
+                    return lessons, cur.fetchall()
+
+            db.init_db()
+            with conn:
+                for insert in inserts:
+                    cur.execute(insert, (1,))
+            for stage in ('fresh', 'nullable', 'legacy nulls'):
+                with self.subTest(stage=stage):
+                    if stage != 'fresh':
+                        with conn:
+                            cur.execute("ALTER TABLE completed_lessons ALTER COLUMN student_id DROP NOT NULL")
+                            cur.execute("ALTER TABLE quiz_scores ALTER COLUMN student_id DROP NOT NULL")
+                            if stage == 'legacy nulls':
+                                for insert in inserts:
+                                    cur.execute(insert, (None,))
+                    before = history()
+                    with self.assertNoLogs(db.logger, level='WARNING'):
+                        db.init_db()
+                        db.init_db()
+                    violation = (psycopg2.errors.CheckViolation if stage == 'legacy nulls'
+                                 else psycopg2.errors.NotNullViolation)
+                    for insert in inserts:
+                        with self.assertRaises(violation), conn:
+                            cur.execute(insert, (None,))
+                    self.assertEqual(history(), before)
 
 
 class QuizRetryTest(IsolatedPostgresTest):

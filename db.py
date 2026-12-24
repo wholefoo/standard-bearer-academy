@@ -37,7 +37,7 @@ def init_db():
                 );
                 CREATE TABLE IF NOT EXISTS completed_lessons (
                     id SERIAL PRIMARY KEY,
-                    student_id INTEGER REFERENCES students(id),
+                    student_id INTEGER NOT NULL REFERENCES students(id),
                     grade VARCHAR(50) NOT NULL,
                     subject VARCHAR(50) NOT NULL,
                     unit VARCHAR(50),
@@ -47,7 +47,7 @@ def init_db():
                 );
                 CREATE TABLE IF NOT EXISTS quiz_scores (
                     id SERIAL PRIMARY KEY,
-                    student_id INTEGER REFERENCES students(id),
+                    student_id INTEGER NOT NULL REFERENCES students(id),
                     grade VARCHAR(50) NOT NULL,
                     subject VARCHAR(50) NOT NULL,
                     unit VARCHAR(50),
@@ -58,6 +58,32 @@ def init_db():
                     answers JSONB,
                     completed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 );
+                -- Upgrade nullable columns without deleting or guessing ownership
+                -- of legacy rows. NOT VALID still enforces the check on new writes.
+                DO $upgrade$
+                DECLARE
+                    progress_table regclass;
+                BEGIN
+                    FOR progress_table IN
+                        SELECT attrelid::regclass FROM pg_attribute
+                        WHERE attrelid IN ('completed_lessons'::regclass, 'quiz_scores'::regclass)
+                          AND attname = 'student_id' AND NOT attnotnull
+                    LOOP
+                        IF NOT EXISTS (
+                            SELECT 1 FROM pg_constraint
+                            WHERE conrelid = progress_table AND conname = 'student_id_required'
+                        ) THEN
+                            BEGIN
+                                EXECUTE format('ALTER TABLE %s ALTER COLUMN student_id SET NOT NULL',
+                                               progress_table);
+                            EXCEPTION WHEN not_null_violation THEN
+                                EXECUTE format('ALTER TABLE %s ADD CONSTRAINT student_id_required
+                                                CHECK (student_id IS NOT NULL) NOT VALID',
+                                               progress_table);
+                            END;
+                        END IF;
+                    END LOOP;
+                END $upgrade$;
                 -- Older scores have no attempt key and remain distinct.
                 ALTER TABLE quiz_scores ADD COLUMN IF NOT EXISTS attempt_id UUID,
                                         ADD COLUMN IF NOT EXISTS results JSONB;
@@ -86,6 +112,8 @@ def init_db():
 
 
 def record_completed_lesson(student_id, grade, subject, lesson_id, unit=None):
+    if student_id is None:
+        raise ValueError("student_id is required")
     conn = get_db()
     try:
         with conn.cursor() as cur:
@@ -102,6 +130,8 @@ def record_completed_lesson(student_id, grade, subject, lesson_id, unit=None):
 def record_quiz_score(student_id, grade, subject, quiz_id, score, total, percentage,
                       answers=None, unit=None, *, attempt_id=None, results=None,
                       expected_username=None):
+    if student_id is None:
+        raise ValueError("student_id is required")
     conn = get_db()
     try:
         with conn.cursor() as cur:
