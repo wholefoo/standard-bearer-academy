@@ -28,6 +28,19 @@ class LessonListingTest(unittest.TestCase):
                     self.assertEqual(actual, expected,
                                      f"{field} is {actual!r}, directory is {expected!r}")
 
+    def test_each_unit_has_lessons(self):
+        root = Path(content_loader.LESSONS_DIR)
+        paths = sorted(root.glob("*/*/course.json"))
+        self.assertTrue(paths, "No course.json files found under lessons/")
+        for path in paths:
+            grade, subject = path.parent.relative_to(root).parts
+            course = content_loader.load_course(grade, subject)
+            for position, unit in enumerate(course["units"], start=1):
+                with self.subTest(path=str(path.relative_to(root.parent)), unit=position):
+                    lessons = unit.get("lessons", [])
+                    self.assertIsInstance(lessons, list)
+                    self.assertTrue(lessons, "Unit must list at least one lesson")
+
     def test_unlisted_lessons(self):
         root = Path(content_loader.LESSONS_DIR)
         folders = sorted({path.parent for path in root.glob("*/*/*.json")})
