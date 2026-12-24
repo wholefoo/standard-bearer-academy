@@ -283,10 +283,23 @@ class RestartPersistenceTest(IsolatedPostgresTest):
 class GuestIdentityTest(IsolatedPostgresTest):
     def test_named_student_at_guest_id_keeps_original_history(self):
         from app import app
-        db.init_db()
+        with self.assertLogs(db.logger, level='INFO') as logs:
+            db.init_db()
+        self.assertEqual(logs.output, ['INFO:db:Database initialized successfully'])
         with closing(db.get_db()) as conn, conn, conn.cursor() as cur:
-            cur.execute("UPDATE students SET username = 'named' WHERE id = 1")
-        db.init_db()
+            cur.execute("""
+                UPDATE students SET username = 'named', display_name = 'Private Student'
+                WHERE id = 1 RETURNING *
+            """)
+            account = cur.fetchone()
+        with self.assertLogs(db.logger, level='INFO') as logs:
+            db.init_db()
+        self.assertEqual(logs.output, [
+            'WARNING:db:Guest account mismatch: student ID 1 is not the default account'
+        ])
+        with closing(db.get_db()) as conn, conn.cursor() as cur:
+            cur.execute("SELECT * FROM students WHERE id = 1")
+            self.assertEqual(cur.fetchone(), account)
         quiz_id = load_course('grade1', 'math')['quiz_id']
         questions = load_quiz('grade1', 'math', quiz_id)['questions']
         answers = {str(q['id']): q['correct'] for q in questions}

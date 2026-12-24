@@ -73,8 +73,14 @@ def init_db():
                 SELECT setval('students_id_seq', max_id)
                 FROM students_id_seq, (SELECT MAX(id) AS max_id FROM students) AS existing
                 WHERE last_value < max_id OR (last_value = max_id AND NOT is_called);
+
+                SELECT 1 FROM students WHERE id = 1 AND username <> 'default';
             """)
-        logger.info("Database initialized successfully")
+            guest_mismatch = cur.fetchone() is not None
+        if guest_mismatch:
+            logger.warning("Guest account mismatch: student ID 1 is not the default account")
+        else:
+            logger.info("Database initialized successfully")
     except Exception as e:
         logger.warning(f"Database initialization skipped: {e}")
 
