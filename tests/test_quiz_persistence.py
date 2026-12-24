@@ -320,7 +320,7 @@ class QuizPersistenceTest(IsolatedPostgresTest):
         db.init_db()  # Also exercise initialization on an existing schema.
         cls.app = app
 
-    def submit_and_read(self):
+    def submit_and_read(self, *, omit_quiz_id=False):
         quiz_id = load_course('grade1', 'math')['quiz_id']
         questions = load_quiz('grade1', 'math', quiz_id)['questions']
         self.assertGreater(len(questions), 1)
@@ -331,7 +331,10 @@ class QuizPersistenceTest(IsolatedPostgresTest):
         expected = dict(score=total - 1, total=total, percentage=round(100 * (total - 1) / total))
         course = dict(grade='grade1', subject='math', quiz_id=quiz_id)
         prior_ids = {row['id'] for row in db.get_quiz_history(1)}
-        response = self.app.test_client().post('/api/quiz/submit', json={**course, 'answers': answers})
+        payload = {**course, 'answers': answers}
+        if omit_quiz_id:
+            del payload['quiz_id']
+        response = self.app.test_client().post('/api/quiz/submit', json=payload)
         self.assertEqual(response.status_code, 200)
         result = response.get_json()
         self.assertIs(result['saved'], True)
@@ -362,6 +365,34 @@ class QuizPersistenceTest(IsolatedPostgresTest):
 
     def test_committed_submission_visible_on_new_connection(self):
         self.submit_and_read()
+
+    def test_omitted_quiz_id_saves_configured_quiz(self):
+        self.submit_and_read(omit_quiz_id=True)
+
+    def test_unlisted_quiz_rejected_before_grading(self):
+        course = load_course('grade1', 'math')
+        draft = {**load_quiz('grade1', 'math', course['quiz_id']), 'id': 'draft'}
+        answers = {str(q['id']): q['correct'] for q in draft['questions']}
+        payload = dict(grade='grade1', subject='math', answers=answers)
+        unconfigured = course.copy()
+        del unconfigured['quiz_id']
+        before = db.get_quiz_history(1)
+        client = self.app.test_client()
+        for config, supplied in [
+            (course, {'quiz_id': 'draft'}),
+            (course, {'quiz_id': ''}),
+            (course, {'quiz_id': None}),
+            (unconfigured, {'quiz_id': 'draft'}),
+            (unconfigured, {}),
+        ]:
+            with self.subTest(configured=config.get('quiz_id'), supplied=supplied), \
+                    patch('app.load_course', return_value=config), \
+                    patch('app.load_quiz', return_value=draft) as loader:
+                response = client.post('/api/quiz/submit', json={**payload, **supplied})
+                self.assertEqual(response.status_code, 404)
+                self.assertEqual(response.get_json(), {'error': 'Quiz not found'})
+                loader.assert_not_called()
+                self.assertEqual(db.get_quiz_history(1), before)
 
     def test_simultaneous_submissions_share_one_saved_attempt(self):
         quiz_id = load_course('grade1', 'math')['quiz_id']

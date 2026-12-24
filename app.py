@@ -194,7 +194,6 @@ def submit_quiz():
     answers = data.get("answers")
     grade = data.get("grade", "")
     subject = data.get("subject", "")
-    quiz_id = data.get("quiz_id", "")
     attempt_id = None
     if "attempt_id" in data:
         try:
@@ -206,8 +205,11 @@ def submit_quiz():
     if not course_data:
         return jsonify({"error": "Course not found"}), 404
 
-    actual_quiz_id = quiz_id or course_data.get("quiz_id", "")
-    quiz_data = load_quiz(grade, subject, actual_quiz_id)
+    quiz_id = course_data.get("quiz_id")
+    if not quiz_id or data.get("quiz_id", quiz_id) != quiz_id:
+        return jsonify({"error": "Quiz not found"}), 404
+
+    quiz_data = load_quiz(grade, subject, quiz_id)
     if not quiz_data:
         return jsonify({"error": "Quiz not found"}), 404
 
@@ -245,7 +247,7 @@ def submit_quiz():
             expected_username="default",
             grade=grade,
             subject=subject,
-            quiz_id=actual_quiz_id,
+            quiz_id=quiz_id,
             score=score,
             total=total,
             percentage=percentage,
