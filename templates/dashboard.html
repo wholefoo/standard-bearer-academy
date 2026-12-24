@@ -30,6 +30,9 @@
         {% else %}
         <h2>{{ roles[role].name }} Dashboard</h2>
         <p>{{ roles[role].description }}</p>
+        {% if role == 'parent' and session.get('parent_token') %}
+        <a href="{{ url_for('accounts.reports') }}">Family reports →</a>
+        {% endif %}
         {% endif %}
     </div>
 </div>

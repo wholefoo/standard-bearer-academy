@@ -1,4 +1,5 @@
 """Opt-in Firefox test. Requires a local PostgreSQL role with CREATEDB."""
+import base64
 import os
 import secrets
 import shutil
@@ -17,7 +18,7 @@ from werkzeug.serving import make_server
 
 
 class FamilyFlowTest(unittest.TestCase):
-    def test_register_sign_out_and_return(self):
+    def test_two_families_progress_retakes_and_reports(self):
         config = parse_dsn(os.environ["ACADEMY_TEST_ADMIN_DSN"])
         if config.get("host") != "127.0.0.1":
             self.fail("Use a local PostgreSQL test server")
@@ -136,6 +137,9 @@ class FamilyFlowTest(unittest.TestCase):
         open_quiz("Robin")
         finish(1)
         self.assertFalse(browser.find_element(By.ID, "saveWarning").is_displayed())
+        browser.find_element(By.LINK_TEXT, "Try Again").click()
+        finish(0)
+        self.assertFalse(browser.find_element(By.ID, "saveWarning").is_displayed())
         open_quiz("Robin")
         original = browser.current_window_handle
         browser.switch_to.new_window("tab")
@@ -173,15 +177,99 @@ class FamilyFlowTest(unittest.TestCase):
             browser.get(base + "/family")
             click("Scores for " + name)
             cards = browser.find_elements(By.CLASS_NAME, "student-card")
-            self.assertEqual(len(cards), 1)
-            self.assertIn(f"{score} of 8 correct", cards[0].text)
+            self.assertEqual(len(cards), 2 if name == "Robin" else 1)
+            self.assertIn(f"{score} of 8 correct", cards[-1].text)
             browser.get(base + "/family")
+
+        def report_text():
+            return browser.find_element(By.CSS_SELECTOR, "main.reports").text
+
+        def check_layout():
+            self.assertTrue(browser.execute_script(
+                "return document.documentElement.scrollWidth <= window.innerWidth"))
+            self.assertTrue(browser.find_element(By.ID, "print-report").is_displayed())
+            # Render in memory using the browser's print styles, without saving student data.
+            self.assertTrue(base64.b64decode(browser.print_page()).startswith(b"%PDF-"))
+
+        def sign_out():
+            browser.get(base + "/family")
+            browser.find_element(By.CSS_SELECTOR, ".account-signout").click()
+
+        def denied(url, hidden_name):
+            browser.get(url)
+            text = browser.find_element(By.TAG_NAME, "body").text
+            self.assertIn("Not Found", text)
+            self.assertNotIn(hidden_name, text)
+            self.assertFalse(browser.find_elements(By.CSS_SELECTOR, ".activity-history"))
+
+        # A family overview must count quiz attempts separately from lessons.
+        browser.find_element(By.LINK_TEXT, "Family reports").click()
+        check_layout()
+        self.assertIn("Pine Grove", report_text())
+        self.assertEqual([el.text for el in browser.find_elements(By.CSS_SELECTOR, ".report-totals dd")],
+                         ["2", "3", "96.0%"])
+        click("Report for Robin")
+        first_report = browser.current_url
+        check_layout()
+        for item in ("Robin", "94.0%", "1 of 6 lessons", "1 of 4 lessons",
+                     "Quiz · 7 of 8 · 88%", "Quiz · 8 of 8 · 100%"):
+            self.assertIn(item, report_text())
+        self.assertNotIn("Aspen", report_text())
+        self.assertEqual(len(browser.find_elements(By.CSS_SELECTOR, ".activity-history li")), 4)
+        browser.get(first_report + "?end=2000-01-01")
+        self.assertIn("No saved lessons", report_text())
+        browser.find_element(By.LINK_TEXT, "All dates").click()
+        self.assertIn("94.0%", report_text())
+        sign_out()
+        browser.get(first_report)
+        self.assertEqual(browser.current_url, base + "/login")
+
+        # A second household uses a desktop viewport and a separate login.
+        browser.set_window_size(1280, 900)
+        browser.find_element(By.LINK_TEXT, "Create a family account").click()
+        second_email = "second@example.com"
+        second_password = secrets.token_urlsafe(20)
+        submit(family="Cedar Hill", email=second_email, password=second_password,
+               confirm=second_password)
+        add("Sage")
+        add("River")
+        click("Select Sage")
+        mark(elementary)
+        open_quiz("Sage")
+        finish(3)
+        browser.find_element(By.LINK_TEXT, "Try Again").click()
+        finish(2)
+        sign_out()
+        browser.get(base + "/login")
+        submit(email=second_email, password=second_password)
+        browser.find_element(By.LINK_TEXT, "Family reports").click()
+        check_layout()
+        self.assertIn("Cedar Hill", report_text())
+        self.assertIn("River", report_text())
+        self.assertNotIn("Robin", report_text())
+        self.assertNotIn("Aspen", report_text())
+        self.assertEqual([el.text for el in browser.find_elements(By.CSS_SELECTOR, ".report-totals dd")],
+                         ["1", "2", "68.5%"])
+        click("Report for Sage")
+        second_report = browser.current_url
+        check_layout()
+        self.assertIn("Quiz · 5 of 8 · 62%", report_text())
+        self.assertIn("Quiz · 6 of 8 · 75%", report_text())
+        self.assertEqual(len(browser.find_elements(By.CSS_SELECTOR, ".activity-history li")), 3)
+        denied(first_report, "Robin")
+        sign_out()
+        browser.get(base + "/login")
+        submit(email=email, password=password)
+        denied(second_report, "Sage")
+        browser.get(first_report)
+        self.assertIn("94.0%", report_text())
+
         with closing(get_db()) as conn, conn.cursor() as cur:
             cur.execute("""SELECT display_name, score FROM students
-                           JOIN quiz_scores ON students.id=quiz_scores.student_id ORDER BY score""")
-            self.assertEqual([(r["display_name"], r["score"]) for r in cur.fetchall()],
-                             [("Robin", 7), ("Aspen", 8)])
+                           JOIN quiz_scores ON students.id=quiz_scores.student_id""")
+            self.assertCountEqual([(r["display_name"], r["score"]) for r in cur.fetchall()],
+                                  [("Robin", 7), ("Robin", 8), ("Aspen", 8), ("Sage", 5), ("Sage", 6)])
             cur.execute("""SELECT display_name, lesson_id FROM students
                            JOIN completed_lessons ON students.id=completed_lessons.student_id""")
             self.assertCountEqual([(r["display_name"], r["lesson_id"]) for r in cur.fetchall()],
-                                  [("Robin", "counting_review"), ("Robin", "1_1")])
+                                  [("Robin", "counting_review"), ("Robin", "1_1"), ("Sage", "counting_review")])

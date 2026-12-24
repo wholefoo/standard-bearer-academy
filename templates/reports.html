@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Student report' if student else 'Family reports' }} - Standard Bearer Academy{% endblock %}
+{% macro grade(key) %}{{ grades[key].name if key in grades else key }}{% endmacro %}
+{% macro subject(key) %}{{ subjects[key].name if key in subjects else key }}{% endmacro %}
+{% macro average(value) %}{{ value ~ '%' if value is not none else '—' }}{% endmacro %}
+{% macro day(value) %}{{ value.strftime('%b %d, %Y') if value else 'Undated' }}{% endmacro %}
+{% block content %}
+<main class="container reports">
+    <div class="report-actions">
+        <a href="/family">← My family</a>
+        {% if student %}<a href="{{ url_for('accounts.reports', **dates) }}">Family reports</a>{% endif %}
+        {% if not error %}<button type="button" class="btn btn-primary btn-sm" id="print-report">Print report</button>{% endif %}
+    </div>
+    <div class="report-title">
+        <p class="account-label">Standard Bearer Academy · {{ 'Student report' if student else 'Family overview' }}</p>
+        <h2>{{ student.display_name if student else account.name }}</h2>
+        {% if student %}<p>{{ account.name }} · {{ grade(student.grade_level) }}{% if student.archived %} · Archived{% endif %}</p>{% endif %}
+        {% if not error %}
+        <p class="report-period">
+            {% if dates.start and dates.end %}{{ day(dates.start) }} – {{ day(dates.end) }}
+            {% elif dates.start %}From {{ day(dates.start) }}
+            {% elif dates.end %}Through {{ day(dates.end) }}
+            {% else %}All recorded activity{% endif %}
+        </p>
+        {% endif %}
+    </div>
+    <form method="get" class="report-filter">
+        <label>From<input type="date" name="start" value="{{ request.args.get('start', '') }}"></label>
+        <label>Through<input type="date" name="end" value="{{ request.args.get('end', '') }}"></label>
+        <button class="btn btn-primary btn-sm" type="submit">Apply dates</button>
+        <a href="{{ request.path }}">All dates</a>
+    </form>
+    {% if error %}
+        <p role="alert" class="account-error">{{ error }}</p>
+    {% else %}
+    <dl class="report-totals">
+        <div><dt>Lessons completed</dt><dd>{{ report.lessons }}</dd></div>
+        <div><dt>Quiz attempts</dt><dd>{{ report.quizzes }}</dd></div>
+        <div><dt>Quiz average</dt><dd>{{ average(report.average) }}</dd></div>
+    </dl>
+    <p class="report-note">Each saved quiz attempt counts equally, including retakes. A dash means no scores are available.{% if dates %} Date filters include both endpoints and exclude undated records.{% endif %}</p>
+    {% if not student %}
+        <h3>Students</h3>
+        {% if report.students %}
+        {% if not report.lessons and not report.quizzes %}<p>No activity for this period.</p>{% endif %}
+        <section class="report-roster" aria-label="Students">
+            {% for row in report.students %}
+            <article class="study-card">
+                <h4>{{ row.display_name }}</h4>
+                <p>{{ grade(row.grade_level) }}{% if row.archived %} · Archived{% endif %}</p>
+                <dl>
+                    <div><dt>Lessons completed</dt><dd>{{ row.lessons }}</dd></div>
+                    <div><dt>Quiz attempts</dt><dd>{{ row.quizzes }}</dd></div>
+                    <div><dt>Quiz average</dt><dd>{{ average(row.average) }}</dd></div>
+                    <div><dt>Latest activity</dt><dd>{{ day(row.latest) if row.lessons or row.quizzes else '—' }}</dd></div>
+                </dl>
+                <a href="{{ url_for('accounts.reports', student_id=row.id, **dates) }}" aria-label="Report for {{ row.display_name }}">View report →</a>
+            </article>
+            {% endfor %}
+        </section>
+        {% else %}
+        <p>No student profiles yet. <a href="/family/students/new">Add your first student</a>.</p>
+        {% endif %}
+    {% elif not report.events %}
+        <p class="study-card">No saved lessons or quizzes for this period.</p>
+    {% else %}
+        <div class="report-columns">
+            <section>
+                <h3>Course progress</h3>
+                <div class="study-card">
+                    {% if dates %}<p class="report-note">Lessons completed during this period out of each course’s current lesson count.</p>{% endif %}
+                    {% for course in report.courses if course.total %}
+                    <div class="course-measure">
+                        <h4>{{ grade(course.grade) }} · {{ subject(course.subject) }}</h4>
+                        <p>{{ course.done }} of {{ course.total }} lessons · {{ (100 * course.done / course.total)|round|int }}%</p>
+                        <progress aria-label="{{ grade(course.grade) }} {{ subject(course.subject) }}" value="{{ course.done }}" max="{{ course.total }}"></progress>
+                    </div>
+                    {% else %}<p>No matching courses in the current catalog.</p>{% endfor %}
+                </div>
+            </section>
+            <section>
+                <h3>Quiz averages by subject</h3>
+                <div class="study-card">
+                    {% for item in report.subjects %}
+                    <div class="subject-average">
+                        <span>{{ subject(item.key) }} · {{ item.count }} attempt{{ 's' if item.count != 1 }}</span>
+                        <strong>{{ average(item.average) }}</strong>
+                    </div>
+                    {% else %}<p>No quiz attempts for this period.</p>{% endfor %}
+                </div>
+            </section>
+        </div>
+        <h3>Lesson and quiz history</h3>
+        <ol class="activity-history">
+            {% for event in report.events %}
+            <li>
+                <span>{{ day(event.completed_at) }}</span>
+                <div>
+                    <strong>{{ event.title }}</strong>
+                    <p>{{ grade(event.grade) }} · {{ subject(event.subject) }}</p>
+                </div>
+                {% if event.lesson_id is not none %}
+                <strong>Lesson completed</strong>
+                {% else %}
+                <strong>Quiz · {{ event.score }} of {{ event.total }} · {{ event.percentage }}%</strong>
+                {% endif %}
+            </li>
+            {% endfor %}
+        </ol>
+    {% endif %}
+    {% endif %}
+</main>
+{% endblock %}
+{% block scripts %}
+{% if not error %}<script src="{{ url_for('static', filename='js/reports.js') }}"></script>{% endif %}
+{% endblock %}

@@ -9,7 +9,7 @@ December 24, 2026. Original Replit numbers are preserved. Phase 1 starts at #126
 - **Partly**: the behavior or a related test exists, but something is missing.
 - **Not covered**: still to do.
 
-Of 54 items, 12 are covered, 14 are partly covered and 28 are not covered. Coverage was judged by reading the code and tests; the checks noted as
+Of 54 items, 14 are covered, 14 are partly covered and 26 are not covered. Coverage was judged by reading the code and tests; the checks noted as
 "confirmed" were also run.
 
 ## Phase 1 — Family accounts and student progress
@@ -39,13 +39,17 @@ Of 54 items, 12 are covered, 14 are partly covered and 28 are not covered. Cover
 - **Sprint 3:** show completed lessons, progress by course and quiz attempts
   for the active student, including an empty state for new learners.
 
-### #132 Parent reports (Not covered)
+### #132 Parent reports (Covered)
 - **Sprint 4:** give parents a family overview and per-student reports with
   lesson and quiz history. Check authorization for every report.
+- **Verified:** family totals, date ranges, retakes, archived and empty profiles,
+  subject averages and ownership checks in the PostgreSQL tests.
 
-### #133 End-to-end progress checks (Not covered)
+### #133 End-to-end progress checks (Covered)
 - **Sprint 4:** test two families in a browser. Complete a lesson, take and
   retake a quiz, sign in again, and verify history and family isolation.
+- **Verified:** the opt-in Firefox test exercises two households, four students,
+  narrow and desktop windows, and compares both families with PostgreSQL.
 
 ## Completed priorities
 

@@ -25,6 +25,7 @@
             <button class="profile-action {{ style }}" type="submit" aria-label="{{ label }}">{{ text }}</button>
         </form>
         {% endmacro %}
+        <a class="btn btn-primary" href="{{ url_for('accounts.reports') }}">Family reports</a>
         <div class="student-heading">
             <h3>Students</h3>
             <a href="/family/students/new">Add student</a>
@@ -48,6 +49,7 @@
                     {% else %}
                     {{ action(path ~ '/select', 'Select', 'Select ' ~ student.display_name, 'select-student') }}
                     {% endif %}
+                    <a href="{{ path }}/report" aria-label="Report for {{ student.display_name }}">Report</a>
                     <a href="{{ path }}/scores" aria-label="Scores for {{ student.display_name }}">Scores</a>
                     {% if not student.archived %}
                     <a href="{{ path }}/edit" aria-label="Edit {{ student.display_name }}">Edit</a>

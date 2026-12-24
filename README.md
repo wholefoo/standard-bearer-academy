@@ -82,7 +82,8 @@ PreK, Kindergarten, and 1st through 12th Grade.
 
 ```
 app.py                      # Flask application and public routes
-accounts.py                 # Parent authentication and private family page
+accounts.py                 # Parent authentication and private family routes
+reports.py                  # Family and student report queries and totals
 content_loader.py           # JSON file-based curriculum content loader
 db.py                       # Database utilities for progress/quiz tracking
 lessons/                    # All curriculum content as JSON files
@@ -146,6 +147,24 @@ grades with saved activity remain visible. Recent quizzes shows five attempts,
 with a link to the full history. Switching students invalidates old lesson
 and quiz forms. Reopen the lesson for the new student before saving.
 
+### Parent reports
+
+From **My family**, open **Family reports** or choose **Report** beside a
+student. Reports use the signed-in parent’s family, independent of the
+selected learner. Archived profiles are labeled and included. Sign out
+before sharing a device if others should not see family records.
+
+**From** and **Through** are inclusive calendar dates using the stored
+completion timestamps. Leave either bound blank for an open range. Undated
+entries appear only with no filters. The average gives each saved attempt
+equal weight, including retakes, using the stored percentage. The family
+average uses all attempts, not an average of student averages. Course bars
+compare lessons completed within the period with the current course size.
+Retired content stays in the history by ID. Use **Print report** to print or
+save a copy through the browser.
+
+### Deployment and test setup
+
 Use HTTPS outside local development and a stable, random `SESSION_SECRET`
 shared across workers. Without a configured key, each process generates a
 temporary one and sessions cannot reliably survive restarts or worker changes.
@@ -154,7 +173,7 @@ attempt limits per email and source address. The application uses the direct
 peer address, so check proxy behavior before deploying behind a shared proxy.
 
 The Python suite exercises registration and isolation in a temporary cluster.
-For an additional Firefox family, lesson, dashboard and quiz history test, run the following **separately**
+For an additional two-family Firefox test covering lessons, quiz retakes, dashboards, reports and access boundaries, run the following **separately**
 with Firefox and geckodriver on PATH. Set `ACADEMY_TEST_ADMIN_DSN` to a local
 PostgreSQL connection string with host `127.0.0.1` and a role with CREATEDB.
 Use a test server. The test creates and drops a uniquely named database.
@@ -235,7 +254,6 @@ Lessons are stored as JSON files in `lessons/<grade>/<subject>/`. Each course in
 The current public beta focuses on open content review. The foundation is in place to add full LMS functionality:
 
 - Teacher accounts
-- Family overview and parent progress reports
 - Parent/Teacher admin dashboard with assignment and grading tools
 - Per-student transcripts and credit-hour tracking
 - Diploma certificate generation

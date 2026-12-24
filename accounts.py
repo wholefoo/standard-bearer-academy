@@ -13,6 +13,7 @@ from wtforms import EmailField, PasswordField, SelectField, StringField
 from wtforms.validators import DataRequired, Email, EqualTo, Length, Regexp
 
 import db
+from reports import family_report, report_dates, student_report
 
 accounts = Blueprint("accounts", __name__)
 HASH_METHOD = "pbkdf2:sha256:1000000"
@@ -278,6 +279,23 @@ def scores(cur, account, student_id):
     return render_template("student.html", page="scores", student=student,
                            attempts=cur.fetchall(), grades=current_app.config["ACADEMY_GRADES"],
                            subjects=current_app.config["ACADEMY_SUBJECTS"])
+
+
+@accounts.get("/family/reports")
+@accounts.get("/family/students/<int:student_id>/report")
+@family_required
+def reports(cur, account, student_id=None):
+    # Authorize first, even on requests with invalid filters.
+    student = owned_student(cur, account, student_id) if student_id is not None else None
+    context = dict(account=account, student=student, grades=current_app.config["ACADEMY_GRADES"],
+                   subjects=current_app.config["ACADEMY_SUBJECTS"])
+    try:
+        dates = report_dates(request.args)
+    except ValueError as error:
+        return render_template("reports.html", error=str(error), dates={}, **context), 400
+    report = (student_report(cur, account["id"], student_id, dates) if student
+              else family_report(cur, account["id"], dates))
+    return render_template("reports.html", dates=dates, report=report, **context)
 
 
 @accounts.post("/logout")

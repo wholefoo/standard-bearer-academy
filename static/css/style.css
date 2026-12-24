@@ -1330,3 +1330,54 @@ header nav { flex-wrap: wrap; justify-content: center; }
     .learning-layout section:last-child { grid-row: 1; }
     .lesson-item { flex-wrap: wrap; }
 }
+
+/* Family overview and individual reports */
+.reports { max-width: 1080px; padding-block: 1.5rem 3.5rem; overflow-wrap: anywhere; }
+.reports a { text-decoration: underline; text-underline-offset: .2em; }
+.report-actions, .report-filter, .subject-average, .report-roster dl div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+}
+.report-actions button { margin-left: auto; }
+.report-title { margin-top: 1.5rem; padding-left: 1rem; border-left: 4px solid var(--accent); }
+.report-title h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.35; color: var(--primary); }
+.report-period { font-style: italic; }
+.report-filter { align-items: end; margin: 1.5rem 0; }
+.report-filter label { font-weight: bold; }
+.report-filter input { display: block; font: inherit; padding: .4rem; border: 1px solid #718096; border-radius: 5px; }
+.report-filter a { padding-block: .45rem; }
+.report-totals, .report-columns, .report-roster { display: grid; gap: 1rem; }
+.report-totals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.report-totals div { background: var(--primary); color: white; border-radius: var(--radius); padding: 1rem 1.25rem; }
+.report-totals dd { font-size: 1.85rem; line-height: 1.25; }
+.report-note, .activity-history span, .activity-history p { font: .92rem/1.55 Arial, sans-serif; color: #48596f; }
+.report-note { margin-block: .75rem; }
+.reports h3 { font-size: 1.4rem; color: var(--primary); margin: 1.5rem 0 .7rem; }
+.report-columns, .report-roster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.report-roster h4 { font-size: 1.3rem; }
+.report-roster dl { margin-block: .85rem; }
+.subject-average, .report-roster dl div { justify-content: space-between; border-top: 1px solid var(--border); padding-block: .45rem; }
+.report-roster dd { font-weight: bold; }
+.activity-history { background: white; border-radius: var(--radius); padding-inline: 1.25rem; list-style: none; }
+.activity-history li { display: grid; grid-template-columns: 8rem minmax(0, 1fr) auto; gap: 1rem; padding-block: 1rem; }
+.activity-history li + li { border-top: 1px solid var(--border); }
+.activity-history li > strong, .subject-average strong { color: var(--primary-light); }
+@media (max-width: 700px) {
+    .report-columns, .report-roster, .report-totals, .activity-history li { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+    .report-totals div { display: flex; justify-content: space-between; align-items: center; padding: .65rem 1rem; }
+    .report-totals dd { font-size: 1.35rem; }
+    .report-filter label, .report-filter input { width: 100%; min-width: 0; }
+    .report-actions button { margin-left: 0; }
+}
+@media print {
+    body:has(.reports) { background: white; font-size: 10pt; }
+    body:has(.reports) header, body:has(.reports) footer, .reports a, .report-actions, .report-filter { display: none; }
+    .reports { max-width: none; padding: 0; }
+    .reports h3, .report-title { break-after: avoid; }
+    .reports .study-card { box-shadow: none; padding: .5rem; }
+    .report-totals div { color: black; background: white; border: 1px solid #888; padding: .4rem; }
+    .report-totals, .activity-history li, .course-measure, .report-roster article { break-inside: avoid; }
+    .activity-history li { padding-block: .5rem; }
+}

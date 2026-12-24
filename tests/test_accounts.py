@@ -415,3 +415,83 @@ class StudentProfilesTest(FamilyTestCase):
                 self.assertNotIn("Lesson completed", response.text)
         self.assertFalse(db.get_student_progress(self.a))
         self.assertEqual(self.client.post(self.first_lesson + "/complete", data=form).status_code, 303)
+
+    def test_report_totals_include_retakes_without_join_duplicates(self):
+        self.select(self.a)
+        db.record_completed_lesson(self.a, "grade1", "math", "counting_review")
+        db.record_completed_lesson(self.a, "grade1", "math", "addition_basics")
+        for student, score in [(self.a, 7), (self.a, 8), (self.b, 0), (1, 8)]:
+            db.record_quiz_score(student, "grade1", "math", "math_quiz",
+                                 score, 8, round(score / 8 * 100))
+        overview = self.client.get("/family/reports")
+        self.assertEqual(overview.status_code, 200)
+        self.assertIn("<dt>Lessons completed</dt><dd>2</dd>", overview.text)
+        self.assertIn("<dt>Quiz attempts</dt><dd>3</dd>", overview.text)
+        self.assertIn("<dt>Quiz average</dt><dd>62.7%</dd>", overview.text)
+        self.assertIn("<dt>Quiz average</dt><dd>0.0%</dd>", overview.text)
+        self.assertIn("no-store", overview.headers["Cache-Control"])
+        self.assertNotIn("googletagmanager", overview.text)
+        report = self.client.get(f"/family/students/{self.a}/report")
+        self.assertEqual(report.status_code, 200)
+        self.assertIn("2 of 6 lessons · 33%", report.text)
+        self.assertIn("Mathematics · 2 attempts", report.text)
+        self.assertIn("<strong>94.0%</strong>", report.text)
+        self.assertIn("Quiz · 7 of 8 · 88%", report.text)
+        self.assertIn("Quiz · 8 of 8 · 100%", report.text)
+        self.assertIn("Putting Together", report.text)
+        self.assertNotIn("Aspen", report.text)
+        self.client.get(f"/family/students/{self.b}/report")
+        self.assertIn("Robin’s dashboard", self.client.get("/dashboard").text)
+
+    def test_report_dates_and_undated_activity(self):
+        path = f"/family/students/{self.a}/report"
+        for day, score in [(None, 1), ("2026-04-01 00:00", 2),
+                           ("2026-04-01 23:59:59.999999", 3), ("2026-04-02 00:00", 4)]:
+            self.query("""INSERT INTO quiz_scores
+                          (student_id,grade,subject,quiz_id,score,total,percentage,completed_at)
+                          VALUES (%s,'grade1','math','math_quiz',%s,10,%s,%s)""",
+                       (self.a, score, score * 10, day))
+        self.assertIn("Undated", self.client.get(path).text)
+        filters = "?start=2026-04-01&end=2026-04-01"
+        for page in (path, "/family/reports"):
+            result = self.client.get(page + filters)
+            self.assertEqual(result.status_code, 200)
+            self.assertIn("<dt>Quiz attempts</dt><dd>2</dd>", result.text)
+            self.assertIn("<dt>Quiz average</dt><dd>25.0%</dd>", result.text)
+            self.assertNotIn("Undated", result.text)
+            self.assertIn("start=2026-04-01", result.text)
+            self.assertIn("end=2026-04-01", result.text)
+            for invalid in ("?start=2026-02-30", "?end=tomorrow", "?start=2026-04-02&end=2026-04-01"):
+                self.assertEqual(self.client.get(page + invalid).status_code, 400)
+        self.assertIn("No saved lessons", self.client.get(path + "?end=2026-03-31").text)
+        self.assertIn("Quiz · 4 of 10", self.client.get(path + "?start=2026-04-02").text)
+
+    def test_family_reports_authorization_and_archive(self):
+        path = f"/family/students/{self.a}/report"
+        other = self.app.test_client()
+        for route in (path, "/family/reports"):
+            self.assertEqual(other.get(route).location, "/login")
+        self.assertEqual(self.register(other, email="reports@example.com", family=" Cedar ").status_code, 303)
+        self.assertIn("No student profiles", other.get("/family/reports").text)
+        self.assertNotIn("Robin", other.get(f"/family/reports?student_id={self.a}").text)
+        for url in (path, path + "?start=bad", "/family/students/1/report"):
+            self.assertEqual(other.get(url).status_code, 404)
+        db.record_completed_lesson(self.a, "grade1", "math", "counting_review")
+        self.post(f"/family/students/{self.a}/archive")
+        self.assertIn("Archived", self.client.get("/family/reports").text)
+        report = self.client.get(path)
+        self.assertIn("Archived", report.text)
+        self.assertIn("1 of 6 lessons", report.text)
+        self.assertIn("no-store", report.headers["Cache-Control"])
+        self.post("/logout")
+        self.assertEqual(self.client.get(path).location, "/login")
+
+    def test_report_empty_state_retired_content_and_storage_outage(self):
+        path = f"/family/students/{self.a}/report"
+        self.assertIn("No saved lessons or quizzes", self.client.get(path).text)
+        self.assertIn("No activity for this period", self.client.get("/family/reports").text)
+        db.record_completed_lesson(self.a, "old_grade", "old_course", "archived_item")
+        self.assertIn("archived_item", self.client.get(path).text)
+        with patch("db.get_db", side_effect=ConnectionError):
+            for route in (path, "/family/reports"):
+                self.assertEqual(self.client.get(route).status_code, 503)
