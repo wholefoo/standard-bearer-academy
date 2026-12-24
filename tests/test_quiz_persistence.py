@@ -13,7 +13,7 @@ import psycopg2
 from psycopg2.extras import RealDictCursor
 
 import db
-from content_loader import load_course, load_quiz
+from content_loader import get_available_courses, load_course, load_quiz
 
 
 class IsolatedPostgresTest(unittest.TestCase):
@@ -824,6 +824,25 @@ class QuizPersistenceTest(IsolatedPostgresTest):
                 self.assertEqual(response.status_code, 400)
                 self.assertTrue(response.get_json()['error'])
                 self.assertEqual(db.get_quiz_history(1), before)
+
+    def test_every_course_quiz_can_be_scored(self):
+        # Some quizzes have no explanations; that must not block the score.
+        client = self.app.test_client()
+        for course in get_available_courses():
+            grade, subject = course['grade'], course['subject']
+            with self.subTest(course=f'{grade}/{subject}'):
+                quiz_id = load_course(grade, subject)['quiz_id']
+                questions = load_quiz(grade, subject, quiz_id)['questions']
+                response = client.post('/api/quiz/submit', json={
+                    'grade': grade, 'subject': subject,
+                    'answers': {str(q['id']): q['correct'] for q in questions},
+                })
+                self.assertEqual(response.status_code, 200)
+                result = response.get_json()
+                self.assertEqual(result['score'], len(questions))
+                self.assertIs(result['saved'], True)
+                self.assertEqual([r['explanation'] for r in result['results']],
+                                 [q.get('explanation') or '' for q in questions])
 
     def test_database_failure_returns_unsaved_score_and_feedback(self):
         quiz_id = load_course('grade1', 'math')['quiz_id']

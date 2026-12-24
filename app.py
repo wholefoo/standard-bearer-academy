@@ -236,7 +236,7 @@ def submit_quiz():
             "correct": is_correct,
             "correct_answer": q["correct"],
             "user_answer": user_answer,
-            "explanation": q["explanation"]
+            "explanation": q.get("explanation") or ""
         })
 
     percentage = round((score / total) * 100) if total > 0 else 0

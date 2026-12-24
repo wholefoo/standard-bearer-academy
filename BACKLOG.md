@@ -1,7 +1,7 @@
 # Backlog
 
-Unfinished work carried over from Replit, checked against the code at commit
-`09715d5` on December 24, 2026. The numbers are the old Replit task numbers, kept
+Unfinished work carried over from Replit, checked against the code on
+December 24, 2026. The numbers are the old Replit task numbers, kept
 so items can be cross-referenced.
 
 **Coverage** says how much the current code already does:
@@ -10,29 +10,23 @@ so items can be cross-referenced.
 - **Partly**: the behavior or a related test exists, but something is missing.
 - **Not covered**: still to do.
 
-No item below is fully covered. There are 46: 15 are partly covered and 31 are not
-covered. Coverage was judged by reading the code and tests; the checks noted as
+Of 46 items, 2 are covered, 15 are partly covered and 29 are not covered. Coverage was judged by reading the code and tests; the checks noted as
 "confirmed" were also run.
 
 ## Start here
 
-1. **#21 is a live bug.** Submitting any of nine courses' quizzes returns a server
-   error instead of a score. Confirmed with Grade 1 History.
-2. **#74**: an unclear server reply can make an unsaved score look saved.
-3. **#102 and #103**: 17 quizzes have no introduction, and 64 quiz titles already
+1. **#74**: an unclear server reply can make an unsaved score look saved.
+2. **#102 and #103**: 17 quizzes have no introduction, and 64 quiz titles already
    end in "Quiz", so pages show "Quiz Quiz".
-4. **#64** was finished in Replit but not merged when this was written. Check
-   `tests/test_quiz_persistence.py` for it before redoing it.
 
 ## Quiz content
 
-### #21 Prevent missing explanations from blocking quiz scores (Not covered)
-- **Purpose:** students get a score even when a question has no explanation.
-- **Outcome:** `submit_quiz` in `app.py` returns a safe explanation text when the
-  key is absent, `templates/quiz.html` shows results, and a test covers it.
-- **Now:** `app.py` reads `q["explanation"]` directly. 78 questions in nine quizzes
-  lack it: History and Civics in grades 1, 5, 7 and 11, plus grade 11 Bible.
-- **Overlaps:** #22 and #102 extend the same content checks.
+### #21 Prevent missing explanations from blocking quiz scores (Covered)
+- **Now:** `submit_quiz` in `app.py` returns empty text for a missing explanation,
+  and a test submits every course quiz.
+- **Still open, not part of this item:** 78 questions in nine quizzes have no
+  explanation written (History and Civics in grades 1, 5, 7 and 11, plus grade 11
+  Bible), so students see only "Correct!" or "Incorrect."
 
 ### #22 Catch blank quiz prompts and indistinguishable answers (Partly)
 - **Purpose:** students never face an empty question or two identical choices.
@@ -259,11 +253,9 @@ or history yet.
 
 ## Working without the database
 
-### #64 Keep lessons available when startup cannot reach the database (Not covered)
-- **Purpose:** lessons load during an outage.
-- **Outcome:** a fresh process imports `app.py` with `db.get_db` failing, and the
-  homepage and a real lesson still show their content.
-- **Now:** only `init_db` recovery is tested. See the merge note under Start here.
+### #64 Keep lessons available when startup cannot reach the database (Covered)
+- **Now:** `tests/test_quiz_persistence.py` imports the app during a database
+  outage and checks the homepage and a lesson.
 
 ### #124 Catch broken paths from grade selection to lessons during outages (Not covered)
 - **Purpose:** navigation works, not just direct links.
@@ -273,7 +265,7 @@ or history yet.
 ### #125 Catch missing quiz feedback after an offline startup (Not covered)
 - **Purpose:** quizzes still grade when the database was never reachable.
 - **Outcome:** the quiz page loads and submission returns feedback marked unsaved.
-- **Overlaps:** #64, #124 and #125 can share one isolated-process setup.
+- **Overlaps:** #124 and #125 can reuse the setup from the #64 test.
 
 ## Catalog pages and search descriptions
 
