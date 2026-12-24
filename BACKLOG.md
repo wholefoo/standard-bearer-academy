@@ -9,7 +9,7 @@ December 24, 2026. Original Replit numbers are preserved. Phase 1 starts at #126
 - **Partly**: the behavior or a related test exists, but something is missing.
 - **Not covered**: still to do.
 
-Of 54 items, 6 are covered, 15 are partly covered and 33 are not covered. Coverage was judged by reading the code and tests; the checks noted as
+Of 54 items, 9 are covered, 15 are partly covered and 30 are not covered. Coverage was judged by reading the code and tests; the checks noted as
 "confirmed" were also run.
 
 ## Phase 1 — Family accounts and student progress
@@ -19,15 +19,15 @@ Of 54 items, 6 are covered, 15 are partly covered and 33 are not covered. Covera
   private family page. Public lessons and guest quiz history remain separate.
   Test registration, sign-in, isolation, session expiry and logout.
 
-### #127 Student profiles (Not covered)
+### #127 Student profiles (Covered)
 - **Sprint 2:** let a parent add and manage several students within their
   family without collecting student email addresses. Test family boundaries.
 
-### #128 Student selection and sessions (Not covered)
+### #128 Student selection and sessions (Covered)
 - **Sprint 2:** select and switch the active student. Check membership on
   the server and clear the selection on logout or a change of family.
 
-### #129 Individual quiz scores (Not covered)
+### #129 Individual quiz scores (Covered)
 - **Sprint 2:** attribute attempts and retries to the selected student.
   Keep anonymous history separate and test switching profiles mid-quiz.
 
@@ -199,8 +199,8 @@ Most of these touch `templates/quiz.html` and `tests/quiz_retry.test.js`.
 
 ## Lesson progress and quiz history
 
-These are in `db.py` and `tests/test_quiz_persistence.py`. No page shows progress
-or history yet.
+These are in `db.py` and `tests/test_quiz_persistence.py`. My family shows individual quiz history.
+Lesson progress is still planned.
 
 ### #65 Catch lost scores when separate retakes arrive together (Partly)
 - **Purpose:** two different attempts are both kept.

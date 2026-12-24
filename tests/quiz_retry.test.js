@@ -563,3 +563,27 @@ test('filling an earlier gap offers a separate jump to Submit without grading', 
     assert.equal(nodes.gapNavigation.hidden, true);
     assert.deepEqual(requests.map(r => r.answers), [{'1': 0, '2': 1, '3': 1, '4': 0}]);
 });
+
+for (const reason of ['selection_changed', 'practice']) {
+    test(reason + ' keeps feedback without retrying into another profile', async () => {
+        const {button, nodes} = quizPage(() => Response.json({...grade, saved: false, save_reason: reason}));
+        await button.click();
+        assert.equal(nodes.scoreDisplay.textContent, '100%');
+        assert.equal(nodes.saveWarning.hidden, false);
+        assert.equal(nodes.retrySaveActions.hidden, true);
+        assert.match(nodes.saveStatus.textContent, /My family/);
+        assert.match(nodes.resultsBox['aria-describedby'], /saveStatus/);
+    });
+}
+
+test('switch during save retry preserves the original selection and stops further saves', async () => {
+    const {button, nodes, requests} = quizPage(count => Response.json({
+        ...grade, saved: false, save_reason: count === 2 ? 'selection_changed' : undefined
+    }));
+    await button.click();
+    await nodes.retrySave.click();
+    assert.deepEqual(requests[1], requests[0]);
+    assert.equal(nodes.retrySaveActions.hidden, true);
+    assert.match(nodes.saveStatus.textContent, /sign-in changed/);
+    assert.equal(nodes.scoreDisplay.textContent, '100%');
+});

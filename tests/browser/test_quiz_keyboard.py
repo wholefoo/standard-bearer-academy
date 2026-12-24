@@ -41,10 +41,11 @@ class QuizKeyboardTest(unittest.TestCase):
 
         options = webdriver.FirefoxOptions()
         options.add_argument('-headless')
+        options.add_argument('--width=1000')
+        options.add_argument('--height=640')
         options.binary_location = shutil.which('firefox')
         self.browser = webdriver.Firefox(options=options, service=Service(shutil.which('geckodriver')))
         self.addCleanup(self.browser.quit)
-        self.browser.set_window_size(1000, 640)
         self.browser.get(f'http://127.0.0.1:{server.server_port}/quiz/grade1/math')
 
     def press(self, key):

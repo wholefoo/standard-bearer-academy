@@ -28,7 +28,7 @@ The platform is currently in **public beta** — the entire curriculum is freely
 - **115 courses** spanning PreK through 12th Grade across 10 subjects
 - **905+ JSON-based lesson and quiz files** with automatic course discovery
 - **Interactive quizzes** with instant scoring, detailed explanations, and unlimited retakes
-- **Progress tracking** for completed lessons and quiz scores (PostgreSQL-backed)
+- **Student profiles** with separate PostgreSQL quiz histories
 - **Responsive design** that works on desktop, laptop, tablet, and mobile
 - **25-question FAQ** organized into 6 categories with accordion behavior
 - **Full SEO/AEO/GEO/SMO optimization** — structured data, sitemap, social cards, and AI crawler support
@@ -125,9 +125,16 @@ The application runs on **port 5000**. The database tables are initialized autom
 
 Use **Parent sign in** in the header, then **Create a family account**.
 One parent email owns one family. Sign out on the private **My family** page.
-The public dashboard role selector is for browsing only. Student profiles,
-personal progress and reports are separate future work. Guest attempts stay
-separate. No verification or password reset email is sent in this release.
+Use **Add student** to register a nickname and grade, then **Select** before
+opening a quiz. **Scores** lists each student's saved attempts. **Edit** updates
+the nickname or grade. **Archive** retains history but clears active selections
+on every device. **Restore** makes a student available for selection again.
+
+Selection applies to one parent sign-in, shared by its browser tabs. Switching,
+deselecting or signing out prevents an already open quiz from saving against a
+different student. A signed-in family without a selection can practice without
+saving. Signed-out attempts remain separate guest records. The dashboard role
+selector is for browsing only. No verification or password reset email is sent.
 
 Use HTTPS outside local development and a stable, random `SESSION_SECRET`
 shared across workers. Without a configured key, each process generates a
@@ -137,7 +144,7 @@ attempt limits per email and source address. The application uses the direct
 peer address, so check proxy behavior before deploying behind a shared proxy.
 
 The Python suite exercises registration and isolation in a temporary cluster.
-For an additional full Firefox sign-in test, run the following **separately**
+For an additional Firefox sign-in, student switching and score history test, run the following **separately**
 with Firefox and geckodriver on PATH. Set `ACADEMY_TEST_ADMIN_DSN` to a local
 PostgreSQL connection string with host `127.0.0.1` and a role with CREATEDB.
 Use a test server. The test creates and drops a uniquely named database.
@@ -181,9 +188,9 @@ It checks the `.replit` deployment command, starts both workers on a temporary U
 
 - **parents** — normalized email, password hash and creation time
 - **families** — family name and unique parent owner
-- **parent_sessions** — hashed session tokens and expiry times
+- **parent_sessions** — hashed session tokens, expiry times and per-session student selection
 - **auth_limits** — temporary counters keyed by email and address digests
-- **students** — `id`, `username`, `display_name`, `role`, `created_at`
+- **students** — `id`, `username`, `display_name`, family, grade level, archive status, `role`, `created_at`
 - **completed_lessons** — `student_id`, `grade`, `subject`, `unit`, `lesson_id`, `completed_at`
 - **quiz_scores** — `student_id`, `grade`, `subject`, `unit`, `quiz_id`, `score`, `total`, `percentage`, `answers` (JSONB)
 
@@ -217,8 +224,8 @@ Lessons are stored as JSON files in `lessons/<grade>/<subject>/`. Each course in
 
 The current public beta focuses on open content review. The foundation is in place to add full LMS functionality:
 
-- Student profiles and teacher accounts
-- Multi-student progress tracking
+- Teacher accounts
+- Lesson completion and progress reports
 - Parent/Teacher admin dashboard with assignment and grading tools
 - Per-student transcripts and credit-hour tracking
 - Diploma certificate generation

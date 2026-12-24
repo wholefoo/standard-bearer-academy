@@ -58,6 +58,16 @@ def init_db():
                     role VARCHAR(50) DEFAULT 'student',
                     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
                 );
+                -- Existing students (including guest 1) remain unassigned.
+                ALTER TABLE students
+                    ADD COLUMN IF NOT EXISTS family_id BIGINT REFERENCES families(id),
+                    ADD COLUMN IF NOT EXISTS grade_level VARCHAR(32),
+                    ADD COLUMN IF NOT EXISTS archived BOOLEAN NOT NULL DEFAULT FALSE;
+                CREATE UNIQUE INDEX IF NOT EXISTS family_student_name
+                    ON students (family_id, lower(display_name)) WHERE family_id IS NOT NULL;
+                ALTER TABLE parent_sessions
+                    ADD COLUMN IF NOT EXISTS student_id INTEGER REFERENCES students(id) ON DELETE SET NULL,
+                    ADD COLUMN IF NOT EXISTS selection_key VARCHAR(64);
                 CREATE TABLE IF NOT EXISTS completed_lessons (
                     id SERIAL PRIMARY KEY,
                     student_id INTEGER NOT NULL REFERENCES students(id),
@@ -150,18 +160,43 @@ def record_completed_lesson(student_id, grade, subject, lesson_id, unit=None):
         conn.close()
 
 
+class SelectionChanged(Exception):
+    """The quiz was opened for a different session or student."""
+
+
+def selected_student(cur, session_hash):
+    # The shared locks keep selection, membership and expiry checks in the
+    # same transaction as an insert or replay. Switches wait for that write.
+    cur.execute("""
+        SELECT st.id, st.display_name, ps.selection_key
+        FROM parent_sessions ps
+        JOIN families f ON f.owner_id = ps.parent_id
+        JOIN students st ON st.family_id = f.id AND st.id = ps.student_id
+        WHERE ps.token_hash = %s AND ps.expires_at > now()
+          AND NOT st.archived AND st.role = 'student' AND st.id <> 1
+          AND ps.selection_key IS NOT NULL
+        FOR SHARE OF ps, f, st
+    """, (session_hash,))
+    return cur.fetchone()
+
+
 def record_quiz_score(student_id, grade, subject, quiz_id, score, total, percentage,
                       answers=None, unit=None, *, attempt_id=None, results=None,
-                      expected_username=None):
-    if student_id is None:
+                      expected_username=None, session_hash=None, selection_key=None):
+    if student_id is None and session_hash is None:
         raise ValueError("student_id is required")
     conn = get_db()
     try:
         with conn.cursor() as cur:
-            if expected_username is not None:
+            if session_hash is not None:
+                student = selected_student(cur, session_hash)
+                if not student or student["selection_key"] != selection_key:
+                    raise SelectionChanged()
+                student_id = student["id"]
+            elif expected_username is not None:
                 # Prevent a rename between the identity check and insert or replay.
                 cur.execute("""
-                    SELECT 1 FROM students WHERE id = %s AND username = %s FOR SHARE
+                    SELECT 1 FROM students WHERE id = %s AND username = %s AND family_id IS NULL FOR SHARE
                 """, (student_id, expected_username))
                 if cur.fetchone() is None:
                     raise ValueError("Quiz score recipient does not match the expected account")

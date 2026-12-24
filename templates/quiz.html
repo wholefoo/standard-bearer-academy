@@ -42,6 +42,17 @@
             <p>{{ quiz_data.description }}</p>
         </div>
 
+        <div class="learner-notice">
+            {% if learner %}
+                Scores for this quiz will go to <strong>{{ learner.display_name }}</strong>.
+                <a href="/family">Switch student before starting</a>
+            {% elif selection == 'practice' %}
+                <strong>Practice mode</strong> · Scores won’t be saved.
+                <a href="/family">Choose a student before starting</a>
+            {% else %}
+                Guest quiz · <a href="/login">Parent sign in</a> for individual scores.
+            {% endif %}
+        </div>
         <form id="quizForm">
             {% for q in questions %}
             <div class="question-card" data-question-id="{{ q.id }}">
@@ -239,6 +250,16 @@ function offerReview(results, summary) {
     });
 }
 
+function explainUnlinkedScore(reason, summary) {
+    if (reason !== 'practice' && reason !== 'selection_changed') return false;
+    document.getElementById('retrySaveActions').hidden = true;
+    document.getElementById('saveStatus').textContent = reason === 'practice'
+        ? 'Practice quiz. Choose a student in My family before starting a new quiz.'
+        : 'Your student or sign-in changed. Check My family and open a new quiz for the right student.';
+    summary.setAttribute('aria-describedby', 'scoreDisplay scoreFraction saveWarning saveStatus');
+    return true;
+}
+
 function offerSaveRetry(submitAttempt, original, summary, warning) {
     const actions = document.getElementById('retrySaveActions');
     const retry = document.getElementById('retrySave');
@@ -250,6 +271,7 @@ function offerSaveRetry(submitAttempt, original, summary, warning) {
         status.textContent = 'Saving…';
         try {
             const data = await submitAttempt();
+            if (explainUnlinkedScore(data.save_reason, summary)) return;
             if (data.saved !== true || data.score !== original.score || data.percentage !== original.percentage) {
                 throw new Error('Score save not confirmed');
             }
@@ -292,6 +314,7 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
     submissionError.hidden = true;
     const body = JSON.stringify({
         attempt_id: attempts.get(answerKey),
+        selection: '{{ selection }}',
         answers,
         grade: '{{ grade }}',
         subject: '{{ subject }}',
@@ -338,10 +361,12 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
         offerReview(data.results, summary);
         const warning = document.getElementById('saveWarning');
         warning.hidden = data.saved === true;
-        if (!warning.hidden) offerSaveRetry(submitAttempt, data, summary, warning);
         // Hidden elements referenced by aria-describedby can still be read aloud.
         summary.setAttribute('aria-describedby', warning.hidden
             ? 'scoreDisplay scoreFraction' : 'scoreDisplay scoreFraction saveWarning');
+        if (!warning.hidden && !explainUnlinkedScore(data.save_reason, summary)) {
+            offerSaveRetry(submitAttempt, data, summary, warning);
+        }
         summary.classList.add('show');
         summary.focus({preventScroll: true});
         const reduceMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;

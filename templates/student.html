@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% set heading = 'Quiz scores' if page == 'scores' else ('Edit student' if student else 'Add student') %}
+{% block title %}{{ heading }} - Standard Bearer Academy{% endblock %}
+{% block content %}
+<main class="account-panel">
+    <a href="/family">← My family</a>
+    <h2>{{ heading }}</h2>
+    {% if page == 'profile' %}
+    <p>Use a nickname your family recognizes. Leave out full names and contact details.</p>
+    <form method="post">
+        {{ form.hidden_tag() }}
+        {% if form.csrf_token.errors %}<p class="account-error" role="alert">Refresh this page and try again.</p>{% endif %}
+        {% for field in (form.nickname, form.grade_level) %}
+            {{ field.label }}
+            {{ field(autocomplete='off', aria_invalid='true' if field.errors else 'false',
+                     aria_describedby=field.id ~ '-note') }}
+            <div id="{{ field.id }}-note">
+                {% for message in field.errors %}<p role="alert" class="account-error">{{ message }}</p>{% endfor %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">{{ 'Save changes' if student else 'Add student' }}</button>
+    </form>
+    {% else %}
+    <h3>{{ student.display_name }}</h3>
+    {% for result in attempts %}
+        <article class="student-card">
+            <h4>{{ grades[result.grade].name if result.grade in grades else result.grade }} · {{ subjects[result.subject].name if result.subject in subjects else result.subject }}</h4>
+            <strong>{{ result.score }} of {{ result.total }} correct · {{ result.percentage }}%</strong>
+            {% if result.completed_at %}<br><small>{{ result.completed_at.strftime('%b %d, %Y') }}</small>{% endif %}
+        </article>
+    {% else %}
+        <p>No saved quiz attempts yet. Select this student in My family before opening a quiz.</p>
+    {% endfor %}
+    {% endif %}
+</main>
+{% endblock %}

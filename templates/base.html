@@ -34,7 +34,7 @@
     <meta name="twitter:image" content="{{ social_image_url }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     {% block structured_data %}{% endblock %}
-    {% if request.blueprint != 'accounts' %}
+    {% if request.blueprint != 'accounts' and not session.get('parent_token') %}
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-4W03XCK3M6"></script>
     <script>

@@ -1,7 +1,7 @@
-from flask import Flask, render_template, request, jsonify, redirect, url_for, Response, make_response, abort
+from flask import Flask, session, render_template, request, jsonify, redirect, url_for, Response, make_response, abort
 import os
 import secrets
-from accounts import accounts
+from accounts import accounts, token_hash, transaction
 import logging
 from datetime import datetime
 from uuid import UUID
@@ -10,7 +10,8 @@ from content_loader import (
     get_all_lessons_for_course, get_lesson_navigation,
     get_available_courses
 )
-from db import record_quiz_score, init_db
+from db import record_quiz_score, init_db, selected_student, SelectionChanged
+import psycopg2
 
 app = Flask(__name__)
 # A fallback key is unique per process. Deployments must share a stable secret.
@@ -62,6 +63,10 @@ USER_ROLES = {
     "teacher": {"name": "Teacher", "description": "Explore courses and prepare for class."},
     "student": {"name": "Student", "description": "Explore lessons and practice with quizzes."},
 }
+
+
+app.config["ACADEMY_GRADES"] = GRADE_LEVELS
+app.config["ACADEMY_SUBJECTS"] = SUBJECTS
 
 
 def get_subject_info(subject):
@@ -192,10 +197,21 @@ def quiz(grade, subject):
     if not quiz_data:
         return redirect(url_for("course", grade=grade, subject=subject))
 
-    return render_template("quiz.html", questions=quiz_data["questions"],
-                           quiz_data=quiz_data,
-                           grade=grade, subject=subject,
-                           grade_info=grade_info, subject_info=subject_info)
+    token = session.get("parent_token")
+    learner = None
+    if token:
+        try:
+            with transaction() as cur:
+                learner = selected_student(cur, token_hash(token))
+        except (ConnectionError, psycopg2.Error):
+            app.logger.warning("Student selection unavailable. Serving a practice quiz.")
+    response = make_response(render_template(
+        "quiz.html", questions=quiz_data["questions"], quiz_data=quiz_data,
+        grade=grade, subject=subject, grade_info=grade_info, subject_info=subject_info,
+        learner=learner, selection=learner["selection_key"] if learner else
+        ("practice" if token else "guest")))
+    response.headers["Cache-Control"] = "private, no-store"
+    return response
 
 
 @app.route("/api/quiz/submit", methods=["POST"])
@@ -203,6 +219,8 @@ def submit_quiz():
     data = request.get_json(silent=True)
     if not isinstance(data, dict):
         return jsonify({"error": "Submit the quiz as a JSON object."}), 400
+    if "student_id" in data or "family_id" in data:
+        return jsonify(error="Select a student on the family page."), 400
     answers = data.get("answers")
     grade = data.get("grade", "")
     subject = data.get("subject", "")
@@ -253,10 +271,22 @@ def submit_quiz():
 
     percentage = round((score / total) * 100) if total > 0 else 0
 
+    token = session.get("parent_token")
+    selection = data.get("selection", "guest")
+    feedback = dict(score=score, total=total, percentage=percentage, results=results)
+    if selection == "practice":
+        return jsonify(saved=False, save_reason="practice", **feedback)
+    if not token and selection == "guest":
+        recipient = dict(student_id=1, expected_username="default")
+    elif token and isinstance(selection, str) and len(selection) == 64 and attempt_id:
+        recipient = dict(student_id=None, session_hash=token_hash(token), selection_key=selection)
+    else:
+        # Never fall back to a guest write after a login, logout or expired cookie.
+        return jsonify(saved=False, save_reason="selection_changed", **feedback)
+
     try:
         previous = record_quiz_score(
-            student_id=1,
-            expected_username="default",
+            **recipient,
             grade=grade,
             subject=subject,
             quiz_id=quiz_id,
@@ -271,18 +301,12 @@ def submit_quiz():
             if previous.pop("answers") != answers:
                 return jsonify({"error": "Attempt already saved with different answers."}), 409
             return jsonify(saved=True, **previous)
-        saved = True
+        return jsonify(saved=True, **feedback)
+    except SelectionChanged:
+        return jsonify(saved=False, save_reason="selection_changed", **feedback)
     except Exception as e:
-        saved = False
-        app.logger.error(f"Failed to save quiz score: {e}")
-
-    return jsonify({
-        "saved": saved,
-        "score": score,
-        "total": total,
-        "percentage": percentage,
-        "results": results
-    })
+        app.logger.error("Failed to save quiz score (%s)", type(e).__name__)
+        return jsonify(saved=False, **feedback)
 
 
 @app.route("/about")

@@ -11,6 +11,8 @@ from psycopg2.extensions import make_dsn, parse_dsn
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.firefox.service import Service
+from selenium.webdriver.support.ui import Select, WebDriverWait
+from contextlib import closing
 from werkzeug.serving import make_server
 
 
@@ -63,7 +65,7 @@ class FamilyFlowTest(unittest.TestCase):
         submit(family="Pine Grove", email=email, password=password, confirm=password)
         self.assertEqual(browser.current_url, base + "/family")
         self.assertIn("Pine Grove", browser.find_element(By.TAG_NAME, "main").text)
-        submit()
+        browser.find_element(By.CSS_SELECTOR, ".account-signout").click()
         browser.get(base + "/family")
         self.assertEqual(browser.current_url, base + "/login")
         submit(email=email, password=password)
@@ -71,3 +73,64 @@ class FamilyFlowTest(unittest.TestCase):
         self.assertEqual(browser.current_url, base + "/family")
         self.assertIn("Pine Grove", browser.find_element(By.TAG_NAME, "main").text)
         self.assertIn(email, browser.find_element(By.TAG_NAME, "main").text)
+
+        from content_loader import load_course, load_quiz
+        from db import get_db
+
+        def click(label):
+            browser.find_element(By.CSS_SELECTOR, f'[aria-label="{label}"]').click()
+
+        def add(name):
+            browser.find_element(By.LINK_TEXT, "Add student").click()
+            browser.find_element(By.ID, "nickname").send_keys(name)
+            Select(browser.find_element(By.ID, "grade_level")).select_by_value("grade1")
+            browser.find_element(By.CSS_SELECTOR, "button[type=submit]").click()
+            self.assertEqual(browser.current_url, base + "/family")
+
+        def open_quiz(name):
+            browser.get(base + "/quiz/grade1/math")
+            self.assertIn(name, browser.find_element(By.CLASS_NAME, "learner-notice").text)
+
+        def finish(misses):
+            questions = load_quiz("grade1", "math", load_course("grade1", "math")["quiz_id"])["questions"]
+            for i, question in enumerate(questions):
+                choice = (question["correct"] + int(i < misses)) % len(question["options"])
+                selector = f'input[name="q{question["id"]}"][value="{choice}"]'
+                browser.find_element(By.CSS_SELECTOR, selector).find_element(By.XPATH, "..").click()
+            browser.find_element(By.ID, "submitQuiz").click()
+            expected = f"{len(questions) - misses} out of {len(questions)} correct"
+            WebDriverWait(browser, 10).until(lambda b: b.find_element(By.ID, "scoreFraction").text == expected)
+
+        add("Robin")
+        add("Aspen")
+        click("Select Robin")
+        open_quiz("Robin")
+        finish(1)
+        self.assertFalse(browser.find_element(By.ID, "saveWarning").is_displayed())
+        open_quiz("Robin")
+        original = browser.current_window_handle
+        browser.switch_to.new_window("tab")
+        browser.get(base + "/family")
+        click("Select Aspen")
+        browser.close()
+        browser.switch_to.window(original)
+        finish(2)
+        self.assertIn("sign-in changed", browser.find_element(By.ID, "saveStatus").text)
+        self.assertFalse(browser.find_element(By.ID, "retrySave").is_displayed())
+        open_quiz("Aspen")
+        finish(0)
+        browser.get(base + "/family")
+        browser.find_element(By.CSS_SELECTOR, ".account-signout").click()
+        browser.get(base + "/login")
+        submit(email=email, password=password)
+        for name, score in [("Robin", 7), ("Aspen", 8)]:
+            click("Scores for " + name)
+            cards = browser.find_elements(By.CLASS_NAME, "student-card")
+            self.assertEqual(len(cards), 1)
+            self.assertIn(f"{score} of 8 correct", cards[0].text)
+            browser.get(base + "/family")
+        with closing(get_db()) as conn, conn.cursor() as cur:
+            cur.execute("""SELECT display_name, score FROM students
+                           JOIN quiz_scores ON students.id=quiz_scores.student_id ORDER BY score""")
+            self.assertEqual([(r["display_name"], r["score"]) for r in cur.fetchall()],
+                             [("Robin", 7), ("Aspen", 8)])

@@ -10,7 +10,7 @@ import db
 from test_quiz_persistence import IsolatedPostgresTest
 
 
-class ParentAccountsTest(IsolatedPostgresTest):
+class FamilyTestCase(IsolatedPostgresTest):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -44,6 +44,8 @@ class ParentAccountsTest(IsolatedPostgresTest):
         return self.client.post("/login", data={"email": self.email, "password": self.password,
                                 **updates, "csrf_token": self.token("/login")})
 
+
+class ParentAccountsTest(FamilyTestCase):
     def test_register_sign_out_and_return(self):
         result = self.register(email=self.email.upper())
         self.assertEqual((result.status_code, result.location), (303, "/family"))
@@ -149,3 +151,140 @@ class ParentAccountsTest(IsolatedPostgresTest):
         with patch("db.get_db", side_effect=ConnectionError):
             self.assertEqual(self.login().status_code, 503)
             self.assertEqual(self.client.get("/lesson/grade1/math/counting_review").status_code, 200)
+
+
+class StudentProfilesTest(FamilyTestCase):
+    def setUp(self):
+        super().setUp()
+        self.assertEqual(self.register().status_code, 303)
+        self.a = self.add("Robin")
+        self.b = self.add("Aspen")
+
+    def post(self, path, client=None, **fields):
+        client = client or self.client
+        return client.post(path, data=dict(csrf_token=self.token("/family", client), **fields))
+
+    def add(self, nickname):
+        response = self.post("/family/students/new", nickname=nickname, grade_level="grade1")
+        self.assertEqual(response.status_code, 303)
+        return self.query("""SELECT s.id FROM students s JOIN families f ON f.id=s.family_id
+                             JOIN parents p ON p.id=f.owner_id WHERE p.email=%s AND s.display_name=%s""",
+                          (self.email, nickname))[0]["id"]
+
+    def select(self, student, client=None):
+        self.assertEqual(self.post(f"/family/students/{student}/select", client).status_code, 303)
+
+    def quiz(self, client=None):
+        from content_loader import load_course, load_quiz
+        page = (client or self.client).get("/quiz/grade1/math")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn("no-store", page.headers["Cache-Control"])
+        selection = re.search(r"selection: '([^']+)'", page.text)[1]
+        quiz_id = load_course("grade1", "math")["quiz_id"]
+        questions = load_quiz("grade1", "math", quiz_id)["questions"]
+        return dict(grade="grade1", subject="math", quiz_id=quiz_id, selection=selection,
+                    attempt_id=str(uuid4()), answers={str(q["id"]): q["correct"] for q in questions})
+
+    def submit(self, body, client=None):
+        response = (client or self.client).post("/api/quiz/submit", json=body)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json["percentage"], 100)
+        return response.json
+
+    def test_profile_validation_edit_and_reinitialization(self):
+        path = f"/family/students/{self.a}/edit"
+        for name, grade in [("  ", "grade1"), ("roBIN", "grade1"), ("Nick", "unknown"),
+                            ("a@example.com", "grade1")]:
+            self.assertEqual(self.post("/family/students/new", nickname=name,
+                                       grade_level=grade).status_code, 400)
+        self.assertEqual(self.post(path, nickname="Sky", grade_level="grade4").status_code, 303)
+        db.init_db()
+        self.assertIn("Sky · 4th Grade", self.client.get("/family").text)
+        self.assertEqual(self.client.post(path, data={"nickname": "Other"}).status_code, 400)
+        self.assertEqual(self.client.post(f"/family/students/{self.a}/select").status_code, 400)
+
+    def test_cross_family_access_and_tampering(self):
+        other = self.app.test_client()
+        self.assertEqual(self.register(other, email="peer@example.com").status_code, 303)
+        path = f"/family/students/{self.a}/"
+        for action in ("select", "archive", "restore", "edit"):
+            self.assertEqual(self.post(path + action, other, nickname="Wrong", grade_level="grade2").status_code, 404)
+        for action in ("scores", "edit"):
+            self.assertEqual(other.get(path + action).status_code, 404)
+        self.assertNotIn("Robin", other.get("/family").text)
+        self.select(self.a)
+        attempt = self.quiz()
+        self.assertFalse(self.submit(attempt, other)["saved"])
+        response = self.client.post("/api/quiz/submit", json={**attempt, "student_id": self.b})
+        self.assertEqual(response.status_code, 400)
+        self.assertFalse(db.get_quiz_history(self.a))
+        self.assertFalse(db.get_quiz_history(self.b))
+
+    def test_switching_and_retries_keep_separate_history(self):
+        self.select(self.a)
+        first = self.quiz()
+        self.assertTrue(self.submit(first)["saved"])
+        self.assertTrue(self.submit(first)["saved"])
+        self.assertTrue(self.submit(self.quiz())["saved"])
+        stale = self.quiz()
+        self.select(self.b)
+        for attempt in (stale, first):
+            result = self.submit(attempt)
+            self.assertFalse(result["saved"])
+            self.assertEqual(result["save_reason"], "selection_changed")
+        self.assertTrue(self.submit(self.quiz())["saved"])
+        self.select(self.a)
+        self.assertFalse(self.submit(stale)["saved"])
+        self.assertEqual(len(db.get_quiz_history(self.a)), 2)
+        self.assertEqual(len(db.get_quiz_history(self.b)), 1)
+        history = self.client.get(f"/family/students/{self.a}/scores")
+        self.assertEqual(history.text.count("8 of 8 correct"), 2)
+
+    def test_selection_is_per_session_and_archive_is_reversible(self):
+        other = self.app.test_client()
+        other.post("/login", data={"email":self.email, "password":self.password,
+                                  "csrf_token":self.token("/login", other)})
+        self.select(self.a)
+        self.assertEqual(self.quiz(other)["selection"], "practice")
+        self.select(self.a, other)
+        self.assertTrue(self.submit(self.quiz())["saved"])
+        older = self.quiz(other)
+        path = f"/family/students/{self.a}/"
+        self.assertEqual(self.post(path+"archive").status_code, 303)
+        self.assertEqual(self.post(path+"select").status_code, 404)
+        for client in (self.client, other):
+            self.assertEqual(self.quiz(client)["selection"], "practice")
+        self.assertEqual(self.post(path+"restore").status_code, 303)
+        self.select(self.a, other)
+        self.assertFalse(self.submit(older, other)["saved"])
+        self.assertEqual(len(db.get_quiz_history(self.a)), 1)
+
+    def test_practice_logout_and_guest_history_remain_separate(self):
+        guest = self.app.test_client()
+        self.assertTrue(self.submit(self.quiz(guest), guest)["saved"])
+        before = db.get_quiz_history(1)
+        self.assertEqual(self.submit(self.quiz())["save_reason"], "practice")
+        self.select(self.a)
+        attempt = self.quiz()
+        self.assertEqual(self.post("/family/clear").status_code, 303)
+        self.assertFalse(self.submit(attempt)["saved"])
+        self.select(self.b)
+        attempt = self.quiz()
+        self.post("/logout")
+        self.assertFalse(self.submit(attempt)["saved"])
+        self.assertEqual(self.login().status_code, 303)
+        self.assertEqual(self.quiz()["selection"], "practice")
+        self.assertEqual(db.get_quiz_history(1), before)
+        self.assertFalse(db.get_quiz_history(self.b))
+
+    def test_expired_session_and_database_failure_never_use_guest(self):
+        self.select(self.a)
+        attempt = self.quiz()
+        with patch("db.get_db", side_effect=ConnectionError):
+            self.assertFalse(self.submit(attempt)["saved"])
+            self.assertEqual(self.quiz()["selection"], "practice")
+        self.assertTrue(self.submit(attempt)["saved"])
+        self.query("""UPDATE parent_sessions SET expires_at=now() - interval '1 second'
+                      WHERE parent_id=(SELECT id FROM parents WHERE email=%s)""", (self.email,))
+        self.assertFalse(self.submit(self.quiz() | {"selection": attempt["selection"]})["saved"])
+        self.assertEqual(len(db.get_quiz_history(self.a)), 1)

@@ -1212,7 +1212,7 @@ header nav { flex-wrap: wrap; justify-content: center; }
 .account-panel h2 { color: var(--primary); line-height: 1.25; margin: .4rem 0 1.25rem; }
 .account-label { color: var(--primary-light); font: bold .75rem Arial, sans-serif; text-transform: uppercase; letter-spacing: .1em; }
 .account-panel label, .account-panel dt { display: block; margin-top: 1rem; font-weight: bold; }
-.account-panel input {
+.account-panel input, .account-panel select {
     width: 100%;
     font: 1rem/1.5 Arial, sans-serif;
     padding: .65rem;
@@ -1228,3 +1228,49 @@ header nav { flex-wrap: wrap; justify-content: center; }
 @media (max-width: 480px) {
     header nav a { padding: 6px 7px; font-size: 14px; }
 }
+
+.student-heading, .profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem 1rem;
+}
+.student-heading {
+    justify-content: space-between;
+    border-top: 1px solid var(--border);
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+}
+.student-card, .learner-notice {
+    margin: 1rem 0;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--primary-dark);
+    background: white;
+    overflow-wrap: anywhere;
+}
+.learner-notice, .student-card.is-active {
+    border-left: 4px solid var(--accent);
+    background: #fffaf0;
+}
+.learner-notice a { text-decoration: underline; }
+.active-label { color: #19623c; font-size: .9rem; }
+.profile-actions { margin-top: .5rem; }
+.profile-action {
+    background: transparent;
+    color: var(--primary);
+    border: none;
+    text-decoration: underline;
+    font: inherit;
+    min-height: 44px;
+    cursor: pointer;
+}
+.select-student {
+    background: var(--primary);
+    color: white;
+    border-radius: 5px;
+    padding: .35rem 1rem;
+    text-decoration: none;
+}
+.profile-action:hover { text-decoration: underline; text-decoration-thickness: 2px; }

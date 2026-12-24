@@ -1,14 +1,15 @@
 """Parent accounts. Public dashboard roles never grant access to family data."""
 from contextlib import closing, contextmanager
+from functools import wraps
 from hashlib import sha256
 import hmac
 import secrets
 
-from flask import Blueprint, current_app, redirect, render_template, request, session, url_for
+from flask import Blueprint, abort, current_app, redirect, render_template, request, session, url_for
 from flask_wtf import FlaskForm
 import psycopg2
 from werkzeug.security import check_password_hash, generate_password_hash
-from wtforms import EmailField, PasswordField, StringField
+from wtforms import EmailField, PasswordField, SelectField, StringField
 from wtforms.validators import DataRequired, Email, EqualTo, Length, Regexp
 
 import db
@@ -144,22 +145,139 @@ def access(registering):
     return redirect(url_for("accounts.family"), code=303)
 
 
-@accounts.get("/family")
-def family():
-    token = session.get("parent_token")
-    if token:
+class StudentForm(FlaskForm):
+    nickname = StringField("Student nickname", filters=[clean], validators=[
+        DataRequired(), Length(max=40),
+        Regexp(r"^[^@\x00-\x1f\x7f]+$", message="Use a nickname, not an email address.")])
+    grade_level = SelectField("Grade level", validators=[DataRequired()])
+
+
+def family_required(view):
+    """Load the family from the authenticated session, never from the URL."""
+    @wraps(view)
+    def checked(*args, **kwargs):
+        token = session.get("parent_token")
+        if not token:
+            return redirect("/login")
         with transaction() as cur:
+            lock = " FOR UPDATE OF f" if request.method == "POST" else ""
             cur.execute("""
-                SELECT f.name, p.email FROM parent_sessions s
-                JOIN parents p ON p.id = s.parent_id
+                SELECT f.id, f.name, p.email, ps.student_id, ps.token_hash
+                FROM parent_sessions ps
+                JOIN parents p ON p.id = ps.parent_id
                 JOIN families f ON f.owner_id = p.id
-                WHERE s.token_hash = %s AND s.expires_at > now()
-            """, (token_hash(token),))
+                WHERE ps.token_hash = %s AND ps.expires_at > now()
+            """ + lock, (token_hash(token),))
             account = cur.fetchone()
-        if account:
-            return render_template("account.html", page="family", account=account, form=FlaskForm())
+            if account:
+                return view(cur, account, *args, **kwargs)
         session.clear()
-    return redirect("/login")
+        return redirect("/login")
+    return checked
+
+
+def owned_student(cur, account, student_id):
+    cur.execute("""
+        SELECT id, display_name, grade_level, archived FROM students
+        WHERE family_id = %s AND id = %s AND id <> 1 AND role = 'student'
+    """, (account["id"], student_id))
+    student = cur.fetchone()
+    if not student:
+        abort(404)
+    return student
+
+
+@accounts.get("/family")
+@family_required
+def family(cur, account):
+    cur.execute("""
+        SELECT id, display_name, grade_level, archived FROM students
+        WHERE family_id = %s AND id <> 1 AND role = 'student'
+        ORDER BY archived, lower(display_name), id
+    """, (account["id"],))
+    return render_template("account.html", page="family", account=account, form=FlaskForm(),
+                           students=cur.fetchall(), grades=current_app.config["ACADEMY_GRADES"])
+
+
+@accounts.route("/family/students/new", methods=["GET", "POST"])
+@accounts.route("/family/students/<int:student_id>/edit", methods=["GET", "POST"])
+@family_required
+def profile(cur, account, student_id=None):
+    student = owned_student(cur, account, student_id) if student_id is not None else None
+    form = StudentForm(nickname=student["display_name"] if student else "",
+                       grade_level=student["grade_level"] if student else "")
+    grades = current_app.config["ACADEMY_GRADES"]
+    form.grade_level.choices = [("", "Choose a grade")] + [(k, v["name"]) for k, v in grades.items()]
+    if form.validate_on_submit():
+        name, grade = form.nickname.data, form.grade_level.data
+        cur.execute("""
+            SELECT 1 FROM students WHERE family_id = %s AND lower(display_name) = lower(%s)
+                AND id <> %s
+        """, (account["id"], name, student_id or 0))
+        if cur.fetchone():
+            form.nickname.errors.append("This nickname is already used. Check archived profiles too.")
+        else:
+            if student:
+                cur.execute("""
+                    UPDATE students SET display_name = %s, grade_level = %s
+                    WHERE family_id = %s AND id = %s
+                """, (name, grade, account["id"], student_id))
+            else:
+                cur.execute("""
+                    INSERT INTO students (family_id, username, display_name, grade_level)
+                    VALUES (%s, %s, %s, %s)
+                """, (account["id"], "student_" + secrets.token_hex(16), name, grade))
+            return redirect("/family", code=303)
+    return render_template("student.html", page="profile", student=student, form=form), (
+        400 if form.errors else 200)
+
+
+@accounts.post("/family/students/<int:student_id>/<action>")
+@family_required
+def change_student(cur, account, student_id, action):
+    if not FlaskForm().validate_on_submit():
+        abort(400)
+    student = owned_student(cur, account, student_id)
+    if action == "select" and not student["archived"]:
+        # Each selection gets a fresh key, even after switching away and back.
+        cur.execute("""
+            UPDATE parent_sessions SET student_id = %s, selection_key = %s
+            WHERE token_hash = %s
+        """, (student_id, secrets.token_hex(32), account["token_hash"]))
+    elif action in ("archive", "restore"):
+        if action == "archive":
+            cur.execute("""
+                UPDATE parent_sessions SET student_id = NULL, selection_key = NULL
+                WHERE parent_id = (SELECT owner_id FROM families WHERE id = %s) AND student_id = %s
+            """, (account["id"], student_id))
+        cur.execute("UPDATE students SET archived = %s WHERE family_id = %s AND id = %s",
+                    (action == "archive", account["id"], student_id))
+    else:
+        abort(404)
+    return redirect("/family", code=303)
+
+
+@accounts.post("/family/clear")
+@family_required
+def clear_student(cur, account):
+    if not FlaskForm().validate_on_submit():
+        abort(400)
+    cur.execute("UPDATE parent_sessions SET student_id = NULL, selection_key = NULL WHERE token_hash = %s",
+                (account["token_hash"],))
+    return redirect("/family", code=303)
+
+
+@accounts.get("/family/students/<int:student_id>/scores")
+@family_required
+def scores(cur, account, student_id):
+    student = owned_student(cur, account, student_id)
+    cur.execute("""
+        SELECT grade, subject, score, total, percentage, completed_at
+        FROM quiz_scores WHERE student_id = %s ORDER BY completed_at DESC NULLS LAST, id DESC
+    """, (student_id,))
+    return render_template("student.html", page="scores", student=student,
+                           attempts=cur.fetchall(), grades=current_app.config["ACADEMY_GRADES"],
+                           subjects=current_app.config["ACADEMY_SUBJECTS"])
 
 
 @accounts.post("/logout")
