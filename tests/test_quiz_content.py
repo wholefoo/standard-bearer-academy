@@ -40,6 +40,11 @@ class QuizContentTest(unittest.TestCase):
                 self.assertTrue(quiz_id, "Missing quiz_id")
                 quiz = load_quiz(grade, subject, quiz_id)
                 self.assertIsInstance(quiz, dict, f"Missing or invalid quiz: {quiz_id}")
+                self.assertEqual(
+                    quiz.get("id"), quiz_id,
+                    f"{grade}/{subject}/{quiz_id}.json: internal id {quiz.get('id')!r} "
+                    f"must match course quiz_id {quiz_id!r} and the filename stem",
+                )
                 questions = quiz.get("questions")
                 self.assertIsInstance(questions, list)
                 self.assertTrue(questions, "Empty quiz")
