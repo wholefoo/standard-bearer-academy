@@ -160,6 +160,41 @@ class StudentForeignKeyTest(IsolatedPostgresTest):
             self.assertEqual(cur.fetchall(), [(1, *quiz)])
 
 
+class StudentDeletionTest(IsolatedPostgresTest):
+    def setUp(self):
+        db.init_db()
+        self.conn = self.enterContext(closing(db.get_db()))
+        with self.conn.cursor() as cur:
+            cur.execute("INSERT INTO students (username) VALUES (%s) RETURNING *",
+                        (self._testMethodName,))
+            self.student = cur.fetchone()
+        self.conn.commit()
+
+    def assert_deletion_blocked(self, lesson_count, quiz_count):
+        student_id = self.student['id']
+        lessons = db.get_student_progress(student_id)
+        scores = db.get_quiz_history(student_id)
+        self.assertEqual(len(lessons), lesson_count)
+        self.assertEqual(len(scores), quiz_count)
+
+        with self.conn.cursor() as cur:
+            with self.assertRaises(psycopg2.errors.ForeignKeyViolation):
+                cur.execute("DELETE FROM students WHERE id = %s", (student_id,))
+            self.conn.rollback()
+            cur.execute("SELECT * FROM students WHERE id = %s", (student_id,))
+            self.assertEqual(cur.fetchone(), self.student)
+        self.assertEqual(db.get_student_progress(student_id), lessons)
+        self.assertEqual(db.get_quiz_history(student_id), scores)
+
+    def test_completed_lesson_alone_blocks_deletion(self):
+        db.record_completed_lesson(self.student['id'], 'grade1', 'math', 'lesson1')
+        self.assert_deletion_blocked(lesson_count=1, quiz_count=0)
+
+    def test_quiz_score_alone_blocks_deletion(self):
+        db.record_quiz_score(self.student['id'], 'grade1', 'math', 'quiz1', 1, 2, 50)
+        self.assert_deletion_blocked(lesson_count=0, quiz_count=1)
+
+
 class StudentIdUpgradeTest(IsolatedPostgresTest):
     def test_new_and_upgraded_tables_require_ids_without_rewriting_history(self):
         inserts = [
