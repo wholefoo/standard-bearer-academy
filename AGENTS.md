@@ -2,7 +2,7 @@
 
 Flask app serving a K-12 Christian homeschool curriculum. Read `replit.md` for the
 architecture, content format and worldview guidelines for lessons, and `README.md`
-for more detail on tests.
+for more detail on tests. Unfinished work is listed in `BACKLOG.md`.
 
 ## Setup
 
@@ -44,8 +44,13 @@ node --test tests/quiz_retry.test.js                 # needs Node.js
 uv run python -m unittest discover -s tests/browser -v   # needs Firefox and geckodriver
 ```
 
-`tests/test_gunicorn.py` uses Unix sockets and Gunicorn, so it does not run on
-native Windows. Use WSL there.
+The database tests (`tests/test_quiz_persistence.py`) start their own temporary
+PostgreSQL server, so `initdb` and `pg_ctl` must be on PATH. They are often in a
+separate folder, such as `/usr/lib/postgresql/16/bin`. `initdb` refuses to run as
+root, so run the tests as a normal user.
+
+The database tests and `tests/test_gunicorn.py` use Unix sockets, so they do not
+run on native Windows. Use WSL there.
 
 ## Publishing
 

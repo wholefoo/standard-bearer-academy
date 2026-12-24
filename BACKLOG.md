@@ -1,0 +1,325 @@
+# Backlog
+
+Unfinished work carried over from Replit, checked against the code at commit
+`09715d5` on December 24, 2026. The numbers are the old Replit task numbers, kept
+so items can be cross-referenced.
+
+**Coverage** says how much the current code already does:
+
+- **Covered**: behavior and any requested test are both in place.
+- **Partly**: the behavior or a related test exists, but something is missing.
+- **Not covered**: still to do.
+
+No item below is fully covered. There are 46: 15 are partly covered and 31 are not
+covered. Coverage was judged by reading the code and tests; the checks noted as
+"confirmed" were also run.
+
+## Start here
+
+1. **#21 is a live bug.** Submitting any of nine courses' quizzes returns a server
+   error instead of a score. Confirmed with Grade 1 History.
+2. **#74**: an unclear server reply can make an unsaved score look saved.
+3. **#102 and #103**: 17 quizzes have no introduction, and 64 quiz titles already
+   end in "Quiz", so pages show "Quiz Quiz".
+4. **#64** was finished in Replit but not merged when this was written. Check
+   `tests/test_quiz_persistence.py` for it before redoing it.
+
+## Quiz content
+
+### #21 Prevent missing explanations from blocking quiz scores (Not covered)
+- **Purpose:** students get a score even when a question has no explanation.
+- **Outcome:** `submit_quiz` in `app.py` returns a safe explanation text when the
+  key is absent, `templates/quiz.html` shows results, and a test covers it.
+- **Now:** `app.py` reads `q["explanation"]` directly. 78 questions in nine quizzes
+  lack it: History and Civics in grades 1, 5, 7 and 11, plus grade 11 Bible.
+- **Overlaps:** #22 and #102 extend the same content checks.
+
+### #22 Catch blank quiz prompts and indistinguishable answers (Partly)
+- **Purpose:** students never face an empty question or two identical choices.
+- **Outcome:** `tests/test_quiz_content.py` reports the course and question for
+  blank prompts and for choices that match after trimming spaces.
+- **Now:** blank choices are checked. Prompts and duplicates are not. Current
+  content has neither problem.
+
+### #102 Catch quizzes with missing titles or introductions (Not covered)
+- **Purpose:** no empty quiz introduction screens.
+- **Outcome:** the content test requires a nonblank title and description and
+  reports grade, subject and file.
+- **Now:** no such check. 17 quizzes lack a description (in grades 1, 5, 7, 8, 9
+  and 11), so the new test will fail until they are written.
+
+### #103 Avoid repeating "Quiz" in page titles and shared links (Not covered)
+- **Purpose:** titles read cleanly on the page, in the browser tab and when shared.
+- **Outcome:** `templates/quiz.html` uses one display title that adds "Quiz" only
+  when missing, for the heading, tab title, social tags and structured data.
+  Tests cover titles with and without the suffix.
+- **Now:** "Quiz" is always appended.
+
+## Saving and submitting quizzes
+
+Most of these touch `templates/quiz.html` and `tests/quiz_retry.test.js`.
+
+### #67 Warn students before leaving an unsaved quiz score (Not covered)
+- **Purpose:** an unsaved score is not lost by accident.
+- **Outcome:** Try Again and Back to Course warn first; the student can stay and
+  retry or leave on purpose. A confirmed save removes the warning, with a test.
+- **Now:** a static "not saved" message only; the links leave immediately.
+
+### #68 Explain when a changed quiz prevents a matching save (Not covered)
+- **Purpose:** students do not retry forever when the quiz changed under them.
+- **Outcome:** a retry that returns a different score explains how to check the
+  recorded result, keeps the original feedback, and is tested.
+- **Now:** a mismatch shows the same "please try again" text as a lost connection.
+- **Overlaps:** #69 and #74 change the same retry flow.
+
+### #69 Catch save retries that stay stuck on "Saving..." (Partly)
+- **Purpose:** a stalled retry ends and can be tried again.
+- **Outcome:** a test advances the timeout on a stalled retry, checks the warning
+  and feedback remain, then retries successfully.
+- **Now:** the 15-second limit applies to retries, but only first submissions have
+  stall tests.
+- **Overlaps:** #73 tests the same timer.
+
+### #73 Catch quizzes stuck while downloading grading results (Partly)
+- **Purpose:** a slow reply body cannot freeze the quiz.
+- **Outcome:** a test delivers headers just before 15 seconds with a stalled body,
+  then checks the original deadline, restored controls and retry.
+- **Now:** the code covers both, and a stalled body is tested only when headers
+  arrive at once.
+
+### #74 Keep unconfirmed quiz saves from appearing successful (Not covered)
+- **Purpose:** only a confirmed save looks like a save.
+- **Outcome:** first grading treats only `saved === true` as saved; missing or
+  malformed values show the warning and retry button, with tests.
+- **Now:** only `saved === false` shows the warning.
+
+### #70 Catch incorrect feedback when grading returns questions out of order (Partly)
+- **Purpose:** feedback lands on the right question.
+- **Outcome:** reversed results with one wrong answer show the explanation and the
+  correct choice on the matching question.
+- **Now:** the review test checks explanations from reversed results, but not the
+  highlighted correct choice.
+
+### #75 Catch grading errors when questions have different option counts (Partly)
+- **Purpose:** each answer is validated against its own question's choices.
+- **Outcome:** the test page supports mixed counts; a third choice is accepted on
+  one question and rejected, with retry, on a two-choice question.
+- **Now:** the code checks per question; the test page always has two choices.
+
+### #77 Catch quiz requests sent to the wrong address (Not covered)
+- **Purpose:** submissions reach the server as expected.
+- **Outcome:** tests check first submit and Retry Save both use
+  `POST /api/quiz/submit` with `application/json`.
+- **Now:** the code does this; the test stub ignores address, method and headers.
+
+### #72 Catch grading changes that break percentage rounding (Partly)
+- **Purpose:** server and page keep the same rounding, or results are rejected.
+- **Outcome:** in `tests/test_quiz_persistence.py`, 1/8 and 3/8 give exactly 12%
+  and 38% in the reply and the saved record.
+- **Now:** only the page's rounding is tested.
+
+## Quiz answering and review
+
+### #78 Show students how many questions they've answered (Partly)
+- **Purpose:** progress is visible while answering.
+- **Outcome:** a live count from the first choice; changing a choice does not count
+  twice, with a test.
+- **Now:** a "questions left" reminder appears only after an early submit attempt.
+
+### #79 Let students flag uncertain answers for review (Not covered)
+- **Purpose:** students can revisit doubts before submitting.
+- **Outcome:** mark, unmark and jump to flagged questions, kept separate from
+  missing answers, with selections preserved and tested.
+
+### #83 Show students their place while reviewing missed questions (Not covered)
+- **Purpose:** students know how much review remains.
+- **Outcome:** "Missed question 2 of 3" beside the controls, included in the
+  focused card's description and tested.
+
+## Keyboard, phone and motion
+
+#80 to #82 extend `tests/browser/test_quiz_keyboard.py`.
+
+### #80 Catch arrow keys changing the wrong quiz answer (Not covered)
+- **Purpose:** keyboard users change only the question they are on.
+- **Outcome:** with gap navigation active, arrows change only that group, and
+  Shift+Tab from the navigation button returns to the chosen option.
+
+### #81 Catch hidden quiz focus on narrow screens (Not covered)
+- **Purpose:** phone users can see what is selected.
+- **Outcome:** at phone width with wrapping text, sticky elements never cover the
+  focused answer or button and nothing scrolls sideways.
+- **Now:** the browser test uses a 1000x640 window only.
+
+### #82 Catch keyboard shortcuts that skip missed explanations (Not covered)
+- **Purpose:** review works with a real keyboard.
+- **Outcome:** in Firefox with mocked grading, Tab, Enter and Space reach the right
+  controls for one and several misses and return focus to results.
+- **Now:** only the simulated test covers review.
+
+### #84 Respect reduced motion when opening FAQ answers (Not covered)
+- **Purpose:** comfort for motion-sensitive readers.
+- **Outcome:** `static/css/style.css` disables answer expansion and icon rotation
+  under `prefers-reduced-motion: reduce`; answers still open fully.
+
+### #85 Keep navigation cards still for motion-sensitive students (Not covered)
+- **Purpose:** no hover movement when reduced motion is requested.
+- **Outcome:** role, grade and subject cards and primary buttons stay put, while
+  other hover and focus cues remain. Check both settings.
+- **Overlaps:** do with #84.
+
+## Lesson progress and quiz history
+
+These are in `db.py` and `tests/test_quiz_persistence.py`. No page shows progress
+or history yet.
+
+### #65 Catch lost scores when separate retakes arrive together (Partly)
+- **Purpose:** two different attempts are both kept.
+- **Outcome:** two synchronized requests with different IDs and scores both save,
+  and each retry returns its own feedback.
+- **Now:** simultaneous requests are tested with one shared ID; separate retakes
+  are tested one after another.
+
+### #66 Catch lost quiz saves when the first submission rolls back (Not covered)
+- **Purpose:** a waiting retry still saves if the first write fails.
+- **Outcome:** hold an uncommitted insert, start a matching request, roll back the
+  first; the second saves exactly once. Use bounded waits.
+- **Overlaps:** share concurrency setup with #65 and #86.
+
+### #86 Catch duplicate lesson credit from simultaneous saves (Partly)
+- **Purpose:** one lesson counts once.
+- **Outcome:** two synchronized connections both succeed and leave one record.
+- **Now:** only a sequential retry is tested.
+
+### #87 Catch lesson retries that overwrite the original unit (Partly)
+- **Purpose:** a retry cannot erase details.
+- **Outcome:** save with a unit, retry without it, and the unit remains.
+- **Now:** the retry test checks row ID and time, not unit.
+
+### #88 Keep completed lessons in a consistent order when times match (Not covered)
+- **Purpose:** stable ordering.
+- **Outcome:** `get_student_progress` breaks ties by descending ID, tested with and
+  without course filters.
+
+### #89 Keep undated lessons below recent completions (Not covered)
+- **Purpose:** undated records never look newest.
+- **Outcome:** `get_student_progress` puts missing dates last, tested across and
+  within courses.
+- **Overlaps:** one `ORDER BY` change does #88 and #89. `get_quiz_history` already
+  orders this way.
+
+### #90 Let students look up retakes for one quiz (Not covered)
+- **Purpose:** see one quiz's history.
+- **Outcome:** optional `quiz_id` filter on `get_quiz_history`, combined with
+  grade and subject, newest first.
+
+### #91 Load long quiz histories in smaller batches (Not covered)
+- **Purpose:** long histories stay quick.
+- **Outcome:** optional bounded pages using a time and row ID cursor; existing
+  callers unchanged; no skips or repeats across ties and filters.
+- **Note:** the cursor must also handle undated rows.
+
+### #92 Catch retries that move older scores above newer retakes (Partly)
+- **Purpose:** replaying an old attempt does not make it look new.
+- **Outcome:** with two dated attempts, replaying the older keeps its time and
+  position.
+- **Now:** replay tests check history is unchanged, but not with an older attempt
+  behind a newer one.
+
+### #93 Catch new quiz scores saved without a completion date (Not covered)
+- **Purpose:** new scores always sort correctly.
+- **Outcome:** a normal submission gets a completion time within database time
+  bounds.
+
+## Student records and upgrades
+
+### #116 Catch student ID changes that disconnect saved progress (Not covered)
+- **Purpose:** progress stays attached to its student.
+- **Outcome:** changing the ID of a lesson-only or quiz-only student is rejected,
+  and progress is still readable under the original ID.
+
+### #117 Catch deletions blocked by another student's progress (Not covered)
+- **Purpose:** a student with no progress can be removed.
+- **Outcome:** the deletion commits while another student's history is unchanged,
+  confirmed on a new connection.
+- **Now:** only blocked deletions are tested.
+- **Overlaps:** share setup with #116.
+
+### #120 Catch lost retakes when two workers upgrade together (Partly)
+- **Purpose:** startup upgrades keep old scores.
+- **Outcome:** two workers upgrade a populated old table; history and keyed retry
+  still work.
+- **Now:** concurrent startup (empty database) and old-table upgrade (one worker)
+  are tested separately.
+
+### #121 Catch duplicate scores when upgrading before feedback was stored (Not covered)
+- **Purpose:** retries stay safe on a half-upgraded table.
+- **Outcome:** starting with `attempt_id` but no `results` column, a retry after
+  upgrade keeps the score and answers, leaves feedback empty and adds no row.
+
+## Working without the database
+
+### #64 Keep lessons available when startup cannot reach the database (Not covered)
+- **Purpose:** lessons load during an outage.
+- **Outcome:** a fresh process imports `app.py` with `db.get_db` failing, and the
+  homepage and a real lesson still show their content.
+- **Now:** only `init_db` recovery is tested. See the merge note under Start here.
+
+### #124 Catch broken paths from grade selection to lessons during outages (Not covered)
+- **Purpose:** navigation works, not just direct links.
+- **Outcome:** follow rendered links from the homepage through grade 1 and math to
+  a lesson during an outage.
+
+### #125 Catch missing quiz feedback after an offline startup (Not covered)
+- **Purpose:** quizzes still grade when the database was never reachable.
+- **Outcome:** the quiz page loads and submission returns feedback marked unsaved.
+- **Overlaps:** #64, #124 and #125 can share one isolated-process setup.
+
+## Catalog pages and search descriptions
+
+Tests here belong in `tests/test_lesson_links.py`.
+
+### #94 Catch outdated grade counts when the catalog changes (Partly)
+- **Purpose:** the homepage FAQ matches the real grade list.
+- **Outcome:** render `/` with the normal and a shortened `GRADE_LEVELS` and check
+  both the structured and visible FAQ.
+- **Now:** both counts are derived from the grade list; no test.
+
+### #95 Keep course totals accurate in shared homepage previews (Not covered)
+- **Purpose:** shared links show the right course count.
+- **Outcome:** `templates/index.html` descriptions use
+  `curriculum_stats.course_count`, checked with a changed count.
+- **Now:** 115 is fixed in three descriptions, and also in one visible FAQ answer.
+
+### #101 Keep dashboard previews accurate as the catalog changes (Not covered)
+- **Purpose:** dashboard search and social text stays true.
+- **Outcome:** course, subject and grade counts come from the data, checked for
+  each role.
+- **Now:** fixed numbers in `templates/dashboard.html`.
+- **Overlaps:** do with #95.
+
+### #96 Catch dashboards showing the wrong role's instructions (Not covered)
+- **Purpose:** each role sees its own heading and description.
+- **Outcome:** test every role plus the parent fallback for missing and unknown
+  roles.
+
+### #97 Catch dashboard course cards showing the wrong grade (Not covered)
+- **Purpose:** course cards are labelled correctly.
+- **Outcome:** each card's grade matches the course it links to.
+
+### #98 Catch lessons listed under the wrong unit (Partly)
+- **Purpose:** unit headings group the right lessons.
+- **Outcome:** headings and their lesson links match `load_course` units.
+- **Now:** overall lesson order is tested, not headings.
+
+### #99 Catch wrong titles after students open a lesson (Partly)
+- **Purpose:** the opened page shows the chosen lesson.
+- **Outcome:** the title heading on both lesson templates matches the lesson data.
+  `lesson.html` also has a "Lesson N" heading before the title.
+- **Now:** course-page link titles and template choice are tested, not the title on
+  the lesson page.
+
+### #100 Catch incorrect grade abbreviations on homepage cards (Not covered)
+- **Purpose:** the large grade label matches the destination.
+- **Outcome:** each card's `grade-num` matches `GRADE_LEVELS[...]["short"]`.
+- **Now:** only full names and links are tested.
