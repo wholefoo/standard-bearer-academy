@@ -97,7 +97,8 @@ class StartupRollbackTest(IsolatedPostgresTest):
                 db.init_db()
             cur.execute("SELECT tablename FROM pg_tables WHERE schemaname = 'public'")
             self.assertEqual({row[0] for row in cur.fetchall()},
-                             {'students', 'completed_lessons', 'quiz_scores'})
+                             {'students', 'completed_lessons', 'quiz_scores', 'parents',
+                              'families', 'parent_sessions', 'auth_limits'})
             cur.execute("SELECT id, username, display_name, role FROM students")
             self.assertEqual(cur.fetchall(), [(1, 'default', 'Default Student', 'student')])
 

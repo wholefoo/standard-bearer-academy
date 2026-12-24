@@ -1,5 +1,7 @@
 from flask import Flask, render_template, request, jsonify, redirect, url_for, Response, make_response, abort
 import os
+import secrets
+from accounts import accounts
 import logging
 from datetime import datetime
 from uuid import UUID
@@ -11,7 +13,17 @@ from content_loader import (
 from db import record_quiz_score, init_db
 
 app = Flask(__name__)
-app.secret_key = os.environ.get("SECRET_KEY", os.environ.get("SESSION_SECRET", "homeschool-lms-dev-key"))
+# A fallback key is unique per process. Deployments must share a stable secret.
+app.secret_key = os.getenv("SECRET_KEY") or os.getenv("SESSION_SECRET") or secrets.token_hex(32)
+app.config.update(
+    SESSION_COOKIE_NAME="academy_parent",
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=True,
+    SESSION_REFRESH_EACH_REQUEST=False,
+    PERMANENT_SESSION_LIFETIME=8 * 60 * 60,
+)
+app.register_blueprint(accounts)
 
 init_db()
 
@@ -46,9 +58,9 @@ SUBJECTS = {
 }
 
 USER_ROLES = {
-    "parent": {"name": "Parent / Teacher", "description": "Assign Lessons, Grade Essays, View Student Progress, Set Rewards."},
-    "teacher": {"name": "Teacher", "description": "Create lessons, grade assignments, and track student progress"},
-    "student": {"name": "Student", "description": "Access lessons, complete quizzes, and track your learning"},
+    "parent": {"name": "Parent / Teacher", "description": "Browse the curriculum and preview lessons for your family."},
+    "teacher": {"name": "Teacher", "description": "Explore courses and prepare for class."},
+    "student": {"name": "Student", "description": "Explore lessons and practice with quizzes."},
 }
 
 

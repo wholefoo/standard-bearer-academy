@@ -1196,3 +1196,35 @@ footer a {
     color: #ffffff;
     text-decoration: underline;
 }
+
+/* Parent and family pages */
+header nav { flex-wrap: wrap; justify-content: center; }
+.account-panel {
+    width: min(32rem, calc(100% - 2rem));
+    margin: clamp(1rem, 6vw, 4rem) auto;
+    padding: clamp(1.25rem, 5vw, 2.5rem);
+    background: white;
+    border-top: 4px solid var(--accent);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow-wrap: anywhere;
+}
+.account-panel h2 { color: var(--primary); line-height: 1.25; margin: .4rem 0 1.25rem; }
+.account-label { color: var(--primary-light); font: bold .75rem Arial, sans-serif; text-transform: uppercase; letter-spacing: .1em; }
+.account-panel label, .account-panel dt { display: block; margin-top: 1rem; font-weight: bold; }
+.account-panel input {
+    width: 100%;
+    font: 1rem/1.5 Arial, sans-serif;
+    padding: .65rem;
+    border: 1px solid #718096;
+    border-radius: 5px;
+}
+.account-panel :focus-visible { outline: 3px solid var(--primary-light); outline-offset: 3px; }
+.account-panel p:not(.account-label), .account-panel .btn { margin-top: 1rem; }
+.account-panel .btn { width: 100%; text-align: center; }
+.account-panel a:not(.btn), .account-signout { text-decoration: underline; text-underline-offset: .2em; }
+.account-signout { background: none; border: none; font: inherit; color: var(--primary); cursor: pointer; padding: .8rem 0; }
+.account-error { color: #982322; }
+@media (max-width: 480px) {
+    header nav a { padding: 6px 7px; font-size: 14px; }
+}

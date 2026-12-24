@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% set heading = {"register": "Create a family account", "login": "Parent sign in",
+                  "family": "My family", "expired": "Sign out again", "unavailable": "Accounts are unavailable"}[page] %}
+{% block title %}{{ heading }} - Standard Bearer Academy{% endblock %}
+{% block content %}
+<main class="account-panel">
+    <p class="account-label">Standard Bearer Academy</p>
+    <h2>{{ heading }}</h2>
+    {% if page == 'unavailable' %}
+        <p role="alert">We couldn’t reach the account database. Please try again later.
+        {% if request.endpoint == 'accounts.logout' %}
+        This browser has been signed out, but we couldn’t confirm that the server session was revoked.
+        {% endif %}</p>
+        <a href="/dashboard">Browse the curriculum</a>
+    {% elif page == 'expired' %}
+        <p role="alert">Your form expired. <a href="/family">Return to your family page</a> to sign out.</p>
+    {% elif page == 'family' %}
+        <dl>
+            <dt>Family name</dt><dd>{{ account.name }}</dd>
+            <dt>Parent email</dt><dd>{{ account.email }}</dd>
+        </dl>
+        <p>You can browse lessons and take quizzes. Student profiles and individual progress reports aren’t available yet. Quiz scores are still saved as guest attempts.</p>
+        <a class="btn btn-primary" href="/dashboard">Browse courses</a>
+        <form method="post" action="{{ url_for('accounts.logout') }}">
+            {{ form.hidden_tag() }}
+            <button class="account-signout" type="submit">Sign out</button>
+        </form>
+    {% else %}
+        {% set creating = page == 'register' %}
+        {% if creating %}
+        <p>For parents and guardians. Use your own email address and a family name you’ll recognize. You can also <a href="/dashboard">browse without an account</a>.</p>
+        {% endif %}
+        {% if error %}<p class="account-error" role="alert">{{ error }}</p>{% endif %}
+        {% if form.csrf_token.errors %}
+        <p class="account-error" role="alert">Your form expired. Refresh this page and try again.</p>
+        {% endif %}
+        <form method="post">
+            {{ form.hidden_tag() }}
+            {% macro field(input, autocomplete, hint='') %}
+                {{ input.label }}
+                {{ input(autocomplete=autocomplete, aria_invalid='true' if input.errors else 'false',
+                         aria_describedby=input.id ~ '-note') }}
+                <div id="{{ input.id }}-note">
+                    {% if hint %}<small>{{ hint }}</small>{% endif %}
+                    {% for message in input.errors %}<p role="alert" class="account-error">{{ message }}</p>{% endfor %}
+                </div>
+            {% endmacro %}
+            {% if creating %}{{ field(form.family, 'organization') }}{% endif %}
+            {{ field(form.email, 'username') }}
+            {{ field(form.password, 'new-password' if creating else 'current-password',
+                     'Use 15 to 128 characters. A long passphrase works well.' if creating else '') }}
+            {% if creating %}
+                {{ field(form.confirm, 'new-password') }}
+                <p><small>See how we use account information in our <a href="/privacy">privacy policy</a>.</small></p>
+            {% endif %}
+            <button class="btn btn-primary" type="submit">{{ 'Create family account' if creating else 'Sign in' }}</button>
+        </form>
+        {% if creating %}
+        <p>Already have an account? <a href="/login">Sign in</a></p>
+        {% else %}
+        <p>New to the academy? <a href="/register">Create a family account</a></p>
+        {% endif %}
+    {% endif %}
+</main>
+{% endblock %}

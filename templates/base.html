@@ -8,7 +8,11 @@
     {% block meta_description %}<meta name="description" content="Standard Bearer Academy offers a comprehensive K-12 homeschool curriculum with 115 courses across 10 subjects, all from a conservative, Judeo-Evangelical Christian, Creation-based worldview.">{% endblock %}
     {% block canonical %}<link rel="canonical" href="{{ canonical_url }}">{% endblock %}
     <meta name="author" content="Mike Mallek">
+    {% if request.blueprint == 'accounts' %}
+    <meta name="robots" content="noindex, nofollow">
+    {% else %}
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    {% endif %}
     <meta property="og:site_name" content="Standard Bearer Academy">
     <meta property="og:locale" content="en_US">
     {% block og_meta %}
@@ -30,6 +34,7 @@
     <meta name="twitter:image" content="{{ social_image_url }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     {% block structured_data %}{% endblock %}
+    {% if request.blueprint != 'accounts' %}
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-4W03XCK3M6"></script>
     <script>
@@ -38,6 +43,7 @@
       gtag('js', new Date());
       gtag('config', 'G-4W03XCK3M6');
     </script>
+    {% endif %}
 </head>
 <body>
     <header>
@@ -52,6 +58,11 @@
             <nav>
                 <a href="/">Home</a>
                 <a href="/dashboard">Dashboard</a>
+                {% if session.get('parent_token') %}
+                <a href="/family">My family</a>
+                {% else %}
+                <a href="/login">Parent sign in</a>
+                {% endif %}
             </nav>
         </div>
     </header>

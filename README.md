@@ -81,7 +81,8 @@ PreK, Kindergarten, and 1st through 12th Grade.
 ## Project Structure
 
 ```
-app.py                      # Main Flask application with all routes
+app.py                      # Flask application and public routes
+accounts.py                 # Parent authentication and private family page
 content_loader.py           # JSON file-based curriculum content loader
 db.py                       # Database utilities for progress/quiz tracking
 lessons/                    # All curriculum content as JSON files
@@ -120,6 +121,31 @@ python app.py
 
 The application runs on **port 5000**. The database tables are initialized automatically on startup via `init_db()`.
 
+### Optional parent accounts
+
+Use **Parent sign in** in the header, then **Create a family account**.
+One parent email owns one family. Sign out on the private **My family** page.
+The public dashboard role selector is for browsing only. Student profiles,
+personal progress and reports are separate future work. Guest attempts stay
+separate. No verification or password reset email is sent in this release.
+
+Use HTTPS outside local development and a stable, random `SESSION_SECRET`
+shared across workers. Without a configured key, each process generates a
+temporary one and sessions cannot reliably survive restarts or worker changes.
+Sessions expire after eight hours. Registration and login share ten-minute
+attempt limits per email and source address. The application uses the direct
+peer address, so check proxy behavior before deploying behind a shared proxy.
+
+The Python suite exercises registration and isolation in a temporary cluster.
+For an additional full Firefox sign-in test, run the following **separately**
+with Firefox and geckodriver on PATH. Set `ACADEMY_TEST_ADMIN_DSN` to a local
+PostgreSQL connection string with host `127.0.0.1` and a role with CREATEDB.
+Use a test server. The test creates and drops a uniquely named database.
+
+```bash
+uv run python -m unittest discover -s tests/browser -p parent_flow.py -v
+```
+
 ### Quiz keyboard tests
 
 Run the simulated DOM suite and the separate Firefox integration test from the project root.
@@ -146,12 +172,17 @@ It checks the `.replit` deployment command, starts both workers on a temporary U
 
 ### Environment Variables
 - `DATABASE_URL` — PostgreSQL connection string (or individual `PG*` variables)
+- `SESSION_SECRET` — stable random signing key shared by all workers. `SECRET_KEY` takes precedence if set.
 - `FLASK_DEBUG` — set to `true` to enable debug mode (optional)
 
 ---
 
 ## Database Schema (PostgreSQL)
 
+- **parents** — normalized email, password hash and creation time
+- **families** — family name and unique parent owner
+- **parent_sessions** — hashed session tokens and expiry times
+- **auth_limits** — temporary counters keyed by email and address digests
 - **students** — `id`, `username`, `display_name`, `role`, `created_at`
 - **completed_lessons** — `student_id`, `grade`, `subject`, `unit`, `lesson_id`, `completed_at`
 - **quiz_scores** — `student_id`, `grade`, `subject`, `unit`, `quiz_id`, `score`, `total`, `percentage`, `answers` (JSONB)
@@ -186,7 +217,7 @@ Lessons are stored as JSON files in `lessons/<grade>/<subject>/`. Each course in
 
 The current public beta focuses on open content review. The foundation is in place to add full LMS functionality:
 
-- User accounts (parent, teacher, student roles) with authentication
+- Student profiles and teacher accounts
 - Multi-student progress tracking
 - Parent/Teacher admin dashboard with assignment and grading tools
 - Per-student transcripts and credit-hour tracking

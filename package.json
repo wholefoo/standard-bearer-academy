@@ -4,7 +4,7 @@
   "private": true,
   "description": "npm command wrappers for the Python/Flask application; build validates Python syntax without creating a frontend bundle.",
   "scripts": {
-    "build": "python -m compileall -q app.py main.py content_loader.py db.py roles",
+    "build": "python -m compileall -q app.py accounts.py main.py content_loader.py db.py roles",
     "start": "python app.py"
   }
 }

@@ -28,6 +28,29 @@ def init_db():
             # IF NOT EXISTS alone can race when workers create the same sequence.
             cur.execute("SELECT pg_advisory_xact_lock(hashtext('academy.init_db'))")
             cur.execute("""
+                CREATE TABLE IF NOT EXISTS parents (
+                    id BIGSERIAL PRIMARY KEY,
+                    email VARCHAR(254) UNIQUE NOT NULL,
+                    password_hash TEXT NOT NULL,
+                    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+                );
+                CREATE TABLE IF NOT EXISTS families (
+                    id BIGSERIAL PRIMARY KEY,
+                    owner_id BIGINT UNIQUE NOT NULL REFERENCES parents(id),
+                    name VARCHAR(80) NOT NULL CHECK (btrim(name) <> '')
+                );
+                CREATE TABLE IF NOT EXISTS parent_sessions (
+                    token_hash TEXT PRIMARY KEY,
+                    parent_id BIGINT NOT NULL REFERENCES parents(id) ON DELETE CASCADE,
+                    expires_at TIMESTAMPTZ NOT NULL
+                );
+                CREATE INDEX IF NOT EXISTS parent_session_expiry ON parent_sessions(expires_at);
+                CREATE TABLE IF NOT EXISTS auth_limits (
+                    bucket TEXT PRIMARY KEY,
+                    attempts INTEGER NOT NULL,
+                    expires_at TIMESTAMPTZ NOT NULL
+                );
+                CREATE INDEX IF NOT EXISTS auth_limit_expiry ON auth_limits(expires_at);
                 CREATE TABLE IF NOT EXISTS students (
                     id SERIAL PRIMARY KEY,
                     username VARCHAR(100) UNIQUE NOT NULL,
