@@ -18,7 +18,7 @@ class CardLinks(HTMLParser):
         self.paths = []
         self.headings = {}
         self.current_path = None
-        self.in_heading = False
+        self.heading_tag = None
 
     def matches_link(self, attributes):
         return self.card_class in (attributes.get("class") or "").split()
@@ -29,16 +29,20 @@ class CardLinks(HTMLParser):
             self.current_path = attributes.get("href") or ""
             self.paths.append(self.current_path)
             self.headings[self.current_path] = ""
-        elif tag == "h3" and self.current_path is not None:
-            self.in_heading = True
+        elif self.current_path is not None:
+            if self.card_class == "grade-card":
+                if "grade-label" in (attributes.get("class") or "").split():
+                    self.heading_tag = tag
+            elif tag == "h3":
+                self.heading_tag = tag
 
     def handle_data(self, data):
-        if self.in_heading:
+        if self.heading_tag:
             self.headings[self.current_path] += data
 
     def handle_endtag(self, tag):
-        if tag in ("h3", "a"):
-            self.in_heading = False
+        if tag in (self.heading_tag, "a"):
+            self.heading_tag = None
         if tag == "a":
             self.current_path = None
 
@@ -88,7 +92,13 @@ class LessonLinkTest(unittest.TestCase):
         from app import GRADE_LEVELS
 
         self.assertTrue(GRADE_LEVELS, "No grades configured")
-        self.assert_card_links("/", "grade-card", {f"/grade/{grade}" for grade in GRADE_LEVELS})
+        names = {f"/grade/{key}": grade["name"] for key, grade in GRADE_LEVELS.items()}
+        cards = self.assert_card_links("/", "grade-card", set(names))
+        for path, name in names.items():
+            with self.subTest(destination=path):
+                label = " ".join(cards.headings[path].split())
+                self.assertTrue(label, "Missing or blank homepage grade label")
+                self.assertEqual(label, " ".join(name.split()))
 
     def test_dashboard_grade_cards(self):
         from app import GRADE_LEVELS, USER_ROLES
