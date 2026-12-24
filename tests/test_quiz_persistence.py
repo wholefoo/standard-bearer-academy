@@ -72,6 +72,36 @@ class ConcurrentStartupTest(IsolatedPostgresTest):
             self.assertEqual(cur.fetchall(), [(1, 'default', 'Default Student', 'student')])
 
 
+class StartupRollbackTest(IsolatedPostgresTest):
+    def test_sql_failure_rolls_back_schema_before_retry(self):
+        class FailingCursor(RealDictCursor):
+            def execute(self, query, vars=None):
+                result = super().execute(query, vars)
+                if 'CREATE TABLE IF NOT EXISTS quiz_scores' in query:
+                    # Fail inside the transaction, after the real DDL succeeded.
+                    super().execute('SELECT 1 / 0')
+                return result
+
+        with closing(psycopg2.connect(**self.connection, cursor_factory=FailingCursor)) as failed:
+            with patch.object(db, 'get_db', return_value=failed), \
+                    self.assertLogs(db.logger, level='WARNING') as logs:
+                db.init_db()
+            self.assertIn('Database initialization skipped: division by zero', logs.output[0])
+            self.assertTrue(failed.closed)
+
+        with closing(psycopg2.connect(**self.connection)) as observer, observer.cursor() as cur:
+            cur.execute("SELECT relname FROM pg_class WHERE relnamespace = 'public'::regnamespace")
+            self.assertEqual(cur.fetchall(), [])
+
+            with self.assertNoLogs(db.logger, level='WARNING'):
+                db.init_db()
+            cur.execute("SELECT tablename FROM pg_tables WHERE schemaname = 'public'")
+            self.assertEqual({row[0] for row in cur.fetchall()},
+                             {'students', 'completed_lessons', 'quiz_scores'})
+            cur.execute("SELECT id, username, display_name, role FROM students")
+            self.assertEqual(cur.fetchall(), [(1, 'default', 'Default Student', 'student')])
+
+
 class StartupRecoveryTest(IsolatedPostgresTest):
     def test_retry_after_connection_failure(self):
         outage = psycopg2.OperationalError('temporary outage')
