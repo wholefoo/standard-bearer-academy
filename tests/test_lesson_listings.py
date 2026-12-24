@@ -6,6 +6,15 @@ import content_loader
 
 
 class LessonListingTest(unittest.TestCase):
+    def test_catalog_lists_each_course_once(self):
+        root = Path(content_loader.LESSONS_DIR)
+        expected = [path.parent.relative_to(root).parts
+                    for path in root.glob("*/*/course.json")]
+        self.assertTrue(expected, "No course.json files found under lessons/")
+        actual = [(course["grade"], course["subject"])
+                  for course in content_loader.get_available_courses()]
+        self.assertCountEqual(actual, expected)
+
     def test_course_metadata_matches_directories(self):
         root = Path(content_loader.LESSONS_DIR)
         paths = sorted(root.glob("*/*/course.json"))
