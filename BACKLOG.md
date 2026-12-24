@@ -9,7 +9,7 @@ December 24, 2026. Original Replit numbers are preserved. Phase 1 starts at #126
 - **Partly**: the behavior or a related test exists, but something is missing.
 - **Not covered**: still to do.
 
-Of 61 items, 17 are covered, 14 are partly covered and 30 are not covered. Coverage was judged by reading the code and tests; the checks noted as
+Of 61 items, 21 are covered, 14 are partly covered and 26 are not covered. Coverage was judged by reading the code and tests; the checks noted as
 "confirmed" were also run.
 
 ## Phase 2A — Parent account security and family privacy
@@ -27,21 +27,27 @@ Of 61 items, 17 are covered, 14 are partly covered and 30 are not covered. Cover
   and after 15 minutes of parent access. Keep selected-student learning available.
   Test direct requests, password unlock and stale browser tabs.
 
-### #137 Change a known password (Not covered)
+## Phase 2B — Parent controls and children’s privacy
+
+### #137 Change a known password (Covered)
 - Let a signed-in parent confirm the current password and choose a replacement.
   Revoke previous sessions and outstanding codes.
 
-### #138 Delete a family account (Not covered)
+### #138 Delete a family account (Covered)
 - Require fresh authentication and explicit confirmation. Explain and test
   what happens to profiles, progress, credentials and sessions.
 
-### #139 Export and delete student data (Not covered)
+### #139 Export and delete student data (Covered)
 - Let a parent download one student's records and permanently remove that
   student's data separately from reversible archiving. Test family isolation.
 
-### #140 Review children's privacy before public registration (Not covered)
+### #140 Review children's privacy before public registration (Covered)
 - Review consent, data minimization, retention, third-party services and parent
   rights. Document the release decision and required changes before rollout.
+
+- **Review result** — [Hold public registration](PRIVACY_REVIEW.md) pending
+  operator, consent, service provider, retention and security work. The review
+  is complete. Production approval remains outstanding.
 
 ## Phase 1 — Family accounts and student progress
 

@@ -73,7 +73,7 @@ PreK, Kindergarten, and 1st through 12th Grade.
 | Templating | Jinja2 |
 | Frontend | Vanilla CSS + JavaScript |
 | Content Storage | JSON files (file-based curriculum) |
-| Analytics | Google Analytics 4 |
+| Analytics | No embedded Google Analytics tag |
 | Server | Flask (dev) / Gunicorn (production), port 5000 |
 
 ---
@@ -160,7 +160,7 @@ Use a STARTTLS relay on `ACADEMY_SMTP_PORT` (default 587). For authenticated
 relays also set `ACADEMY_SMTP_USER` and `ACADEMY_SMTP_PASSWORD` as secrets.
 Recovery mail is dispatched in a background thread. A worker restart may
 interrupt delivery. Request a new code if needed. Verify actual delivery
-with a controlled inbox before rollout and complete backlog #140.
+with a controlled inbox and resolve the release conditions from review #140.
 
 For local development only, set `ACADEMY_MAIL_OUTBOX` to a private directory
 outside the site and repository before starting Flask on 127.0.0.1. Loopback
@@ -168,6 +168,25 @@ requests then write messages to text files instead of sending email. Anyone
 who can read them can reset accounts. Delete them after use. Leave this setting
 unset on deployed servers. Without either delivery option registration and
 recovery are unavailable. The automated tests capture messages locally.
+
+### Managing family data
+
+In **My family**, **Change password** takes the current password and a new
+passphrase. This signs out every device and invalidates recovery codes.
+Use **Export data** beside an active or archived student for a private JSON
+download. It contains the profile, completed lessons and quiz attempts with
+saved answers and feedback. Keep downloaded files secure.
+
+**Delete student** clears all selections for that profile and permanently
+removes its lesson and quiz history. **Delete family account** removes all
+profiles, including archived students, and the parent account and sessions.
+Each deletion requires the parent password and typing DELETE. Export first.
+Archiving remains reversible. Guest history, logs, backups, delivered mail
+and downloaded copies are separate from the live family records.
+
+**Public registration remains on hold.** Read the [children’s privacy review](PRIVACY_REVIEW.md)
+before deployment. The release decision is documented here and is not an
+automatic block in the server.
 
 ### Student progress
 
@@ -206,7 +225,7 @@ attempt limits per email and source address. The application uses the direct
 peer address, so check proxy behavior before deploying behind a shared proxy.
 
 The Python suite exercises registration and isolation in a temporary cluster.
-For an additional two-family Firefox test covering lessons, quiz retakes, dashboards, reports and access boundaries, run the following **separately**
+For an additional two-family Firefox test covering lessons, quiz retakes, dashboards, reports, access boundaries, password changes, JSON downloads and deletion, run the following **separately**
 with Firefox and geckodriver on PATH. Set `ACADEMY_TEST_ADMIN_DSN` to a local
 PostgreSQL connection string with host `127.0.0.1` and a role with CREATEDB.
 Use a test server. The test creates and drops a uniquely named database.

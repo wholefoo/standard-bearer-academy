@@ -1209,6 +1209,8 @@ header nav { flex-wrap: wrap; justify-content: center; }
     box-shadow: var(--shadow);
     overflow-wrap: anywhere;
 }
+.account-panel .btn.delete-record { background: #902735; color: white; }
+.account-panel .btn.delete-record:hover { background: #701623; }
 .account-panel h2 { color: var(--primary); line-height: 1.25; margin: .4rem 0 1.25rem; }
 .account-label { color: var(--primary-light); font: bold .75rem Arial, sans-serif; text-transform: uppercase; letter-spacing: .1em; }
 .account-panel label, .account-panel dt { display: block; margin-top: 1rem; font-weight: bold; }

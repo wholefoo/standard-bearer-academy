@@ -140,6 +140,38 @@ class ParentAccountsTest(FamilyTestCase):
         finally:
             self.query("ALTER TABLE families DROP CONSTRAINT reject_test")
 
+    def test_password_change_reauthenticates_and_revokes_sessions_and_codes(self):
+        self.register()
+        first = self.client
+        self.client = self.app.test_client()
+        self.send_form("/forgot-password", email=self.email)
+        code = self.codes[self.email, "reset"]
+        self.login()
+        new = "a new password in summer"
+        fields = dict(current=self.password, password=new, confirm=new)
+        for invalid in (dict(current="wrong"), dict(password="tiny", confirm="tiny"),
+                        dict(confirm="mismatch"), dict(password=self.password, confirm=self.password)):
+            self.assertEqual(self.send_form("/family/password", **(fields | invalid)).status_code, 400)
+        self.assertEqual(self.send_form("/family/password", **fields).status_code, 303)
+        for client in (first, self.client):
+            self.assertEqual(client.get("/family").location, "/login")
+        self.assertEqual(self.send_form("/reset-password", email=self.email, code=code,
+                                       password=self.password, confirm=self.password).status_code, 400)
+        self.assertEqual(self.login().status_code, 400)
+        self.assertEqual(self.login(password=new).location, "/family")
+
+    def test_query_parameters_cannot_fake_deletion_confirmation(self):
+        page = self.client.get("/login?deleted=1&changed=1&reset=1")
+        self.assertNotIn("family account was deleted", page.text)
+        self.assertNotIn("password was changed", page.text)
+
+    def test_public_learning_pages_do_not_load_analytics(self):
+        for path in ("/", "/dashboard", "/lesson/grade1/math/counting_review", "/quiz/grade1/math", "/privacy"):
+            response = self.client.get(path)
+            self.assertEqual(response.status_code, 200)
+            self.assertNotIn("googletagmanager", response.text)
+            self.assertNotIn("gtag(", response.text)
+
     def test_throttle_expires(self):
         with patch("accounts.check_password_hash", return_value=False) as check:
             for _ in range(10):
@@ -337,6 +369,95 @@ class StudentProfilesTest(FamilyTestCase):
         self.assertEqual(response.status_code, 400)
         self.assertFalse(db.get_quiz_history(self.a))
         self.assertFalse(db.get_quiz_history(self.b))
+
+    def test_manage_requires_parent_password_csrf_and_confirmation(self):
+        path = f"/family/students/{self.a}"
+        targets = ["/family/delete", "/family/password", path+"/delete", path+"/export"]
+        fields = dict(password=self.password, confirmation="DELETE", current=self.password, confirm=self.password)
+        for target in targets:
+            self.assertEqual(self.client.get(target).status_code, 200)
+            self.assertEqual(self.client.post(target, data=fields).status_code, 400)
+            self.assertEqual(self.post(target, password="wrong", confirmation="DELETE").status_code, 400)
+            if target.endswith("/delete"):
+                self.assertEqual(self.post(target, password=self.password, confirmation="yes").status_code, 400)
+        self.post(path+"/learn")
+        csrf = self.token("/parent/unlock")
+        for target in targets:
+            self.assertEqual(self.client.get(target).location, "/parent/unlock")
+            self.assertEqual(self.client.post(target, data=dict(csrf_token=csrf, **fields)).status_code, 403)
+
+    def test_export_includes_archived_history_and_excludes_other_students(self):
+        path = f"/family/students/{self.a}"
+        self.select(self.a)
+        db.record_completed_lesson(self.a, "grade1", "math", "counting_review")
+        self.submit(self.quiz())
+        self.submit(self.quiz())
+        self.post(path+"/archive")
+        other = self.app.test_client()
+        self.register(other, email="private@example.com")
+        for action in ("/export", "/delete"):
+            self.assertEqual(other.get(path+action).status_code, 404)
+            self.assertEqual(self.post(path+action, other, password=self.password, confirmation="DELETE").status_code, 404)
+        response = self.post(path+"/export", password=self.password)
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("attachment", response.headers["Content-Disposition"])
+        self.assertIn("no-store", response.headers["Cache-Control"])
+        self.assertTrue(response.json["student"]["archived"])
+        self.assertEqual(response.json["student"]["display_name"], "Robin")
+        self.assertEqual(response.json["completed_lessons"][0]["lesson_id"], "counting_review")
+        self.assertEqual(len(response.json["quiz_scores"]), 2)
+        self.assertTrue(response.json["quiz_scores"][0]["answers"])
+        self.assertTrue(response.json["quiz_scores"][0]["results"])
+        for secret in ("Aspen", self.email, "token_hash", "password_hash", "selection_key"):
+            self.assertNotIn(secret, response.text)
+
+    def test_delete_selected_student_preserves_sibling_and_blocks_stale_saves(self):
+        other = self.app.test_client()
+        other.post("/login", data=dict(email=self.email, password=self.password, csrf_token=self.token("/login", other)))
+        for student in (self.b, self.a):
+            self.select(student)
+            self.submit(self.quiz())
+            db.record_completed_lesson(student, "grade1", "math", "counting_review")
+        self.select(self.a, other)
+        stale = self.quiz(other)
+        path = f"/family/students/{self.a}"
+        self.assertEqual(self.post(path+"/delete", password=self.password, confirmation="DELETE").location, "/family")
+        self.assertEqual(self.client.get(path+"/export").status_code, 404)
+        self.assertFalse(self.submit(stale, other)["saved"])
+        for client in (self.client, other):
+            self.assertEqual(self.quiz(client)["selection"], "practice")
+        for table in ("quiz_scores", "completed_lessons"):
+            rows = self.query(f"SELECT student_id FROM {table} WHERE student_id IN (%s,%s)", (self.a, self.b))
+            self.assertEqual(rows, [{"student_id": self.b}])
+
+    def test_delete_family_rolls_back_then_removes_only_its_records(self):
+        other = self.app.test_client()
+        self.register(other, email="survivor@example.com", family="Survivor")
+        for student in (self.a, self.b):
+            self.select(student)
+            self.submit(self.quiz())
+            db.record_completed_lesson(student, "grade1", "math", "counting_review")
+        self.post(f"/family/students/{self.a}/archive")
+        owner = self.query("SELECT id FROM parents WHERE email=%s", (self.email,))[0]["id"]
+        fields = dict(password=self.password, confirmation="DELETE")
+        import family_data
+        import psycopg2
+        def fail_after_students(*args):
+            family_data.delete_students(args[0], args[1]["id"])
+            raise psycopg2.DatabaseError()
+        with patch("family_data.delete_family", side_effect=fail_after_students):
+            self.assertEqual(self.post("/family/delete", **fields).status_code, 503)
+        self.assertIn("Robin", self.client.get("/family").text)
+        self.assertTrue(db.get_quiz_history(self.a))
+        self.assertEqual(self.post("/family/delete", **fields).status_code, 303)
+        self.assertEqual(self.client.get("/family").location, "/login")
+        self.assertEqual(self.login().status_code, 400)
+        for table, key in (("parents", "id"), ("families", "owner_id"), ("parent_sessions", "parent_id")):
+            self.assertFalse(self.query(f"SELECT 1 FROM {table} WHERE {key}=%s", (owner,)))
+        for table, key in (("students", "id"), ("completed_lessons", "student_id"), ("quiz_scores", "student_id")):
+            self.assertFalse(self.query(f"SELECT 1 FROM {table} WHERE {key} IN (%s,%s)", (self.a, self.b)))
+        self.assertIn("Survivor", other.get("/family").text)
+        self.assertTrue(self.query("SELECT 1 FROM students WHERE id=1"))
 
     def test_switching_and_retries_keep_separate_history(self):
         self.select(self.a)

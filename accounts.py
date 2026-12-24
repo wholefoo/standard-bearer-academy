@@ -5,7 +5,7 @@ from hashlib import sha256
 import hmac
 import secrets
 
-from flask import Blueprint, abort, current_app, redirect, render_template, request, session, url_for
+from flask import Blueprint, abort, current_app, flash, jsonify, redirect, render_template, request, session, url_for
 from flask_wtf import FlaskForm
 import psycopg2
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -14,6 +14,7 @@ from wtforms.validators import DataRequired, Email, EqualTo, Length, Regexp
 
 import account_mail
 import db
+import family_data
 from reports import family_report, report_dates, student_report
 
 accounts = Blueprint("accounts", __name__)
@@ -177,7 +178,8 @@ def redeem(form, reset):
             if parent:
                 cur.execute("DELETE FROM parent_sessions WHERE parent_id=%s", (parent["id"],))
                 session.clear()
-                return redirect("/login?reset=1", code=303)
+                flash("Your password has been reset. Sign in with your new password.")
+                return redirect("/login", code=303)
     else:
         with transaction() as cur:
             cur.execute("""SELECT id, password_hash FROM parents WHERE email=%s
@@ -284,7 +286,7 @@ def family_required(view):
         if not token:
             return redirect("/login")
         with transaction() as cur:
-            lock = " FOR UPDATE OF f, ps" if request.method == "POST" else ""
+            lock = " FOR UPDATE OF p, f, ps" if request.method == "POST" else ""
             cur.execute("""
                 SELECT f.id, f.name, p.email, ps.student_id, ps.token_hash,
                        ps.parent_until > now() AS unlocked, ps.parent_id
@@ -451,6 +453,69 @@ def reports(cur, account, student_id=None):
     report = (student_report(cur, account["id"], student_id, dates) if student
               else family_report(cur, account["id"], dates))
     return render_template("reports.html", dates=dates, report=report, **context)
+
+
+class PasswordChangeForm(FlaskForm):
+    current = PasswordField("Current password", validators=[DataRequired(), Length(max=128)])
+    password = PasswordField("New password", validators=[DataRequired(), Length(min=15, max=128)])
+    confirm = PasswordField("Confirm new password", validators=[DataRequired(), EqualTo("password")])
+
+
+class DeleteForm(UnlockForm):
+    confirmation = StringField("Type DELETE to confirm", validators=[
+        DataRequired(), Regexp(r"^DELETE\Z", message="Type DELETE in capital letters.")])
+
+
+@accounts.route("/family/password", methods=["GET", "POST"], defaults={"operation": "password"})
+@accounts.route("/family/delete", methods=["GET", "POST"], defaults={"operation": "family"})
+@accounts.route("/family/students/<int:student_id>/export", methods=["GET", "POST"],
+                defaults={"operation": "export"})
+@accounts.route("/family/students/<int:student_id>/delete", methods=["GET", "POST"],
+                defaults={"operation": "student"})
+@family_required
+def manage(cur, account, operation, student_id=None):
+    student = owned_student(cur, account, student_id) if student_id is not None else None
+    forms = {"password": PasswordChangeForm, "export": UnlockForm,
+             "student": DeleteForm, "family": DeleteForm}
+    form = forms[operation]()
+
+    def show(status, error=None):
+        return render_template("manage.html", operation=operation, form=form, account=account,
+                               student=student, error=error), status
+
+    if not form.validate_on_submit():
+        return show(400 if form.errors else 200)
+    if not allow_attempt(account["email"], "manage"):
+        return show(429, "Too many attempts. Please wait ten minutes and try again.")
+    cur.execute("SELECT password_hash FROM parents WHERE id=%s", (account["parent_id"],))
+    current = form.current.data if operation == "password" else form.password.data
+    if not check_password_hash(cur.fetchone()["password_hash"], current):
+        return show(400, "Check your current password and try again.")
+
+    if operation == "export":
+        response = jsonify(family_data.student_records(cur, account["id"], student_id))
+        response.headers["Content-Disposition"] = 'attachment; filename="student-records.json"'
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        return response
+    if operation == "student":
+        family_data.delete_students(cur, account["id"], student_id)
+        return redirect("/family", code=303)
+    if operation == "family":
+        family_data.delete_family(cur, account)
+        session.clear()
+        flash("Your family account was deleted.")
+        return redirect("/login", code=303)
+
+    if form.password.data == current:
+        return show(400, "Choose a different password.")
+    cur.execute("""
+        UPDATE parents SET password_hash=%s, verification_hash=NULL, verification_expires=NULL,
+            reset_hash=NULL, reset_expires=NULL WHERE id=%s
+    """, (generate_password_hash(form.password.data, method=HASH_METHOD), account["parent_id"]))
+    cur.execute("DELETE FROM parent_sessions WHERE parent_id=%s", (account["parent_id"],))
+    session.clear()
+    flash("Your password was changed. Sign in again on each device.")
+    return redirect("/login", code=303)
 
 
 @accounts.post("/logout")

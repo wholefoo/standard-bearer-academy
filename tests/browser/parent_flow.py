@@ -1,5 +1,8 @@
 """Opt-in Firefox test. Requires a local PostgreSQL role with CREATEDB."""
 import base64
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import os
 import secrets
 import shutil
@@ -49,6 +52,10 @@ class FamilyFlowTest(unittest.TestCase):
         self.addCleanup(server.shutdown)
         base = f"http://127.0.0.1:{server.server_port}"
         options = webdriver.FirefoxOptions()
+        downloads = Path(self.enterContext(TemporaryDirectory()))
+        options.set_preference("browser.download.folderList", 2)
+        options.set_preference("browser.download.dir", str(downloads))
+        options.set_preference("browser.helperApps.neverAsk.saveToDisk", "application/json")
         options.add_argument("-headless")
         options.add_argument("--width=420")
         options.add_argument("--height=830")
@@ -288,3 +295,30 @@ class FamilyFlowTest(unittest.TestCase):
                            JOIN completed_lessons ON students.id=completed_lessons.student_id""")
             self.assertCountEqual([(r["display_name"], r["lesson_id"]) for r in cur.fetchall()],
                                   [("Robin", "counting_review"), ("Robin", "1_1"), ("Sage", "counting_review")])
+
+        browser.get(base + "/family")
+        browser.find_element(By.LINK_TEXT, "Change password").click()
+        replacement = secrets.token_urlsafe(20)
+        submit(current=password, password=replacement, confirm=replacement)
+        submit(email=email, password=replacement)
+        click("Export data for Robin")
+        submit(password=replacement)
+        download = downloads / "student-records.json"
+        WebDriverWait(browser, 10).until(lambda _: download.exists() and download.stat().st_size > 0
+                                        and not list(downloads.glob("*.part")))
+        records = json.loads(download.read_text(encoding="utf-8"))
+        self.assertEqual(records["student"]["display_name"], "Robin")
+        self.assertEqual(len(records["completed_lessons"]), 2)
+        self.assertEqual([quiz["score"] for quiz in records["quiz_scores"]], [7, 8])
+        browser.get(base + "/family")
+        click("Delete student Robin")
+        submit(password=replacement, confirmation="DELETE")
+        self.assertNotIn("Robin", browser.find_element(By.TAG_NAME, "main").text)
+        self.assertIn("Aspen", browser.find_element(By.TAG_NAME, "main").text)
+        browser.find_element(By.LINK_TEXT, "Delete family account").click()
+        submit(password=replacement, confirmation="DELETE")
+        self.assertIn("family account was deleted", browser.find_element(By.TAG_NAME, "main").text)
+        submit(email=second_email, password=second_password)
+        browser.get(second_report)
+        self.assertIn("Sage", report_text())
+        self.assertIn("6 of 8", report_text())

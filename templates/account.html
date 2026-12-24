@@ -58,6 +58,8 @@
                     {{ action(path ~ '/select', 'Select', 'Select ' ~ student.display_name) }}
                     {% endif %}
                     <a href="{{ path }}/report" aria-label="Report for {{ student.display_name }}">Report</a>
+                    <a href="{{ path }}/export" aria-label="Export data for {{ student.display_name }}">Export data</a>
+                    <a href="{{ path }}/delete" aria-label="Delete student {{ student.display_name }}">Delete student</a>
                     <a href="{{ path }}/scores" aria-label="Scores for {{ student.display_name }}">Scores</a>
                     {% if not student.archived %}
                     <a href="{{ path }}/edit" aria-label="Edit {{ student.display_name }}">Edit</a>
@@ -68,6 +70,10 @@
         {% endfor %}
         {% if students %}<small>Archiving keeps scores and clears the selection on all devices. You can restore a profile here.</small>{% endif %}
         <a class="btn btn-primary" href="/dashboard">Browse courses</a>
+        <div class="profile-actions">
+            <a href="/family/password">Change password</a>
+            <a href="/family/delete">Delete family account</a>
+        </div>
         <form method="post" action="{{ url_for('accounts.logout') }}">
             {{ form.hidden_tag() }}
             <button class="account-signout" type="submit">Sign out</button>
@@ -85,8 +91,8 @@
         <p>If the account exists, we sent a code valid for 15 minutes. Resetting signs you out on every device.</p>
         {% elif page == 'unlock' %}
         <p>Enter your parent password to manage students and see reports. Unlocking ends the current student selection.</p>
-        {% elif page == 'login' and request.args.get('reset') %}
-        <p role="status">Your password has been reset. Sign in with your new password.</p>
+        {% elif page == 'login' %}
+        {% for message in get_flashed_messages() %}<p role="status">{{ message }}</p>{% endfor %}
         {% endif %}
         {% if error %}<p class="account-error" role="alert">{{ error }}</p>{% endif %}
         {% if form.csrf_token.errors %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% set heading = {'password': 'Change password', 'family': 'Delete family account',
+                  'student': 'Delete student', 'export': 'Export student data'}[operation] %}
+{% block title %}{{ heading }} - Standard Bearer Academy{% endblock %}
+{% block content %}
+<main class="account-panel">
+    <p class="account-label">My family</p>
+    <h2>{{ heading }}</h2>
+    {% if operation == 'password' %}
+        <p>Choose a different password with 15 to 128 characters. Changing it signs you out on every device and cancels outstanding recovery codes.</p>
+    {% elif operation == 'export' %}
+        <p>Download a JSON file for <strong>{{ student.display_name }}</strong> with their profile, completed lessons and all recorded quiz attempts, including saved answers and feedback.</p>
+        <p>Keep this file private. On a shared device, move it to secure storage and remove the downloaded copy.</p>
+    {% elif operation == 'student' %}
+        <p>Permanently delete <strong>{{ student.display_name }}</strong>, their completed lessons and all quiz attempts from the Academy database. This clears their selection on all devices. Other profiles stay intact.</p>
+        <p><a href="/family/students/{{ student.id }}/export">Download this student’s records first</a> or return to My family to archive the profile and keep the history.</p>
+    {% else %}
+        <p>Permanently delete <strong>{{ account.name }}</strong> and the parent account for {{ account.email }}. This removes all active and archived profiles, lessons completed, quiz records and sign-ins from the Academy database.</p>
+        <p>Return to My family to export each student’s records before deleting the family.</p>
+    {% endif %}
+    {% if operation in ('family', 'student') %}
+        <p><strong>This cannot be undone.</strong> Files you downloaded and printed reports remain in your possession. See the <a href="/privacy">privacy policy</a> for other copies.</p>
+    {% endif %}
+    {% if error %}<p role="alert" class="account-error">{{ error }}</p>{% endif %}
+    {% if form.csrf_token.errors %}<p role="alert" class="account-error">Refresh this page and try again.</p>{% endif %}
+    <form method="post">
+        {{ form.hidden_tag() }}
+        {% for field in form if field.name != 'csrf_token' %}
+            {{ field.label }}
+            {% set kind = 'off' if field.name == 'confirmation' else
+                          'new-password' if operation == 'password' and field.name != 'current' else 'current-password' %}
+            {{ field(autocomplete=kind, aria_invalid='true' if field.errors else 'false') }}
+            {% for message in field.errors %}<p class="account-error" role="alert">{{ message }}</p>{% endfor %}
+        {% endfor %}
+        <button type="submit" class="btn btn-primary {{ 'delete-record' if operation in ('family','student') }}">
+            {{ 'Download JSON' if operation == 'export' else heading }}
+        </button>
+    </form>
+    <p><a href="/family">Back to My family</a></p>
+</main>
+{% endblock %}
