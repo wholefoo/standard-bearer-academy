@@ -20,9 +20,12 @@ class CardLinks(HTMLParser):
         self.current_path = None
         self.in_heading = False
 
+    def matches_link(self, attributes):
+        return self.card_class in (attributes.get("class") or "").split()
+
     def handle_starttag(self, tag, attrs):
         attributes = dict(attrs)
-        if tag == "a" and self.card_class in (attributes.get("class") or "").split():
+        if tag == "a" and self.matches_link(attributes):
             self.current_path = attributes.get("href") or ""
             self.paths.append(self.current_path)
             self.headings[self.current_path] = ""
@@ -40,18 +43,14 @@ class CardLinks(HTMLParser):
             self.current_path = None
 
 
-class LessonLinks(HTMLParser):
+class LessonLinks(CardLinks):
     def __init__(self, response):
-        super().__init__()
-        self.paths = []
+        super().__init__(card_class=None)
         self.feed(response.get_data(as_text=True))
         self.close()
 
-    def handle_starttag(self, tag, attrs):
-        if tag == "a":
-            href = dict(attrs).get("href") or ""
-            if urlsplit(href).path.startswith("/lesson/"):
-                self.paths.append(href)
+    def matches_link(self, attributes):
+        return urlsplit(attributes.get("href") or "").path.startswith("/lesson/")
 
 
 class LessonLinkTest(unittest.TestCase):
@@ -140,17 +139,23 @@ class LessonLinkTest(unittest.TestCase):
             ids = [lid for unit in manifest["units"] for lid in unit["lessons"]]
             paths = [f"/lesson/{grade}/{subject}/{lid}" for lid in ids]
             expected.extend(paths)
+            headings = {}
             with self.subTest(course=course_path):
                 self.assertTrue(paths, "Empty lesson list")
-                links = LessonLinks(self.get_page(course_path)).paths
-                self.assert_unique(links, course_path)
-                self.assertEqual(links, paths)
+                links = LessonLinks(self.get_page(course_path))
+                headings = links.headings
+                self.assert_unique(links.paths, course_path)
+                self.assertEqual(links.paths, paths)
 
             for index, (lesson_id, path) in enumerate(zip(ids, paths)):
                 with self.subTest(lesson=path):
                     lesson = load_lesson(grade, subject, lesson_id)
                     self.assertIsNotNone(lesson, f"Missing lessons/{grade}/{subject}/{lesson_id}.json")
                     self.assertEqual(lesson["id"], lesson_id)
+                    with self.subTest(course=course_path):
+                        heading = " ".join(headings.get(path, "").split())
+                        self.assertTrue(heading, "Missing or blank lesson heading")
+                        self.assertEqual(heading, " ".join(lesson["title"].split()))
                     rendered.clear()
                     with template_rendered.connected_to(capture, self.client.application):
                         page = self.get_page(path)
