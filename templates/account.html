@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% set heading = {"verify": "Verify your email", "forgot": "Forgot your password?",
+{% set heading = {"closed": "Registration is paused", "verify": "Verify your email", "forgot": "Forgot your password?",
                   "reset": "Choose a new password", "unlock": "Unlock parent access",
                   "mail_error": "Email is unavailable", "register": "Create a family account", "login": "Parent sign in",
                   "family": "My family", "expired": "Sign out again", "unavailable": "Accounts are unavailable"}[page] %}
@@ -8,7 +8,9 @@
 <main class="account-panel">
     <p class="account-label">Standard Bearer Academy</p>
     <h2>{{ heading }}</h2>
-    {% if page == 'mail_error' %}
+    {% if page == 'closed' %}
+        <p>New family registration is closed. You can still <a href="/dashboard">browse and practice</a> or <a href="/login">sign in to an existing account</a>.</p>
+    {% elif page == 'mail_error' %}
         <p role="alert">We couldn’t send a code. Please try again later. If you already registered, sign in to request another code.</p>
         <a href="/login">Parent sign in</a>
     {% elif page == 'unavailable' %}
@@ -20,6 +22,7 @@
     {% elif page == 'expired' %}
         <p role="alert">Your form expired. <a href="/family">Return to your family page</a> to sign out.</p>
     {% elif page == 'family' %}
+        {% for message in get_flashed_messages() %}<p role="status">{{ message }}</p>{% endfor %}
         <dl>
             <dt>Family name</dt><dd>{{ account.name }}</dd>
             <dt>Parent email</dt><dd>{{ account.email }}</dd>
@@ -31,14 +34,18 @@
         </form>
         {% endmacro %}
         <a class="btn btn-primary" href="{{ url_for('accounts.reports') }}">Family reports</a>
+        <p><a href="/family/privacy">Student privacy</a> · Saving is {{ "on" if account.allowed else "off" }}.</p>
+        {% if not account.allowed %}
+        <p>Review student privacy before creating profiles or saving progress. You can still export and delete existing records.</p>
+        {% endif %}
         <div class="student-heading">
             <h3>Students</h3>
-            <a href="/family/students/new">Add student</a>
+            {% if account.allowed %}<a href="/family/students/new">Add student</a>{% endif %}
         </div>
-        {% if not students %}
+        {% if account.allowed and not students %}
         <p>Add a nickname and grade for each student. No student email is needed.</p>
         {% endif %}
-        <p class="selection-tip">Handing over this device? Choose <strong>Start student mode</strong> to lock family controls and reports. Select keeps parent access open for supervised work. Parent access locks after 15 minutes. Switching students stops open lessons and quizzes from saving.</p>
+        {% if account.allowed %}<p class="selection-tip">Handing over this device? Choose <strong>Start student mode</strong> to lock family controls and reports. Select keeps parent access open for supervised work. Parent access locks after 15 minutes. Switching students stops open lessons and quizzes from saving.</p>{% endif %}
         {% for student in students %}
             {% set active = account.student_id == student.id and not student.archived %}
             {% set path = '/family/students/' ~ student.id %}
@@ -47,6 +54,7 @@
                 {% if active %}<strong class="active-label">Active student</strong> · <a href="/dashboard?role=student">Student dashboard</a>
                 {% elif student.archived %}<strong>Archived</strong>{% endif %}
                 <div class="profile-actions">
+                    {% if account.allowed %}
                     {% if not student.archived %}
                     {{ action(path ~ '/learn', 'Start student mode', 'Start student mode for ' ~ student.display_name, 'select-student') }}
                     {% endif %}
@@ -57,12 +65,13 @@
                     {% else %}
                     {{ action(path ~ '/select', 'Select', 'Select ' ~ student.display_name) }}
                     {% endif %}
+                    {% endif %}
                     <a href="{{ path }}/report" aria-label="Report for {{ student.display_name }}">Report</a>
                     <a href="{{ path }}/export" aria-label="Export data for {{ student.display_name }}">Export data</a>
                     <a href="{{ path }}/delete" aria-label="Delete student {{ student.display_name }}">Delete student</a>
                     <a href="{{ path }}/scores" aria-label="Scores for {{ student.display_name }}">Scores</a>
                     {% if not student.archived %}
-                    <a href="{{ path }}/edit" aria-label="Edit {{ student.display_name }}">Edit</a>
+                    {% if account.allowed %}<a href="{{ path }}/edit" aria-label="Edit {{ student.display_name }}">Edit</a>{% endif %}
                     {{ action(path ~ '/archive', 'Archive', 'Archive ' ~ student.display_name) }}
                     {% endif %}
                 </div>
@@ -128,7 +137,8 @@
         </form>
         {% if page == 'login' %}
         <p><a href="/forgot-password">Forgot your password?</a></p>
-        <p>New to the academy? <a href="/register">Create a family account</a></p>
+        {% if registration_open %}<p>New to the academy? <a href="/register">Create a family account</a></p>
+        {% else %}<p>New family registration is paused. <a href="/dashboard">Browse the curriculum</a></p>{% endif %}
         {% elif page == 'unlock' %}
         <a href="/dashboard?role=student">Return to learning</a>
         <form method="post" action="/logout">

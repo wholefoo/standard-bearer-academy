@@ -33,6 +33,7 @@ class FamilyFlowTest(unittest.TestCase):
         self.addCleanup(admin.cursor().execute, "DROP DATABASE " + database)
         os.environ["DATABASE_URL"] = make_dsn(**{**config, "dbname": database})
         os.environ["SESSION_SECRET"] = secrets.token_hex()
+        os.environ["ACADEMY_ACCESS"] = "local"
         from app import app
         codes = {}
         app.config["MAIL_CAPTURE"] = lambda email, purpose, code: codes.update({(email, purpose): code})
@@ -76,6 +77,11 @@ class FamilyFlowTest(unittest.TestCase):
                 self.assertEqual(browser.current_url, base + "/verify-email")
                 submit(email=fields["email"], password=fields["password"],
                        code=codes[fields["email"], "verify"])
+                browser.find_element(By.LINK_TEXT, "Student privacy").click()
+                browser.find_element(By.CSS_SELECTOR, '[value="send"]').click()
+                browser.find_element(By.ID, "code").send_keys(codes[fields["email"], "consent"])
+                browser.find_element(By.ID, "password").send_keys(fields["password"])
+                browser.find_element(By.CSS_SELECTOR, '[value="grant"]').click()
 
         email = "parent@example.com"
         submit(family="Pine Grove", email=email, password=password, confirm=password)
@@ -322,3 +328,17 @@ class FamilyFlowTest(unittest.TestCase):
         browser.get(second_report)
         self.assertIn("Sage", report_text())
         self.assertIn("6 of 8", report_text())
+
+        browser.get(base + "/family/privacy")
+        browser.find_element(By.CSS_SELECTOR, '[value="stop"]').click()
+        self.assertIn("Saving is off", browser.find_element(By.TAG_NAME, "main").text)
+        self.assertFalse(browser.find_elements(By.LINK_TEXT, "Add student"))
+        browser.get(second_report)
+        self.assertIn("6 of 8", report_text())
+        sign_out()
+        open_quiz("Guest practice")
+        finish(0)
+        self.assertIn("Practice quiz", browser.find_element(By.ID, "saveStatus").text)
+        with closing(get_db()) as conn, conn.cursor() as cur:
+            cur.execute("SELECT 1 FROM quiz_scores WHERE student_id=1")
+            self.assertIsNone(cur.fetchone())

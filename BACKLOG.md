@@ -9,8 +9,50 @@ December 24, 2026. Original Replit numbers are preserved. Phase 1 starts at #126
 - **Partly**: the behavior or a related test exists, but something is missing.
 - **Not covered**: still to do.
 
-Of 61 items, 21 are covered, 14 are partly covered and 26 are not covered. Coverage was judged by reading the code and tests; the checks noted as
+Of 70 items, 28 are covered, 16 are partly covered and 26 are not covered. Coverage was judged by reading the code and tests; the checks noted as
 "confirmed" were also run.
+
+## Phase 2C — Privacy safeguards and production readiness
+
+### #141 Default to closed enrollment (Covered)
+- Gate registration, student creation, selection and progress writes. Preserve
+  guest practice, parent withdrawal, review, export and deletion. Isolate local testing.
+
+### #142 Stop saving guest quizzes (Covered)
+- Grade without storing guest attempts. Offer cleanup of legacy default guest
+  scores without touching a different student at the reserved ID.
+
+### #143 Parent notice and choice (Covered)
+- Send a versioned notice and independent code, require password confirmation,
+  send a receipt and log decisions. Test refusal, withdrawal, stale tabs and
+  notice changes. The internal-use email method still needs approval under #149.
+
+### #144 Retention and erasure tools (Covered)
+- Preview and apply expiry rules for pending registrations, inactive families,
+  withdrawn profiles, authentication records, decisions and removal markers.
+  Pause public collection if daily maintenance falls behind.
+
+### #145 Safeguard restored backups (Covered)
+- Journal random removal identifiers, reconcile an isolated restored database,
+  disable old credentials and require fresh permission. Test restored rows.
+
+### #146 Production checks and browser safeguards (Covered)
+- Require secure account traffic, restrict browser resources, redact database
+  errors and check deployment configuration, TLS, privileges and review dates.
+
+### #147 Write security and parent-rights procedures (Covered)
+- Document responsibility, risk reviews, incident handling, account recovery,
+  requests and service-provider escalation in [the release plan](PRIVACY_OPERATIONS.md).
+
+### #148 Verify vendors and the deployed environment (Partly)
+- Inventory providers and record evidence. Obtain agreements, confirm log,
+  email and backup limits, test scheduled jobs and restore, check real browser
+  traffic and mail delivery, and review legacy analytics.
+
+### #149 Approve public release (Partly)
+- Keep release closed until owner and legal review confirm coverage, notice,
+  consent method, retention schedule and security program. Record actual
+  operator contacts, assigned roles, approvals and evidence before activation.
 
 ## Phase 2A — Parent account security and family privacy
 

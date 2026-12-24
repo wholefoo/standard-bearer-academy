@@ -1,5 +1,7 @@
 from flask import Flask, session, render_template, request, jsonify, redirect, url_for, Response, make_response, abort
 import os
+import privacy as safeguards
+import retention
 import secrets
 from accounts import accounts, token_hash, transaction
 import logging
@@ -27,8 +29,40 @@ app.config.update(
     PERMANENT_SESSION_LIFETIME=8 * 60 * 60,
 )
 app.register_blueprint(accounts)
+retention.install(app)
 
-init_db()
+
+@app.context_processor
+def privacy_context():
+    return dict(privacy_policy=safeguards.policy(), registration_open=request.blueprint == "accounts" and bool(safeguards.mode()))
+
+
+@app.before_request
+def protect_account_traffic():
+    if request.endpoint == "submit_quiz":
+        request.max_content_length = 65536
+    if request.blueprint == "accounts" and not (request.is_secure or safeguards.loopback()):
+        abort(403)
+
+
+@app.after_request
+def privacy_headers(response):
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+    response.headers.setdefault("Content-Security-Policy",
+        "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
+        "img-src 'self' data:; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
+    if request.is_secure:
+        response.headers["Strict-Transport-Security"] = "max-age=31536000"
+    if session.get("parent_token") or request.endpoint == "submit_quiz":
+        response.headers["Cache-Control"] = "private, no-store"
+    return response
+
+
+# Release workers use a runtime role. Migrate with the deployment role first.
+if os.getenv("ACADEMY_ACCESS") != "public":
+    init_db()
 
 GRADE_LEVELS = {
     "prek": {"name": "Pre-Kindergarten", "short": "PreK", "order": 0},
@@ -322,11 +356,9 @@ def submit_quiz():
     token = session.get("parent_token")
     selection = data.get("selection", "guest")
     feedback = dict(score=score, total=total, percentage=percentage, results=results)
-    if selection == "practice":
+    if selection == "practice" or (not token and selection == "guest"):
         return jsonify(saved=False, save_reason="practice", **feedback)
-    if not token and selection == "guest":
-        recipient = dict(student_id=1, expected_username="default")
-    elif token and isinstance(selection, str) and len(selection) == 64 and attempt_id:
+    if token and isinstance(selection, str) and len(selection) == 64 and attempt_id:
         recipient = dict(student_id=None, session_hash=token_hash(token), selection_key=selection)
     else:
         # Never fall back to a guest write after a login, logout or expired cookie.

@@ -39,6 +39,11 @@
             </div>
 
             <div class="prose-section">
+                <h2>Parent notice · {{ privacy_policy.version }}</h2>
+                <p>{{ privacy_policy.notice }}</p>
+                <p><a href="/family/privacy">Review student privacy choices</a></p>
+            </div>
+            <div class="prose-section">
                 <h2>1. Information We Collect</h2>
 
                 <h3>Information You Provide</h3>
@@ -48,7 +53,7 @@
                 <p>Our servers and hosting providers receive technical information such as the IP address and requested page when your browser connects. The app uses keyed counters for the email address and network address to limit repeated account requests. Counters expire after ten minutes and are cleared on subsequent attempts.</p>
 
                 <h3>Quiz and Progress Data</h3>
-                <p>For a selected student, we store the course, score, answers, feedback and time of each saved quiz attempt. Parents can review and print lesson and quiz history in My family. Reports include archived profiles. Use Start student mode before handing over a device. Close other tabs with family information. Sign out on shared devices and keep printed or downloaded copies private. Archiving a student preserves their history. Without a selection, signed-in families practice without saving. Signed-out quiz attempts are saved with a shared guest identifier, separate from family accounts. The app cannot identify which guest made an attempt for a family export or deletion. When you mark a lesson complete, we store the selected student, course, unit, lesson and completion time. Reflection text is not submitted with completion.</p>
+                <p>For a selected student, we store the course, score, answers, feedback and time of each saved quiz attempt. Parents can review and print lesson and quiz history in My family. Reports include archived profiles. Use Start student mode before handing over a device. Close other tabs with family information. Sign out on shared devices and keep printed or downloaded copies private. Archiving a student preserves their history. Without a selection, signed-in families practice without saving. When you practice signed out, the server grades answers and returns feedback without saving the attempt in the database. When you mark a lesson complete, we store the selected student, course, unit, lesson and completion time. Reflection text is not submitted with completion.</p>
             </div>
 
             <div class="prose-section">
@@ -66,9 +71,9 @@
 
             <div class="prose-section">
                 <h2>3. Children’s Privacy</h2>
-                <p>Our curriculum includes lessons for children under 13. Parents and guardians manage profiles, choose a nickname and grade and decide when to save progress. Students do not need a separate login or email. Parent email verification confirms mailbox access. It does not establish guardianship or provide parental consent for every use of child information.</p>
-                <p>To stop saving new progress to a profile, deselect or archive it in My family. A parent can edit the nickname and grade or permanently delete the profile. Contact us to raise a concern or request a restriction on further use.</p>
-                <p>Parents who believe we may have inadvertently collected information from a child under 13 without proper consent should contact us immediately at <a href="mailto:boundlessvolumes@gmail.com">boundlessvolumes@gmail.com</a>.</p>
+                <p>Our curriculum includes lessons for children under 13. Parents and guardians manage profiles, choose a nickname and grade and decide when to save progress. Students do not need a separate login or email. Verifying a parent email does not turn on student saving. A parent must separately request a notice and enter the emailed code and account password to give permission. We send a confirmation by email and record the decision, scope, notice version, time and environment. We do not request identity documents from students.</p>
+                <p>Choose Student privacy in My family to decline or withdraw. This stops new student saves across devices. You can still practice, export or delete records. Archive pauses one profile without deleting its history. Contact us to raise a concern or request a restriction on further use.</p>
+                <p>Parents who believe we may have inadvertently collected information from a child under 13 without proper consent should contact us immediately at <a href="mailto:{{ privacy_policy.contact }}">{{ privacy_policy.contact }}</a>.</p>
             </div>
 
             <div class="prose-section">
@@ -76,11 +81,19 @@
                 <p>We take the security of your information seriously. We implement reasonable technical and organizational measures to protect your data from unauthorized access, alteration, disclosure, or destruction.</p>
                 <p>Account records, student profiles and quiz scores are stored in PostgreSQL. Family pages require a parent sign-in.</p>
                 <p>However, no method of transmission over the Internet or method of electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your information, we cannot guarantee its absolute security.</p>
-                <p>We keep profile and progress records to show learning history. They stay in the active database until deletion. The app currently has no automatic cleanup schedule for inactive profiles or guest attempts. Account sessions expire after eight hours. Expiration of a session or email code ends its use even if its record has not yet been cleared.</p>
+                <p>The following schedule applies to the active database when daily cleanup is operating. The next cleanup removes eligible data. Existing accounts receive a fresh inactivity period when these controls are installed.</p>
+                <ul class="prose-list">
+                    <li>New pending registrations expire for cleanup after 7 days. Accounts and their learning history are scheduled for deletion after 730 days without parent sign-in.</li>
+                    <li>Withdrawal stops saving immediately. Export records within 30 days. Remaining profiles and history are then scheduled for deletion unless permission is renewed. An earlier account deletion also removes them.</li>
+                    <li>We keep the current permission while active. Older decision records are removed after 730 days or when the family is deleted, whichever comes first.</li>
+                    <li>Codes expire after 15 minutes, counters after 10 minutes and sessions after 8 hours. Cleanup clears expired entries and removes older shared guest quiz records.</li>
+                    <li>To keep deleted data out of restored backups, we retain random removal identifiers and removal times for 90 days. They do not include student names, answers or email addresses.</li>
+                </ul>
             </div>
 
             <div class="prose-section">
                 <h2>5. Service providers</h2>
+                {% if privacy_policy.providers %}<p>{{ privacy_policy.providers }}</p>{% endif %}
                 <p>Hosting and database services process requests and store records. Our email service processes the parent address and account messages for verification and recovery. The Academy pages do not load Google Analytics. Deletion from the active database does not erase existing provider logs, backup copies, email messages or files saved on your devices. Contact us about those copies.</p>
             </div>
 
@@ -107,7 +120,7 @@
                     <li>Object to or restrict certain processing of your information</li>
                     <li>Withdraw consent where processing is based on consent</li>
                 </ul>
-                <p>To exercise any of these rights, please contact us at <a href="mailto:boundlessvolumes@gmail.com">boundlessvolumes@gmail.com</a>. We will respond to your request within a reasonable timeframe.</p>
+                <p>To exercise any of these rights, please contact us at <a href="mailto:{{ privacy_policy.contact }}">{{ privacy_policy.contact }}</a>. Please do not send passwords, codes, student records or identity documents by email. If you have lost access, ask for help and we will arrange a way to verify your request.</p>
             </div>
 
             <div class="prose-section">
@@ -119,9 +132,11 @@
                 <h2>10. Contact Us</h2>
                 <p>If you have questions, concerns, or requests regarding this Privacy Policy or the handling of your information, please contact us:</p>
                 <div class="contact-block">
-                    <p><strong>Mike Mallek</strong><br>
+                    <p><strong>{{ privacy_policy.operator }}</strong><br>
+                    {% if privacy_policy.address %}{{ privacy_policy.address }}<br>{% endif %}
+                    {% if privacy_policy.phone %}{{ privacy_policy.phone }}<br>{% endif %}
                     Standard Bearer Academy<br>
-                    <a href="mailto:boundlessvolumes@gmail.com">boundlessvolumes@gmail.com</a></p>
+                    <a href="mailto:{{ privacy_policy.contact }}">{{ privacy_policy.contact }}</a></p>
                 </div>
             </div>
 

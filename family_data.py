@@ -38,6 +38,9 @@ def delete_students(cur, family_id, student_id=None):
     ids = [row["id"] for row in cur.fetchall()]
     if not ids:
         return
+    cur.execute("""INSERT INTO privacy_removals(recovery_id)
+                   SELECT recovery_id FROM students WHERE id=ANY(%s)
+                   ON CONFLICT DO NOTHING""", (ids,))
     cur.execute("""UPDATE parent_sessions SET student_id=NULL, selection_key=NULL
                    WHERE student_id=ANY(%s)""", (ids,))
     cur.execute("DELETE FROM completed_lessons WHERE student_id=ANY(%s)", (ids,))
@@ -50,4 +53,7 @@ def delete_family(cur, account):
     cur.execute("DELETE FROM families WHERE id=%s AND owner_id=%s",
                 (account["id"], account["parent_id"]))
     # The parent owns the password and codes. Its sessions cascade on deletion.
+    cur.execute("""INSERT INTO privacy_removals(recovery_id)
+                   SELECT recovery_id FROM parents WHERE id=%s ON CONFLICT DO NOTHING""",
+                (account["parent_id"],))
     cur.execute("DELETE FROM parents WHERE id=%s", (account["parent_id"],))

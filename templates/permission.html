@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Student privacy - Standard Bearer Academy{% endblock %}
+{% block content %}
+<main class="account-panel">
+    <p class="account-label">My family · Notice {{ privacy_policy.version }}</p>
+    <h2>Student privacy</h2>
+    {% for message in get_flashed_messages() %}<p role="status">{{ message }}</p>{% endfor %}
+    {% if error %}<p role="alert" class="account-error">{{ error }}</p>{% endif %}
+    <p>{{ privacy_policy.notice }}</p>
+    <p>Review the <a href="/privacy">privacy policy and service providers</a>. Questions or withdrawal requests can also go to {{ privacy_policy.contact }}.</p>
+    {% macro token() %}<input type="hidden" name="csrf_token" value="{{ form.csrf_token.current_token }}">{% endmacro %}
+    {% if not account.allowed and registration_open %}
+    <form method="post">
+        {{ token() }}
+        <button class="btn btn-primary" type="submit" name="decision" value="send">Email me the notice and code</button>
+    </form>
+    <form method="post">
+        {{ token() }}
+        {{ form.code.label }}{{ form.code(autocomplete="one-time-code") }}
+        {{ form.password.label }}{{ form.password(autocomplete="current-password") }}
+        <p>By choosing Allow, I confirm I am the parent or legal guardian of the students in this family and agree to the use described above.</p>
+        <button class="btn btn-primary" type="submit" name="decision" value="grant">Allow student saving</button>
+    </form>
+    {% elif account.allowed %}
+    <p>Saving is on. Withdrawal stops new saves across all devices. You can export or delete existing records in My family.</p>
+    {% else %}
+    <p>New permissions and student saving are currently paused.</p>
+    {% endif %}
+    <form method="post">
+        {{ token() }}
+        <button class="btn btn-primary" type="submit" name="decision" value="stop">{{ 'Withdraw permission' if account.consent_version else 'Decline student saving' }}</button>
+    </form>
+    <p><a href="/family">Return to My family</a></p>
+</main>
+{% endblock %}

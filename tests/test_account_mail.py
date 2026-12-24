@@ -12,7 +12,7 @@ import account_mail
 class MailTests(unittest.TestCase):
     def test_local_mail_only_for_loopback(self):
         app = Flask(__name__)
-        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"ACADEMY_MAIL_OUTBOX": folder}, clear=True):
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ, {"ACADEMY_MAIL_OUTBOX": folder, "ACADEMY_ACCESS": "local"}, clear=True):
             with app.test_request_context("/", environ_base={"REMOTE_ADDR": "192.0.2.1"}):
                 self.assertFalse(account_mail.configured())
             with app.test_request_context("/", environ_base={"REMOTE_ADDR": "127.0.0.1"}):

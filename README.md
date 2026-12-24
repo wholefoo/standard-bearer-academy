@@ -124,7 +124,13 @@ The application runs on **port 5000**. The database tables are initialized autom
 
 ### Optional parent accounts
 
+For local family testing only, set `ACADEMY_ACCESS=local` and a private
+`ACADEMY_MAIL_OUTBOX` path, then bind Flask to 127.0.0.1. Use fictional data.
 Use **Parent sign in** in the header, then **Create a family account**.
+After verification open **Student privacy**, request the notice, enter its
+separate code and the parent password, then choose **Allow student saving**.
+Declining leaves practice available. Withdrawal stops future saves across
+devices. Local permission cannot authorize public saving.
 One parent email owns one family. Sign out on the private **My family** page.
 Use **Add student** to register a nickname and grade, then **Select** before
 opening a lesson or quiz. **Scores** lists each student's saved attempts. **Edit** updates
@@ -134,7 +140,7 @@ on every device. **Restore** makes a student available for selection again.
 Selection applies to one parent sign-in, shared by its browser tabs. Switching,
 deselecting or signing out prevents an already open quiz from saving against a
 different student. A signed-in family without a selection can practice without
-saving. Signed-out attempts remain separate guest records. A dashboard role never grants access to another student’s records.
+saving. Signed-out attempts are graded without saving. A dashboard role never grants access to another student’s records.
 
 ### Parent verification and shared devices
 
@@ -162,7 +168,7 @@ Recovery mail is dispatched in a background thread. A worker restart may
 interrupt delivery. Request a new code if needed. Verify actual delivery
 with a controlled inbox and resolve the release conditions from review #140.
 
-For local development only, set `ACADEMY_MAIL_OUTBOX` to a private directory
+With `ACADEMY_ACCESS=local`, set `ACADEMY_MAIL_OUTBOX` to a private directory
 outside the site and repository before starting Flask on 127.0.0.1. Loopback
 requests then write messages to text files instead of sending email. Anyone
 who can read them can reset accounts. Delete them after use. Leave this setting
@@ -184,9 +190,10 @@ Each deletion requires the parent password and typing DELETE. Export first.
 Archiving remains reversible. Guest history, logs, backups, delivered mail
 and downloaded copies are separate from the live family records.
 
-**Public registration remains on hold.** Read the [children’s privacy review](PRIVACY_REVIEW.md)
-before deployment. The release decision is documented here and is not an
-automatic block in the server.
+**Registration and student saving are closed by default.** Read the
+[review](PRIVACY_REVIEW.md) and [operations plan](PRIVACY_OPERATIONS.md).
+Use PostgreSQL 13 or newer for the built-in random UUID function. Public
+workers require a migrated database. Never expose the development outbox.
 
 ### Student progress
 
@@ -270,6 +277,9 @@ It checks the `.replit` deployment command, starts both workers on a temporary U
 - **parents** — normalized email, password hash and creation time
 - **families** — family name and unique parent owner
 - **parent_sessions** — hashed session tokens, expiry times and per-session student selection
+- **consent_events** — parent decisions, scope, notice version, environment and time
+- **privacy_removals** — expiring random deletion markers for restore reconciliation
+- **privacy_maintenance** — latest successful cleanup time
 - **auth_limits** — temporary counters keyed by email and address digests
 - **students** — `id`, `username`, `display_name`, family, grade level, archive status, `role`, `created_at`
 - **completed_lessons** — `student_id`, `grade`, `subject`, `unit`, `lesson_id`, `completed_at`

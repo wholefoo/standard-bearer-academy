@@ -1,4 +1,5 @@
 import os
+import privacy
 import logging
 from contextlib import closing
 import psycopg2
@@ -35,11 +36,37 @@ def init_db():
                     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
                 );
                 ALTER TABLE parents
+                    ADD COLUMN IF NOT EXISTS recovery_id UUID NOT NULL DEFAULT gen_random_uuid(),
+                    ADD COLUMN IF NOT EXISTS pending_signup BOOLEAN NOT NULL DEFAULT FALSE,
+                    ADD COLUMN IF NOT EXISTS last_login TIMESTAMPTZ NOT NULL DEFAULT now(),
+                    ADD COLUMN IF NOT EXISTS consent_version TEXT,
+                    ADD COLUMN IF NOT EXISTS consent_mode TEXT,
+                    ADD COLUMN IF NOT EXISTS withdrawn_at TIMESTAMPTZ,
+                    ADD COLUMN IF NOT EXISTS consent_hash TEXT,
+                    ADD COLUMN IF NOT EXISTS consent_expires TIMESTAMPTZ,
                     ADD COLUMN IF NOT EXISTS email_verified_at TIMESTAMPTZ,
                     ADD COLUMN IF NOT EXISTS verification_hash TEXT,
                     ADD COLUMN IF NOT EXISTS verification_expires TIMESTAMPTZ,
                     ADD COLUMN IF NOT EXISTS reset_hash TEXT,
                     ADD COLUMN IF NOT EXISTS reset_expires TIMESTAMPTZ;
+                CREATE TABLE IF NOT EXISTS privacy_maintenance (
+                    singleton BOOLEAN PRIMARY KEY DEFAULT TRUE CHECK (singleton),
+                    completed_at TIMESTAMPTZ NOT NULL DEFAULT now()
+                );
+                CREATE TABLE IF NOT EXISTS privacy_removals (
+                    recovery_id UUID PRIMARY KEY,
+                    removed_at TIMESTAMPTZ NOT NULL DEFAULT now()
+                );
+                CREATE TABLE IF NOT EXISTS consent_events (
+                    id BIGSERIAL PRIMARY KEY,
+                    parent_id BIGINT NOT NULL REFERENCES parents(id) ON DELETE CASCADE,
+                    notice_version TEXT NOT NULL,
+                    scope TEXT NOT NULL,
+                    decision TEXT NOT NULL CHECK (decision IN ('grant', 'decline', 'withdraw')),
+                    environment TEXT NOT NULL,
+                    decided_at TIMESTAMPTZ NOT NULL DEFAULT now()
+                );
+                CREATE INDEX IF NOT EXISTS consent_parent ON consent_events(parent_id, id);
                 CREATE TABLE IF NOT EXISTS families (
                     id BIGSERIAL PRIMARY KEY,
                     owner_id BIGINT UNIQUE NOT NULL REFERENCES parents(id),
@@ -66,6 +93,7 @@ def init_db():
                 );
                 -- Existing students (including guest 1) remain unassigned.
                 ALTER TABLE students
+                    ADD COLUMN IF NOT EXISTS recovery_id UUID NOT NULL DEFAULT gen_random_uuid(),
                     ADD COLUMN IF NOT EXISTS family_id BIGINT REFERENCES families(id),
                     ADD COLUMN IF NOT EXISTS grade_level VARCHAR(32),
                     ADD COLUMN IF NOT EXISTS archived BOOLEAN NOT NULL DEFAULT FALSE;
@@ -148,7 +176,7 @@ def init_db():
         else:
             logger.info("Database initialized successfully")
     except Exception as e:
-        logger.warning(f"Database initialization skipped: {e}")
+        logger.warning("Database initialization skipped: %s", type(e).__name__)
 
 
 def record_completed_lesson(student_id, grade, subject, lesson_id, unit=None, *,
@@ -184,10 +212,11 @@ def selected_student(cur, session_hash):
         JOIN families f ON f.owner_id = ps.parent_id
         JOIN students st ON st.family_id = f.id AND st.id = ps.student_id
         WHERE ps.token_hash = %s AND ps.expires_at > now()
+          AND p.consent_version=%s AND p.consent_mode=%s
           AND NOT st.archived AND st.role = 'student' AND st.id <> 1
           AND ps.selection_key IS NOT NULL
         FOR SHARE OF ps, f, st
-    """, (session_hash,))
+    """, (session_hash, privacy.VERSION, privacy.mode()))
     return cur.fetchone()
 
 

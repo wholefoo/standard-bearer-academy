@@ -8,14 +8,16 @@ import secrets
 import smtplib
 import ssl
 
-from flask import current_app, request
+from flask import current_app
+
+import privacy
 
 
 _mailer = ThreadPoolExecutor(max_workers=2)
 
 
 def local_outbox():
-    if request.remote_addr in ("127.0.0.1", "::1") and not os.getenv("REPLIT_DEPLOYMENT"):
+    if privacy.mode() == "local":
         return os.getenv("ACADEMY_MAIL_OUTBOX")
 
 
@@ -32,11 +34,19 @@ def deliver(email, purpose, code):
     message = EmailMessage()
     message["From"] = os.getenv("ACADEMY_MAIL_FROM") or "academy@localhost"
     message["To"] = email
-    action = "verify your parent email" if purpose == "verify" else "reset your password"
-    message["Subject"] = "Standard Bearer Academy – " + action
-    message.set_content(
-        f"Enter this code to {action} at Standard Bearer Academy:\n\n{code}\n\n"
-        "It expires in 15 minutes. Never share it. If you did not request this, ignore this email.")
+    if purpose in ("consent", "confirmed"):
+        message["Subject"] = "Standard Bearer Academy – student privacy"
+        body = (f"If you agree, enter {code} on the family privacy page within 15 minutes. "
+                "Ignore this message to decline." if purpose == "consent" else
+                "You allowed saving student records. To revoke permission, sign in and open "
+                "My family → Student privacy → Withdraw permission. Contact us if this was unexpected.")
+        message.set_content(privacy.notice_text() + "\n\n" + body)
+    else:
+        action = "verify your parent email" if purpose == "verify" else "reset your password"
+        message["Subject"] = "Standard Bearer Academy – " + action
+        message.set_content(
+            f"Enter this code to {action} at Standard Bearer Academy:\n\n{code}\n\n"
+            "It expires in 15 minutes. Never share it. If you did not request this, ignore this email.")
     outbox = local_outbox()
     if outbox:
         folder = Path(outbox)

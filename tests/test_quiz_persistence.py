@@ -86,7 +86,7 @@ class StartupRollbackTest(IsolatedPostgresTest):
             with patch.object(db, 'get_db', return_value=failed), \
                     self.assertLogs(db.logger, level='WARNING') as logs:
                 db.init_db()
-            self.assertIn('Database initialization skipped: division by zero', logs.output[0])
+            self.assertIn('Database initialization skipped: DivisionByZero', logs.output[0])
             self.assertTrue(failed.closed)
 
         with closing(psycopg2.connect(**self.connection)) as observer, observer.cursor() as cur:
@@ -98,7 +98,7 @@ class StartupRollbackTest(IsolatedPostgresTest):
             cur.execute("SELECT tablename FROM pg_tables WHERE schemaname = 'public'")
             self.assertEqual({row[0] for row in cur.fetchall()},
                              {'students', 'completed_lessons', 'quiz_scores', 'parents',
-                              'families', 'parent_sessions', 'auth_limits'})
+                              'families', 'parent_sessions', 'auth_limits', 'consent_events', 'privacy_removals', 'privacy_maintenance'})
             cur.execute("SELECT id, username, display_name, role FROM students")
             self.assertEqual(cur.fetchall(), [(1, 'default', 'Default Student', 'student')])
 
@@ -108,7 +108,7 @@ def check_pages_during_outage():
     with patch.object(db, 'get_db', side_effect=psycopg2.OperationalError('offline')):
         with case.assertLogs(db.logger, level='WARNING') as logs:
             from app import app
-        case.assertIn('WARNING:db:Database initialization skipped: offline', logs.output)
+        case.assertIn('WARNING:db:Database initialization skipped: OperationalError', logs.output)
 
         client = app.test_client()
         home = client.get('/')
@@ -141,7 +141,7 @@ class StartupRecoveryTest(IsolatedPostgresTest):
                 self.assertLogs(db.logger, level='WARNING') as logs:
             db.init_db()
         self.assertEqual(logs.output, [
-            'WARNING:db:Database initialization skipped: temporary outage'
+            'WARNING:db:Database initialization skipped: OperationalError'
         ])
 
         with self.assertNoLogs(db.logger, level='WARNING'):
@@ -555,6 +555,30 @@ class QuizPersistenceTest(IsolatedPostgresTest):
         db.init_db()  # Also exercise initialization on an existing schema.
         cls.app = app
 
+        # Persistence exercises a real consented selection. Public quizzes are practice.
+        import os
+        import privacy
+        from accounts import token_hash
+        cls.enterClassContext(patch.dict(os.environ, ACADEMY_ACCESS="local", REPLIT_DEPLOYMENT=""))
+        cls.selection = uuid4().hex + uuid4().hex
+        cls.token = uuid4().hex
+        with closing(db.get_db()) as conn, conn, conn.cursor() as cur:
+            cur.execute("""INSERT INTO parents(email,password_hash,email_verified_at,consent_version,consent_mode)
+                           VALUES ('test@example.com','unused',now(),%s,'local') RETURNING id""", (privacy.VERSION,))
+            parent = cur.fetchone()["id"]
+            cur.execute("INSERT INTO families(owner_id,name) VALUES (%s,'Test') RETURNING id", (parent,))
+            family = cur.fetchone()["id"]
+            cur.execute("INSERT INTO students(id,username,family_id) VALUES (10,'learner',%s)", (family,))
+            cur.execute("""INSERT INTO parent_sessions(token_hash,parent_id,expires_at,student_id,selection_key)
+                           VALUES (%s,%s,now()+interval '1 hour',10,%s)""",
+                        (token_hash(cls.token), parent, cls.selection))
+
+    def learner(self):
+        client = self.app.test_client()
+        with client.session_transaction() as session:
+            session["parent_token"] = self.token
+        return client
+
     def submit_and_read(self, *, omit_quiz_id=False):
         quiz_id = load_course('grade1', 'math')['quiz_id']
         questions = load_quiz('grade1', 'math', quiz_id)['questions']
@@ -565,11 +589,11 @@ class QuizPersistenceTest(IsolatedPostgresTest):
         total = len(questions)
         expected = dict(score=total - 1, total=total, percentage=round(100 * (total - 1) / total))
         course = dict(grade='grade1', subject='math', quiz_id=quiz_id)
-        prior_ids = {row['id'] for row in db.get_quiz_history(1)}
-        payload = {**course, 'answers': answers}
+        prior_ids = {row['id'] for row in db.get_quiz_history(10)}
+        payload = {**course, 'answers': answers, 'attempt_id': str(uuid4())}
         if omit_quiz_id:
             del payload['quiz_id']
-        response = self.app.test_client().post('/api/quiz/submit', json=payload)
+        response = self.learner().post('/api/quiz/submit', json=dict(payload, selection=self.selection))
         self.assertEqual(response.status_code, 200)
         result = response.get_json()
         self.assertIs(result['saved'], True)
@@ -578,14 +602,14 @@ class QuizPersistenceTest(IsolatedPostgresTest):
         self.assertEqual([r['correct'] for r in result['results']], [False] + [True] * (total - 1))
         self.assertEqual({str(r['id']): r['user_answer'] for r in result['results']}, answers)
 
-        history = db.get_quiz_history(1, grade='grade1', subject='math')
+        history = db.get_quiz_history(10, grade='grade1', subject='math')
         history = [row for row in history if row['id'] not in prior_ids]
         self.assertEqual(len(history), 1)
-        for key, value in dict(**course, **expected, answers=answers, student_id=1).items():
+        for key, value in dict(**course, **expected, answers=answers, student_id=10).items():
             self.assertEqual(history[0][key], value, key)
 
     def test_submission_rolled_back(self):
-        before = db.get_quiz_history(1)
+        before = db.get_quiz_history(10)
         conn = db.get_db()
         try:
             # Keep the real SQL on one transaction until the test rolls it back.
@@ -596,7 +620,7 @@ class QuizPersistenceTest(IsolatedPostgresTest):
         finally:
             conn.rollback()
             conn.close()
-        self.assertEqual(db.get_quiz_history(1), before)
+        self.assertEqual(db.get_quiz_history(10), before)
 
     def test_committed_submission_visible_on_new_connection(self):
         self.submit_and_read()
@@ -611,8 +635,8 @@ class QuizPersistenceTest(IsolatedPostgresTest):
         payload = dict(grade='grade1', subject='math', answers=answers)
         unconfigured = course.copy()
         del unconfigured['quiz_id']
-        before = db.get_quiz_history(1)
-        client = self.app.test_client()
+        before = db.get_quiz_history(10)
+        client = self.learner()
         for config, supplied in [
             (course, {'quiz_id': 'draft'}),
             (course, {'quiz_id': ''}),
@@ -627,7 +651,7 @@ class QuizPersistenceTest(IsolatedPostgresTest):
                 self.assertEqual(response.status_code, 404)
                 self.assertEqual(response.get_json(), {'error': 'Quiz not found'})
                 loader.assert_not_called()
-                self.assertEqual(db.get_quiz_history(1), before)
+                self.assertEqual(db.get_quiz_history(10), before)
 
     def test_simultaneous_submissions_share_one_saved_attempt(self):
         quiz_id = load_course('grade1', 'math')['quiz_id']
@@ -636,7 +660,7 @@ class QuizPersistenceTest(IsolatedPostgresTest):
         answers = {str(q['id']): q['correct'] for q in quiz['questions']}
         payload = dict(grade='grade1', subject='math', quiz_id=quiz_id,
                        answers=answers, attempt_id=str(uuid4()))
-        before = {row['id'] for row in db.get_quiz_history(1)}
+        before = {row['id'] for row in db.get_quiz_history(10)}
         overlapped = Event()
         barrier = Barrier(2, action=overlapped.set, timeout=10)
 
@@ -651,7 +675,7 @@ class QuizPersistenceTest(IsolatedPostgresTest):
                                     options='-c statement_timeout=15000')
 
         def submit():
-            return self.app.test_client().post('/api/quiz/submit', json=payload)
+            return self.learner().post('/api/quiz/submit', json=dict(payload, selection=self.selection))
 
         # Distinguish replaying the winner's feedback from returning local grading.
         revised = dict(quiz, questions=[dict(first, explanation='Revised feedback'), *rest])
@@ -670,7 +694,7 @@ class QuizPersistenceTest(IsolatedPostgresTest):
         self.assertEqual(len(result['results']), len(answers))
 
         with closing(db.get_db()) as conn, conn.cursor() as cur:
-            cur.execute("SELECT * FROM quiz_scores WHERE student_id = 1")
+            cur.execute("SELECT * FROM quiz_scores WHERE student_id = 10")
             added = [row for row in cur.fetchall() if row['id'] not in before]
         self.assertEqual(len(added), 1)
         for key, value in payload.items():
@@ -688,52 +712,52 @@ class QuizPersistenceTest(IsolatedPostgresTest):
         payload = dict(grade='grade1', subject='math', quiz_id=quiz_id,
                        answers=answers, attempt_id=str(uuid4()))
 
-        before = len(db.get_quiz_history(1))
-        response = self.app.test_client().post(url, json=payload)
+        before = len(db.get_quiz_history(10))
+        response = self.learner().post(url, json=dict(payload, selection=self.selection))
         self.assertEqual(response.status_code, 200)
         original = response.get_json()
         self.assertIs(original['saved'], True)
         self.assertEqual(original['results'][0]['explanation'], first['explanation'])
-        committed = db.get_quiz_history(1)
+        committed = db.get_quiz_history(10)
         self.assertEqual(len(committed), before + 1)
 
         with self.assertNoLogs(db.logger, level='WARNING'):
             db.init_db()
         revised = dict(first, explanation=first['explanation'] + ' Updated after restart.')
         with patch('app.load_quiz', return_value=dict(quiz, questions=[revised, *rest])):
-            retry = self.app.test_client().post(url, json=payload)
+            retry = self.learner().post(url, json=dict(payload, selection=self.selection))
         self.assertEqual(retry.status_code, 200)
         self.assertEqual(retry.get_json(), original)
-        self.assertEqual(db.get_quiz_history(1), committed)
+        self.assertEqual(db.get_quiz_history(10), committed)
 
     def test_lost_response_replays_original_feedback_but_retake_saves_again(self):
-        client = self.app.test_client()
+        client = self.learner()
         url = '/api/quiz/submit'
         quiz_id = load_course('grade1', 'math')['quiz_id']
         quiz = load_quiz('grade1', 'math', quiz_id)
         answers = {str(q['id']): q['correct'] for q in quiz['questions']}
         payload = dict(grade='grade1', subject='math', quiz_id=quiz_id,
                        answers=answers, attempt_id=str(uuid4()))
-        before = len(db.get_quiz_history(1))
+        before = len(db.get_quiz_history(10))
         # The caller never receives this response, but its transaction committed.
-        original = client.post(url, json=payload).get_json()
+        original = client.post(url, json=dict(payload, selection=self.selection)).get_json()
         self.assertTrue(original['saved'])
-        committed = db.get_quiz_history(1)
+        committed = db.get_quiz_history(10)
         self.assertEqual(len(committed), before + 1)
         first = quiz['questions'][0]
         revised = dict(first, explanation='Updated after submission')
         with patch('app.load_quiz', return_value=dict(quiz, questions=[revised, *quiz['questions'][1:]])):
-            retry = client.post(url, json=payload)
+            retry = client.post(url, json=dict(payload, selection=self.selection))
         self.assertEqual(retry.status_code, 200)
         self.assertEqual(retry.get_json(), original)
         changed = answers.copy()
         changed[str(first['id'])] = (first['correct'] + 1) % len(first['options'])
-        self.assertEqual(client.post(url, json=dict(payload, answers=changed)).status_code, 409)
-        self.assertEqual(db.get_quiz_history(1), committed)
+        self.assertEqual(client.post(url, json=dict(payload, answers=changed, selection=self.selection)).status_code, 409)
+        self.assertEqual(db.get_quiz_history(10), committed)
 
-        retake = client.post(url, json=dict(payload, attempt_id=str(uuid4())))
+        retake = client.post(url, json=dict(payload, attempt_id=str(uuid4()), selection=self.selection))
         self.assertEqual(retake.get_json(), original)
-        self.assertEqual(len(db.get_quiz_history(1)), before + 2)
+        self.assertEqual(len(db.get_quiz_history(10)), before + 2)
 
     def test_quiz_history_filters_by_student_grade_and_subject(self):
         with closing(db.get_db()) as conn, conn, conn.cursor() as cur:
@@ -841,7 +865,8 @@ class QuizPersistenceTest(IsolatedPostgresTest):
                 self.assertEqual(response.status_code, 200)
                 result = response.get_json()
                 self.assertEqual(result['score'], len(questions))
-                self.assertIs(result['saved'], True)
+                self.assertIs(result['saved'], False)
+                self.assertEqual(result["save_reason"], "practice")
                 self.assertEqual([r['explanation'] for r in result['results']],
                                  [q.get('explanation') or '' for q in questions])
 
@@ -849,11 +874,12 @@ class QuizPersistenceTest(IsolatedPostgresTest):
         quiz_id = load_course('grade1', 'math')['quiz_id']
         questions = load_quiz('grade1', 'math', quiz_id)['questions']
         answers = {str(q['id']): q['correct'] for q in questions}
-        before = db.get_quiz_history(1)
+        before = db.get_quiz_history(10)
         with patch.object(db, 'get_db', side_effect=psycopg2.OperationalError('offline')), \
                 self.assertLogs(self.app.logger, level='ERROR'):
-            response = self.app.test_client().post('/api/quiz/submit', json={
-                'grade': 'grade1', 'subject': 'math', 'quiz_id': quiz_id, 'answers': answers
+            response = self.learner().post('/api/quiz/submit', json={
+                'grade': 'grade1', 'subject': 'math', 'quiz_id': quiz_id, 'answers': answers,
+                'selection': self.selection, 'attempt_id': str(uuid4())
             })
         self.assertEqual(response.status_code, 200)
         result = response.get_json()
@@ -863,4 +889,4 @@ class QuizPersistenceTest(IsolatedPostgresTest):
         self.assertEqual(result['percentage'], 100)
         self.assertEqual([r['explanation'] for r in result['results']],
                          [q['explanation'] for q in questions])
-        self.assertEqual(db.get_quiz_history(1), before)
+        self.assertEqual(db.get_quiz_history(10), before)

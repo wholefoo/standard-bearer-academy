@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from threading import Barrier
 import re
+import os
 from unittest.mock import patch
 from uuid import uuid4
 
@@ -21,6 +22,7 @@ class FamilyTestCase(IsolatedPostgresTest):
         db.init_db()
 
     def setUp(self):
+        self.enterContext(patch.dict(os.environ, ACADEMY_ACCESS="local", REPLIT_DEPLOYMENT=""))
         self.codes = {}
         def capture(email, purpose, code):
             self.codes[email, purpose] = code
@@ -48,8 +50,20 @@ class FamilyTestCase(IsolatedPostgresTest):
         if result.location != "/verify-email":
             return result
         email = fields["email"].strip().lower()
-        return client.post("/verify-email", data=dict(email=email, password=fields["password"],
+        result = client.post("/verify-email", data=dict(email=email, password=fields["password"],
                            code=self.codes[email, "verify"], csrf_token=self.token("/verify-email", client)))
+
+        if result.location == "/family":
+            self.grant(client, email, fields["password"])
+        return result
+
+    def grant(self, client, email, password):
+        path = "/family/privacy"
+        token = self.token(path, client)
+        self.assertEqual(client.post(path, data=dict(decision="send", csrf_token=token)).status_code, 303)
+        result = client.post(path, data=dict(decision="grant", csrf_token=token, password=password,
+                                            code=self.codes[email, "consent"]))
+        self.assertEqual(result.location, "/family")
 
     def login(self, **updates):
         return self.client.post("/login", data={"email": self.email, "password": self.password,
@@ -411,6 +425,27 @@ class StudentProfilesTest(FamilyTestCase):
         for secret in ("Aspen", self.email, "token_hash", "password_hash", "selection_key"):
             self.assertNotIn(secret, response.text)
 
+    def test_withdrawal_blocks_every_device_and_stale_attempts_but_preserves_parent_rights(self):
+        other = self.app.test_client()
+        other.post("/login", data=dict(email=self.email, password=self.password, csrf_token=self.token("/login", other)))
+        self.select(self.a, other)
+        self.select(self.b)
+        attempt = self.quiz(other)
+        lesson = self.lesson_form(self.first_lesson)
+        path = f"/family/students/{self.a}"
+        with patch("privacy.VERSION", "new-notice"):
+            self.assertFalse(self.submit(attempt, other)["saved"])
+            self.assertEqual(self.post(path+"/select").status_code, 403)
+        with patch.dict(os.environ, ACADEMY_ACCESS="closed"):
+            self.assertFalse(self.submit(attempt, other)["saved"])
+            self.assertEqual(self.post("/family/privacy", decision="stop").status_code, 303)
+            self.assertEqual(self.post(path+"/export", password=self.password).status_code, 200)
+        self.assertEqual(self.client.post(self.first_lesson+"/complete", data=lesson).status_code, 409)
+        self.assertEqual(self.quiz(other)["selection"], "practice")
+        self.assertFalse(self.submit(attempt, other)["saved"])
+        self.assertEqual(self.post(path+"/learn").status_code, 403)
+        self.assertEqual(self.post(path+"/delete", password=self.password, confirmation="DELETE").status_code, 303)
+
     def test_delete_selected_student_preserves_sibling_and_blocks_stale_saves(self):
         other = self.app.test_client()
         other.post("/login", data=dict(email=self.email, password=self.password, csrf_token=self.token("/login", other)))
@@ -500,8 +535,8 @@ class StudentProfilesTest(FamilyTestCase):
 
     def test_practice_logout_and_guest_history_remain_separate(self):
         guest = self.app.test_client()
-        self.assertTrue(self.submit(self.quiz(guest), guest)["saved"])
         before = db.get_quiz_history(1)
+        self.assertFalse(self.submit(self.quiz(guest), guest)["saved"])
         self.assertEqual(self.submit(self.quiz())["save_reason"], "practice")
         self.select(self.a)
         attempt = self.quiz()

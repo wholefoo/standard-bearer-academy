@@ -15,6 +15,7 @@ from wtforms.validators import DataRequired, Email, EqualTo, Length, Regexp
 import account_mail
 import db
 import family_data
+import privacy
 from reports import family_report, report_dates, student_report
 
 accounts = Blueprint("accounts", __name__)
@@ -102,6 +103,7 @@ def send_code(email, purpose, password_hash=None):
 
 def start_session(cur, parent_id):
     token = secrets.token_urlsafe(32)
+    cur.execute("UPDATE parents SET last_login=now(), pending_signup=false WHERE id=%s", (parent_id,))
     cur.execute("DELETE FROM parent_sessions WHERE expires_at <= now()")
     cur.execute("""
         INSERT INTO parent_sessions (token_hash, parent_id, expires_at, parent_until)
@@ -119,7 +121,7 @@ def authenticate(form, registering):
         password_hash = generate_password_hash(password, method=HASH_METHOD)
         with transaction() as cur:
             cur.execute("""
-                INSERT INTO parents (email, password_hash) VALUES (%s, %s)
+                INSERT INTO parents (email, password_hash, pending_signup) VALUES (%s, %s, true)
                 ON CONFLICT (email) DO NOTHING RETURNING id
             """, (email, password_hash))
             parent = cur.fetchone()
@@ -169,7 +171,7 @@ def redeem(form, reset):
         new_hash = generate_password_hash(form.password.data, method=HASH_METHOD)
         with transaction() as cur:
             cur.execute("""
-                UPDATE parents SET password_hash=%s, reset_hash=NULL, reset_expires=NULL,
+                UPDATE parents SET password_hash=%s, consent_hash=NULL, consent_expires=NULL, pending_signup=false, reset_hash=NULL, reset_expires=NULL,
                     verification_hash=NULL, verification_expires=NULL,
                     email_verified_at=COALESCE(email_verified_at, now())
                 WHERE email=%s AND reset_hash=%s AND reset_expires > now() RETURNING id
@@ -248,6 +250,8 @@ def unavailable(error):
 @accounts.route("/register", defaults={"registering": True}, methods=["GET", "POST"])
 @accounts.route("/login", defaults={"registering": False}, methods=["GET", "POST"])
 def access(registering):
+    if registering and not privacy.mode():
+        return render_template("account.html", page="closed"), 403
     if session.get("parent_token"):
         return redirect(url_for("accounts.family"))
     page = "register" if registering else "login"
@@ -289,7 +293,8 @@ def family_required(view):
             lock = " FOR UPDATE OF p, f, ps" if request.method == "POST" else ""
             cur.execute("""
                 SELECT f.id, f.name, p.email, ps.student_id, ps.token_hash,
-                       ps.parent_until > now() AS unlocked, ps.parent_id
+                       ps.parent_until > now() AS unlocked, ps.parent_id,
+                       p.consent_version, p.consent_mode, p.withdrawn_at
                 FROM parent_sessions ps
                 JOIN parents p ON p.id = ps.parent_id
                 JOIN families f ON f.owner_id = p.id
@@ -301,6 +306,16 @@ def family_required(view):
                     if request.method != "GET" and request.method != "HEAD":
                         abort(403)
                     return redirect("/parent/unlock")
+                account["allowed"] = (account["consent_version"] == privacy.VERSION
+                                      and account["consent_mode"] == privacy.mode()
+                                      and account["consent_mode"] is not None)
+                collecting = request.endpoint == "accounts.profile" or (
+                    request.endpoint == "accounts.change_student" and
+                    kwargs.get("action") in {"learn", "select", "restore"})
+                if collecting and not account["allowed"]:
+                    if request.method == "POST":
+                        abort(403)
+                    return redirect("/family/privacy", code=303)
                 return view(cur, account, *args, **kwargs)
         session.clear()
         return redirect("/login")
@@ -509,7 +524,7 @@ def manage(cur, account, operation, student_id=None):
     if form.password.data == current:
         return show(400, "Choose a different password.")
     cur.execute("""
-        UPDATE parents SET password_hash=%s, verification_hash=NULL, verification_expires=NULL,
+        UPDATE parents SET password_hash=%s, consent_hash=NULL, consent_expires=NULL, pending_signup=false, verification_hash=NULL, verification_expires=NULL,
             reset_hash=NULL, reset_expires=NULL WHERE id=%s
     """, (generate_password_hash(form.password.data, method=HASH_METHOD), account["parent_id"]))
     cur.execute("DELETE FROM parent_sessions WHERE parent_id=%s", (account["parent_id"],))
@@ -528,3 +543,70 @@ def logout():
             cur.execute("DELETE FROM parent_sessions WHERE token_hash = %s", (token_hash(token),))
     session.clear()
     return redirect("/", code=303)
+
+
+class PermissionForm(UnlockForm):
+    code = PasswordField("Permission code", filters=[clean, str.lower],
+                         validators=[DataRequired(), Regexp(r"^[0-9a-f]{16}$")])
+
+
+@accounts.route("/family/privacy", methods=["GET", "POST"])
+@family_required
+def permission(cur, account):
+    action = request.form.get("decision")
+    form = PermissionForm() if action == "grant" else FlaskForm()
+    mode = privacy.mode()
+
+    def show(error=None, status=200):
+        return render_template("permission.html", account=account, error=error,
+                               form=PermissionForm(formdata=None)), status
+
+    if request.method != "POST":
+        return show()
+    if not form.validate_on_submit():
+        return show("Refresh and check the form, password and 16-character code.", 400)
+    parent_id, email = account["parent_id"], account["email"]
+    if action in ("send", "grant"):
+        if not mode or account["allowed"]:
+            abort(403)
+        if not allow_attempt(email, "permission-" + action):
+            return show("Wait ten minutes before trying again.", 429)
+        purpose = f"consent:{mode}:{privacy.VERSION}:{privacy.SCOPE}"
+        try:
+            if action == "send":
+                code = secrets.token_hex(8)
+                cur.execute("""UPDATE parents SET consent_hash=%s,
+                               consent_expires=now()+interval '15 minutes' WHERE id=%s""",
+                            (code_digest(email, purpose, code), parent_id))
+                account_mail.deliver(email, "consent", code)
+                flash("Check your parent email for the notice and a code valid for 15 minutes.")
+                return redirect("/family/privacy", code=303)
+            cur.execute("""SELECT password_hash FROM parents WHERE id=%s AND consent_hash=%s
+                           AND consent_expires > now()""",
+                        (parent_id, code_digest(email, purpose, form.code.data)))
+            parent = cur.fetchone()
+            if not parent or not check_password_hash(parent["password_hash"], form.password.data):
+                return show("Check the code and password or request a new code.", 400)
+            account_mail.deliver(email, "confirmed", "")
+        except (OSError, ValueError, KeyError):
+            cur.execute("UPDATE parents SET consent_hash=NULL, consent_expires=NULL WHERE id=%s", (parent_id,))
+            return show("Email delivery failed. Saving stays off. Request another code later.", 503)
+    elif action == "stop":
+        action = "withdraw" if account["consent_version"] else "decline"
+    else:
+        abort(400)
+
+    grant = action == "grant"
+    cur.execute("""INSERT INTO consent_events(parent_id, notice_version, scope, decision, environment)
+                   VALUES (%s,%s,%s,%s,%s)""",
+                (parent_id, privacy.VERSION, privacy.SCOPE, action, mode or "closed"))
+    cur.execute("""UPDATE parents SET consent_hash=NULL, consent_expires=NULL,
+                   consent_version=%s, consent_mode=%s,
+                   withdrawn_at=CASE WHEN %s THEN NULL ELSE COALESCE(withdrawn_at, now()) END
+                   WHERE id=%s""", (privacy.VERSION if grant else None, mode if grant else None,
+                                    grant, parent_id))
+    cur.execute("UPDATE parent_sessions SET student_id=NULL, selection_key=NULL WHERE parent_id=%s",
+                (parent_id,))
+    flash("Student saving is on. Select a student to begin." if grant else
+          "Student saving is off on all devices. You can still export or delete records.")
+    return redirect("/family", code=303)

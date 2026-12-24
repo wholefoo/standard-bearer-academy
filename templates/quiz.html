@@ -50,7 +50,7 @@
                 <strong>Practice mode</strong> · Scores won’t be saved.
                 <a href="/family">Choose a student before starting</a>
             {% else %}
-                Guest quiz · <a href="/login">Parent sign in</a> for individual scores.
+                Guest practice · Scores won’t be saved. <a href="/login">Parent sign in</a> for individual scores.
             {% endif %}
         </div>
         <form id="quizForm">
@@ -254,7 +254,7 @@ function explainUnlinkedScore(reason, summary) {
     if (reason !== 'practice' && reason !== 'selection_changed') return false;
     document.getElementById('retrySaveActions').hidden = true;
     document.getElementById('saveStatus').textContent = reason === 'practice'
-        ? 'Practice quiz. Choose a student in My family before starting a new quiz.'
+        ? 'Practice quiz. Scores are not saved. Choose a student in My family before starting a new quiz.'
         : 'Your student or sign-in changed. Check My family and open a new quiz for the right student.';
     summary.setAttribute('aria-describedby', 'scoreDisplay scoreFraction saveWarning saveStatus');
     return true;
