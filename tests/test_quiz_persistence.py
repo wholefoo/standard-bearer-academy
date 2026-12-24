@@ -573,6 +573,34 @@ class QuizPersistenceTest(IsolatedPostgresTest):
         for key in ('score', 'total', 'percentage', 'results'):
             self.assertEqual(added[0][key], result[key], key)
 
+    def test_retry_after_reinitialization_replays_original_feedback(self):
+        url = '/api/quiz/submit'
+        quiz_id = load_course('grade1', 'math')['quiz_id']
+        quiz = load_quiz('grade1', 'math', quiz_id)
+        first, *rest = quiz['questions']
+        answers = {str(q['id']): q['correct'] for q in quiz['questions']}
+        answers[str(first['id'])] = (first['correct'] + 1) % len(first['options'])
+        payload = dict(grade='grade1', subject='math', quiz_id=quiz_id,
+                       answers=answers, attempt_id=str(uuid4()))
+
+        before = len(db.get_quiz_history(1))
+        response = self.app.test_client().post(url, json=payload)
+        self.assertEqual(response.status_code, 200)
+        original = response.get_json()
+        self.assertIs(original['saved'], True)
+        self.assertEqual(original['results'][0]['explanation'], first['explanation'])
+        committed = db.get_quiz_history(1)
+        self.assertEqual(len(committed), before + 1)
+
+        with self.assertNoLogs(db.logger, level='WARNING'):
+            db.init_db()
+        revised = dict(first, explanation=first['explanation'] + ' Updated after restart.')
+        with patch('app.load_quiz', return_value=dict(quiz, questions=[revised, *rest])):
+            retry = self.app.test_client().post(url, json=payload)
+        self.assertEqual(retry.status_code, 200)
+        self.assertEqual(retry.get_json(), original)
+        self.assertEqual(db.get_quiz_history(1), committed)
+
     def test_lost_response_replays_original_feedback_but_retake_saves_again(self):
         client = self.app.test_client()
         url = '/api/quiz/submit'
