@@ -152,6 +152,39 @@ class StudentForeignKeyTest(IsolatedPostgresTest):
             self.assertEqual(cur.fetchall(), [(1, *quiz)])
 
 
+class QuizRetryTest(IsolatedPostgresTest):
+    def test_shared_attempt_id_replays_each_students_own_result(self):
+        db.init_db()
+        with closing(db.get_db()) as conn, conn, conn.cursor() as cur:
+            cur.execute("INSERT INTO students (username) VALUES ('peer') RETURNING id")
+            peer = cur.fetchone()['id']
+
+        attempt = dict(grade='grade1', subject='math', quiz_id='quiz1', attempt_id=str(uuid4()))
+        originals = {
+            1: dict(score=1, total=1, percentage=100, answers={'1': 0},
+                    results=[{'id': 1, 'correct': True, 'explanation': 'Correct sum'}]),
+            peer: dict(score=0, total=1, percentage=0, answers={'1': 1},
+                       results=[{'id': 1, 'correct': False, 'explanation': 'Count again'}]),
+        }
+        for student, original in originals.items():
+            self.assertIsNone(db.record_quiz_score(student, **attempt, **original))
+
+        saved = {student: db.get_quiz_history(student) for student in originals}
+        for student, original in originals.items():
+            with self.subTest(student=student):
+                self.assertEqual(len(saved[student]), 1)
+                expected = dict(student_id=student, **attempt, **original)
+                self.assertEqual({key: saved[student][0][key] for key in expected}, expected)
+
+                # Regrading the same answers must not replace the original feedback.
+                revised = dict(original, results=[{'id': 1, 'explanation': 'Updated feedback'}])
+                replay = db.record_quiz_score(student, **attempt, **revised)
+                self.assertEqual(replay, original)
+
+        for student in originals:
+            self.assertEqual(db.get_quiz_history(student), saved[student])
+
+
 class LessonRetryTest(IsolatedPostgresTest):
     def test_retry_preserves_original_completion(self):
         db.init_db()
