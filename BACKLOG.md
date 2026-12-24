@@ -9,8 +9,39 @@ December 24, 2026. Original Replit numbers are preserved. Phase 1 starts at #126
 - **Partly**: the behavior or a related test exists, but something is missing.
 - **Not covered**: still to do.
 
-Of 54 items, 14 are covered, 14 are partly covered and 26 are not covered. Coverage was judged by reading the code and tests; the checks noted as
+Of 61 items, 17 are covered, 14 are partly covered and 30 are not covered. Coverage was judged by reading the code and tests; the checks noted as
 "confirmed" were also run.
+
+## Phase 2A — Parent account security and family privacy
+
+### #134 Verify parent email (Covered)
+- Require proof of mailbox access for new and existing parents. Sign in again
+  to replace a lost or expired code. Check expiry, reuse and delivery failures.
+
+### #135 Recover a forgotten password (Covered)
+- Send a separate single-use reset code, limit requests, enforce the password
+  policy, invalidate all sessions and require a fresh sign-in.
+
+### #136 Protect parent controls on shared devices (Covered)
+- Lock reports, scores, profile changes and student switching in student mode
+  and after 15 minutes of parent access. Keep selected-student learning available.
+  Test direct requests, password unlock and stale browser tabs.
+
+### #137 Change a known password (Not covered)
+- Let a signed-in parent confirm the current password and choose a replacement.
+  Revoke previous sessions and outstanding codes.
+
+### #138 Delete a family account (Not covered)
+- Require fresh authentication and explicit confirmation. Explain and test
+  what happens to profiles, progress, credentials and sessions.
+
+### #139 Export and delete student data (Not covered)
+- Let a parent download one student's records and permanently remove that
+  student's data separately from reversible archiving. Test family isolation.
+
+### #140 Review children's privacy before public registration (Not covered)
+- Review consent, data minimization, retention, third-party services and parent
+  rights. Document the release decision and required changes before rollout.
 
 ## Phase 1 — Family accounts and student progress
 

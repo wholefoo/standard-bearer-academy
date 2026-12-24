@@ -134,7 +134,40 @@ on every device. **Restore** makes a student available for selection again.
 Selection applies to one parent sign-in, shared by its browser tabs. Switching,
 deselecting or signing out prevents an already open quiz from saving against a
 different student. A signed-in family without a selection can practice without
-saving. Signed-out attempts remain separate guest records. A dashboard role never grants access to another student’s records. No verification or password reset email is sent.
+saving. Signed-out attempts remain separate guest records. A dashboard role never grants access to another student’s records.
+
+### Parent verification and shared devices
+
+New parents and existing parents without a verified address must enter their
+email, password and the newest 16-character email code. Signing in again sends
+a replacement. **Forgot your password?** sends a separate code. A successful
+reset also confirms the address, signs out all devices and requires a new login.
+Codes expire in 15 minutes. The database stores keyed digests. Use a stable,
+shared `SESSION_SECRET` or `SECRET_KEY` across workers and restarts.
+
+Use **Start student mode** before handing over a device. This locks parent pages
+and changes immediately. Close any other tabs showing private information.
+**Select** is for supervised use with parent controls open. Parent access locks
+15 minutes after sign-in or unlock, even during activity. Learning continues.
+Go to **My family** and enter the parent password to unlock and clear the active
+selection. Sign out when finished. Keep saved passwords and email inaccessible
+to students on shared devices.
+
+### Account email
+
+Set `ACADEMY_SMTP_HOST` and `ACADEMY_MAIL_FROM` in the server environment.
+Use a STARTTLS relay on `ACADEMY_SMTP_PORT` (default 587). For authenticated
+relays also set `ACADEMY_SMTP_USER` and `ACADEMY_SMTP_PASSWORD` as secrets.
+Recovery mail is dispatched in a background thread. A worker restart may
+interrupt delivery. Request a new code if needed. Verify actual delivery
+with a controlled inbox before rollout and complete backlog #140.
+
+For local development only, set `ACADEMY_MAIL_OUTBOX` to a private directory
+outside the site and repository before starting Flask on 127.0.0.1. Loopback
+requests then write messages to text files instead of sending email. Anyone
+who can read them can reset accounts. Delete them after use. Leave this setting
+unset on deployed servers. Without either delivery option registration and
+recovery are unavailable. The automated tests capture messages locally.
 
 ### Student progress
 

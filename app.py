@@ -209,7 +209,7 @@ def complete_lesson(grade, subject, lesson_id):
     if not token:
         return jsonify(error="Sign in and select a student, then reopen this lesson."), 401
     if not FlaskForm().validate_on_submit():
-        return jsonify(error="This form expired. Reopen the lesson before saving."), 400
+        return jsonify(error="Your sign-in changed or this form expired. Reopen the lesson before saving."), 400
     if grade not in GRADE_LEVELS or subject not in SUBJECTS:
         abort(404)
     _, item, _ = get_lesson_navigation(grade, subject, lesson_id)

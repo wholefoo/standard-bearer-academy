@@ -1,12 +1,17 @@
 {% extends "base.html" %}
-{% set heading = {"register": "Create a family account", "login": "Parent sign in",
+{% set heading = {"verify": "Verify your email", "forgot": "Forgot your password?",
+                  "reset": "Choose a new password", "unlock": "Unlock parent access",
+                  "mail_error": "Email is unavailable", "register": "Create a family account", "login": "Parent sign in",
                   "family": "My family", "expired": "Sign out again", "unavailable": "Accounts are unavailable"}[page] %}
 {% block title %}{{ heading }} - Standard Bearer Academy{% endblock %}
 {% block content %}
 <main class="account-panel">
     <p class="account-label">Standard Bearer Academy</p>
     <h2>{{ heading }}</h2>
-    {% if page == 'unavailable' %}
+    {% if page == 'mail_error' %}
+        <p role="alert">We couldn’t send a code. Please try again later. If you already registered, sign in to request another code.</p>
+        <a href="/login">Parent sign in</a>
+    {% elif page == 'unavailable' %}
         <p role="alert">We couldn’t reach the account database. Please try again later.
         {% if request.endpoint == 'accounts.logout' %}
         This browser has been signed out, but we couldn’t confirm that the server session was revoked.
@@ -33,7 +38,7 @@
         {% if not students %}
         <p>Add a nickname and grade for each student. No student email is needed.</p>
         {% endif %}
-        <p class="selection-tip">Select a student before opening a lesson or quiz. Switching students stops open lessons and quizzes from saving.</p>
+        <p class="selection-tip">Handing over this device? Choose <strong>Start student mode</strong> to lock family controls and reports. Select keeps parent access open for supervised work. Parent access locks after 15 minutes. Switching students stops open lessons and quizzes from saving.</p>
         {% for student in students %}
             {% set active = account.student_id == student.id and not student.archived %}
             {% set path = '/family/students/' ~ student.id %}
@@ -42,12 +47,15 @@
                 {% if active %}<strong class="active-label">Active student</strong> · <a href="/dashboard?role=student">Student dashboard</a>
                 {% elif student.archived %}<strong>Archived</strong>{% endif %}
                 <div class="profile-actions">
+                    {% if not student.archived %}
+                    {{ action(path ~ '/learn', 'Start student mode', 'Start student mode for ' ~ student.display_name, 'select-student') }}
+                    {% endif %}
                     {% if active %}
                     {{ action('/family/clear', 'Deselect', 'Deselect ' ~ student.display_name) }}
                     {% elif student.archived %}
                     {{ action(path ~ '/restore', 'Restore', 'Restore ' ~ student.display_name) }}
                     {% else %}
-                    {{ action(path ~ '/select', 'Select', 'Select ' ~ student.display_name, 'select-student') }}
+                    {{ action(path ~ '/select', 'Select', 'Select ' ~ student.display_name) }}
                     {% endif %}
                     <a href="{{ path }}/report" aria-label="Report for {{ student.display_name }}">Report</a>
                     <a href="{{ path }}/scores" aria-label="Scores for {{ student.display_name }}">Scores</a>
@@ -69,6 +77,17 @@
         {% if creating %}
         <p>For parents and guardians. Use your own email address and a family name you’ll recognize. You can also <a href="/dashboard">browse without an account</a>.</p>
         {% endif %}
+        {% if page == 'verify' %}
+        <p>Enter your parent email, the newest code we sent and your account password. Codes expire in 15 minutes.</p>
+        {% elif page == 'forgot' %}
+        <p>Enter your parent email to request a password reset code.</p>
+        {% elif page == 'reset' %}
+        <p>If the account exists, we sent a code valid for 15 minutes. Resetting signs you out on every device.</p>
+        {% elif page == 'unlock' %}
+        <p>Enter your parent password to manage students and see reports. Unlocking ends the current student selection.</p>
+        {% elif page == 'login' and request.args.get('reset') %}
+        <p role="status">Your password has been reset. Sign in with your new password.</p>
+        {% endif %}
         {% if error %}<p class="account-error" role="alert">{{ error }}</p>{% endif %}
         {% if form.csrf_token.errors %}
         <p class="account-error" role="alert">Your form expired. Refresh this page and try again.</p>
@@ -85,19 +104,36 @@
                 </div>
             {% endmacro %}
             {% if creating %}{{ field(form.family, 'organization') }}{% endif %}
-            {{ field(form.email, 'username') }}
-            {{ field(form.password, 'new-password' if creating else 'current-password',
-                     'Use 15 to 128 characters. A long passphrase works well.' if creating else '') }}
+            {% if form.email is defined %}{{ field(form.email, 'username') }}{% endif %}
+            {% if form.code is defined %}{{ field(form.code, 'one-time-code') }}{% endif %}
+            {% if form.password is defined %}
+                {% set choosing = creating or page == 'reset' %}
+                {{ field(form.password, 'new-password' if choosing else 'current-password',
+                         'Use 15 to 128 characters. A long passphrase works well.' if choosing else '') }}
+            {% endif %}
+            {% if form.confirm is defined %}{{ field(form.confirm, 'new-password') }}{% endif %}
             {% if creating %}
-                {{ field(form.confirm, 'new-password') }}
                 <p><small>See how we use account information in our <a href="/privacy">privacy policy</a>.</small></p>
             {% endif %}
-            <button class="btn btn-primary" type="submit">{{ 'Create family account' if creating else 'Sign in' }}</button>
+            <button class="btn btn-primary" type="submit">{{ {
+                'register': 'Create family account', 'login': 'Sign in', 'unlock': 'Unlock',
+                'verify': 'Verify email', 'forgot': 'Send reset code', 'reset': 'Reset password'
+            }[page] }}</button>
         </form>
-        {% if creating %}
-        <p>Already have an account? <a href="/login">Sign in</a></p>
-        {% else %}
+        {% if page == 'login' %}
+        <p><a href="/forgot-password">Forgot your password?</a></p>
         <p>New to the academy? <a href="/register">Create a family account</a></p>
+        {% elif page == 'unlock' %}
+        <a href="/dashboard?role=student">Return to learning</a>
+        <form method="post" action="/logout">
+            <input type="hidden" name="csrf_token" value="{{ form.csrf_token.current_token }}">
+            <button class="account-signout" type="submit">Sign out</button>
+        </form>
+        {% elif page == 'verify' %}
+        <p><a href="/login">Sign in again for a new code</a> or <a href="/forgot-password">reset your password</a>.</p>
+        {% else %}
+        {% if page == 'reset' %}<p><a href="/forgot-password">Request another code</a></p>{% endif %}
+        <p>Already have an account? <a href="/login">Sign in</a></p>
         {% endif %}
     {% endif %}
 </main>

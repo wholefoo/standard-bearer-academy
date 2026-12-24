@@ -34,6 +34,12 @@ def init_db():
                     password_hash TEXT NOT NULL,
                     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
                 );
+                ALTER TABLE parents
+                    ADD COLUMN IF NOT EXISTS email_verified_at TIMESTAMPTZ,
+                    ADD COLUMN IF NOT EXISTS verification_hash TEXT,
+                    ADD COLUMN IF NOT EXISTS verification_expires TIMESTAMPTZ,
+                    ADD COLUMN IF NOT EXISTS reset_hash TEXT,
+                    ADD COLUMN IF NOT EXISTS reset_expires TIMESTAMPTZ;
                 CREATE TABLE IF NOT EXISTS families (
                     id BIGSERIAL PRIMARY KEY,
                     owner_id BIGINT UNIQUE NOT NULL REFERENCES parents(id),
@@ -67,6 +73,7 @@ def init_db():
                     ON students (family_id, lower(display_name)) WHERE family_id IS NOT NULL;
                 ALTER TABLE parent_sessions
                     ADD COLUMN IF NOT EXISTS student_id INTEGER REFERENCES students(id) ON DELETE SET NULL,
+                    ADD COLUMN IF NOT EXISTS parent_until TIMESTAMPTZ,
                     ADD COLUMN IF NOT EXISTS selection_key VARCHAR(64);
                 CREATE TABLE IF NOT EXISTS completed_lessons (
                     id SERIAL PRIMARY KEY,
@@ -173,6 +180,7 @@ def selected_student(cur, session_hash):
     cur.execute("""
         SELECT st.id, st.display_name, st.grade_level, ps.selection_key
         FROM parent_sessions ps
+        JOIN parents p ON p.id = ps.parent_id AND p.email_verified_at IS NOT NULL
         JOIN families f ON f.owner_id = ps.parent_id
         JOIN students st ON st.family_id = f.id AND st.id = ps.student_id
         WHERE ps.token_hash = %s AND ps.expires_at > now()

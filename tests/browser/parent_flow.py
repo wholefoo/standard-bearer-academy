@@ -31,6 +31,9 @@ class FamilyFlowTest(unittest.TestCase):
         os.environ["DATABASE_URL"] = make_dsn(**{**config, "dbname": database})
         os.environ["SESSION_SECRET"] = secrets.token_hex()
         from app import app
+        codes = {}
+        app.config["MAIL_CAPTURE"] = lambda email, purpose, code: codes.update({(email, purpose): code})
+        self.addCleanup(app.config.pop, "MAIL_CAPTURE")
 
         def local_only(environ, start_response):
             def respond(status, headers, exc_info=None):
@@ -62,6 +65,11 @@ class FamilyFlowTest(unittest.TestCase):
                 browser.find_element(By.ID, name).send_keys(value)
             browser.find_element(By.CSS_SELECTOR, "button[type=submit]").click()
 
+            if "family" in fields:
+                self.assertEqual(browser.current_url, base + "/verify-email")
+                submit(email=fields["email"], password=fields["password"],
+                       code=codes[fields["email"], "verify"])
+
         email = "parent@example.com"
         submit(family="Pine Grove", email=email, password=password, confirm=password)
         self.assertEqual(browser.current_url, base + "/family")
@@ -69,6 +77,10 @@ class FamilyFlowTest(unittest.TestCase):
         browser.find_element(By.CSS_SELECTOR, ".account-signout").click()
         browser.get(base + "/family")
         self.assertEqual(browser.current_url, base + "/login")
+        browser.find_element(By.LINK_TEXT, "Forgot your password?").click()
+        submit(email=email)
+        password = secrets.token_urlsafe(20)
+        submit(email=email, code=codes[email, "reset"], password=password, confirm=password)
         submit(email=email, password=password)
         browser.refresh()
         self.assertEqual(browser.current_url, base + "/family")
@@ -104,8 +116,7 @@ class FamilyFlowTest(unittest.TestCase):
 
         add("Robin")
         add("Aspen")
-        click("Select Robin")
-        browser.find_element(By.LINK_TEXT, "Student dashboard").click()
+        click("Start student mode for Robin")
         self.assertIn("Ready for your first lesson?", browser.find_element(By.TAG_NAME, "main").text)
         elementary = "/lesson/grade1/math/counting_review"
         secondary = "/lesson/grade9/civics/1_1"
@@ -144,6 +155,10 @@ class FamilyFlowTest(unittest.TestCase):
         original = browser.current_window_handle
         browser.switch_to.new_window("tab")
         browser.get(base + "/family")
+        self.assertEqual(browser.current_url, base + "/parent/unlock")
+        browser.get(base + "/family/reports")
+        self.assertEqual(browser.current_url, base + "/parent/unlock")
+        submit(password=password)
         click("Select Aspen")
         browser.close()
         browser.switch_to.window(original)

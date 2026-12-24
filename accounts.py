@@ -12,6 +12,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from wtforms import EmailField, PasswordField, SelectField, StringField
 from wtforms.validators import DataRequired, Email, EqualTo, Length, Regexp
 
+import account_mail
 import db
 from reports import family_report, report_dates, student_report
 
@@ -25,9 +26,12 @@ def clean(value):
     return (value or "").strip()
 
 
-class LoginForm(FlaskForm):
+class EmailForm(FlaskForm):
     email = EmailField("Parent email", filters=[clean, str.lower], validators=[
         DataRequired(), Length(max=254), Email(allow_smtputf8=False)])
+
+
+class LoginForm(EmailForm):
     password = PasswordField("Password", validators=[DataRequired(), Length(max=128)])
 
 
@@ -46,12 +50,12 @@ def transaction():
         yield cur
 
 
-def allow_attempt(email):
+def allow_attempt(email, scope="access"):
     """Bound password work across workers without keeping raw addresses in counters."""
     with transaction() as cur:
         cur.execute("DELETE FROM auth_limits WHERE expires_at <= now()")
         for key, limit in (("ip:" + (request.remote_addr or ""), 100), ("email:" + email, 10)):
-            bucket = hmac.digest(current_app.secret_key.encode(), key.encode(), "sha256").hex()
+            bucket = hmac.digest(current_app.secret_key.encode(), (scope + ":" + key).encode(), "sha256").hex()
             cur.execute("""
                 INSERT INTO auth_limits VALUES (%s, 1, now() + interval '10 minutes')
                 ON CONFLICT (bucket) DO UPDATE SET attempts = auth_limits.attempts + 1
@@ -66,23 +70,53 @@ def token_hash(token):
     return sha256(token.encode()).hexdigest()
 
 
+def code_digest(email, purpose, code):
+    value = f"{purpose}:{email}:{code}".encode()
+    return hmac.digest(current_app.secret_key.encode(), value, "sha256").hex()
+
+
+def send_code(email, purpose, password_hash=None):
+    code = secrets.token_hex(8)
+    digest = code_digest(email, purpose, code)
+    with transaction() as cur:
+        if purpose == "verify":
+            cur.execute("""
+                UPDATE parents SET verification_hash=%s, verification_expires=now()+interval '15 minutes'
+                WHERE email=%s AND password_hash=%s AND email_verified_at IS NULL
+            """, (digest, email, password_hash))
+        else:
+            cur.execute("""
+                UPDATE parents SET reset_hash=%s, reset_expires=now()+interval '15 minutes'
+                WHERE email=%s
+            """, (digest, email))
+        matched = cur.rowcount
+    if matched:
+        try:
+            account_mail.deliver(email, purpose, code)
+        except (OSError, ValueError, KeyError) as error:
+            current_app.logger.warning("Account mail failed (%s)", type(error).__name__)
+            return False
+    return True
+
+
+def start_session(cur, parent_id):
+    token = secrets.token_urlsafe(32)
+    cur.execute("DELETE FROM parent_sessions WHERE expires_at <= now()")
+    cur.execute("""
+        INSERT INTO parent_sessions (token_hash, parent_id, expires_at, parent_until)
+        VALUES (%s, %s, now() + %s, now() + interval '15 minutes')
+    """, (token_hash(token), parent_id, current_app.permanent_session_lifetime))
+    session.clear()
+    session.permanent = True
+    session["parent_token"] = token
+    return redirect("/family", code=303)
+
+
 def authenticate(form, registering):
-    """Create the family and its first session atomically, or verify a returning parent."""
-    email = form.email.data
-    password = form.password.data
+    email, password = form.email.data, form.password.data
     if registering:
         password_hash = generate_password_hash(password, method=HASH_METHOD)
-    else:
         with transaction() as cur:
-            cur.execute("SELECT id, password_hash FROM parents WHERE email = %s", (email,))
-            parent = cur.fetchone()
-        valid = check_password_hash(parent["password_hash"] if parent else DUMMY_HASH, password)
-        if not parent or not valid:
-            return None
-
-    token = secrets.token_urlsafe(32)
-    with transaction() as cur:
-        if registering:
             cur.execute("""
                 INSERT INTO parents (email, password_hash) VALUES (%s, %s)
                 ON CONFLICT (email) DO NOTHING RETURNING id
@@ -92,12 +126,98 @@ def authenticate(form, registering):
                 return None
             cur.execute("INSERT INTO families (owner_id, name) VALUES (%s, %s)",
                         (parent["id"], form.family.data))
-        cur.execute("DELETE FROM parent_sessions WHERE expires_at <= now()")
-        cur.execute("""
-            INSERT INTO parent_sessions (token_hash, parent_id, expires_at)
-            VALUES (%s, %s, now() + %s)
-        """, (token_hash(token), parent["id"], current_app.permanent_session_lifetime))
-    return token
+    else:
+        with transaction() as cur:
+            cur.execute("SELECT password_hash FROM parents WHERE email=%s", (email,))
+            parent = cur.fetchone()
+        password_hash = parent["password_hash"] if parent else DUMMY_HASH
+        if not check_password_hash(password_hash, password) or not parent:
+            return None
+        with transaction() as cur:
+            # Serialize session creation with password recovery.
+            cur.execute("""SELECT id, email_verified_at FROM parents
+                           WHERE email=%s AND password_hash=%s FOR UPDATE""", (email, password_hash))
+            parent = cur.fetchone()
+            if not parent:
+                return None
+            if parent["email_verified_at"]:
+                return start_session(cur, parent["id"])
+    if not account_mail.configured() or not send_code(email, "verify", password_hash):
+        return mail_error()
+    return redirect("/verify-email", code=303)
+
+
+class CodeForm(EmailForm):
+    code = PasswordField("Email code", filters=[clean, str.lower], validators=[
+        DataRequired(), Regexp(r"^[0-9a-f]{16}$", message="Enter the 16 characters from your email.")])
+
+
+class ResetForm(CodeForm):
+    password = PasswordField("New password", validators=[DataRequired(), Length(min=15, max=128)])
+    confirm = PasswordField("Confirm new password", validators=[DataRequired(), EqualTo("password")])
+
+
+class VerifyForm(CodeForm):
+    password = PasswordField("Password", validators=[DataRequired(), Length(max=128)])
+
+
+def redeem(form, reset):
+    email = form.email.data
+    digest = code_digest(email, "reset" if reset else "verify", form.code.data)
+    if reset:
+        new_hash = generate_password_hash(form.password.data, method=HASH_METHOD)
+        with transaction() as cur:
+            cur.execute("""
+                UPDATE parents SET password_hash=%s, reset_hash=NULL, reset_expires=NULL,
+                    verification_hash=NULL, verification_expires=NULL,
+                    email_verified_at=COALESCE(email_verified_at, now())
+                WHERE email=%s AND reset_hash=%s AND reset_expires > now() RETURNING id
+            """, (new_hash, email, digest))
+            parent = cur.fetchone()
+            if parent:
+                cur.execute("DELETE FROM parent_sessions WHERE parent_id=%s", (parent["id"],))
+                session.clear()
+                return redirect("/login?reset=1", code=303)
+    else:
+        with transaction() as cur:
+            cur.execute("""SELECT id, password_hash FROM parents WHERE email=%s
+                           AND verification_hash=%s AND verification_expires > now()
+                           AND email_verified_at IS NULL FOR UPDATE""", (email, digest))
+            parent = cur.fetchone()
+            if parent and check_password_hash(parent["password_hash"], form.password.data):
+                cur.execute("""UPDATE parents SET email_verified_at=now(), verification_hash=NULL,
+                               verification_expires=NULL, reset_hash=NULL, reset_expires=NULL
+                               WHERE id=%s""", (parent["id"],))
+                cur.execute("DELETE FROM parent_sessions WHERE parent_id=%s", (parent["id"],))
+                return start_session(cur, parent["id"])
+
+
+def mail_error():
+    return render_template("account.html", page="mail_error"), 503
+
+
+@accounts.route("/forgot-password", methods=["GET", "POST"], defaults={"page": "forgot"})
+@accounts.route("/reset-password", methods=["GET", "POST"], defaults={"page": "reset"})
+@accounts.route("/verify-email", methods=["GET", "POST"], defaults={"page": "verify"})
+def email_access(page):
+    if session.get("parent_token"):
+        return redirect("/family")
+    form = {"forgot": EmailForm, "reset": ResetForm, "verify": VerifyForm}[page]()
+    if not form.validate_on_submit():
+        return render_template("account.html", page=page, form=form), 400 if form.errors else 200
+    if not allow_attempt(form.email.data, page):
+        return render_template("account.html", page=page, form=form,
+                               error="Too many attempts. Please wait ten minutes and try again."), 429
+    if page == "forgot":
+        if not account_mail.configured():
+            return mail_error()
+        send_code(form.email.data, "reset")
+        return redirect("/reset-password", code=303)
+    response = redeem(form, page == "reset")
+    if response:
+        return response
+    return render_template("account.html", page=page, form=form,
+                           error="Check your details or request a fresh code."), 400
 
 
 @accounts.before_request
@@ -135,15 +255,18 @@ def access(registering):
     if not allow_attempt(form.email.data):
         return render_template("account.html", page=page, form=form,
                                error="Too many attempts. Please wait ten minutes and try again."), 429
-    token = authenticate(form, registering)
-    if not token:
+    if registering and not account_mail.configured():
+        return mail_error()
+    result = authenticate(form, registering)
+    if not result:
         message = ("We couldn't create this account. Check your details or sign in."
                    if registering else "Check your email and password and try again.")
         return render_template("account.html", page=page, form=form, error=message), 400
-    session.clear()
-    session.permanent = True
-    session["parent_token"] = token
-    return redirect(url_for("accounts.family"), code=303)
+    return result
+
+
+class UnlockForm(FlaskForm):
+    password = PasswordField("Parent password", validators=[DataRequired(), Length(max=128)])
 
 
 class StudentForm(FlaskForm):
@@ -161,20 +284,49 @@ def family_required(view):
         if not token:
             return redirect("/login")
         with transaction() as cur:
-            lock = " FOR UPDATE OF f" if request.method == "POST" else ""
+            lock = " FOR UPDATE OF f, ps" if request.method == "POST" else ""
             cur.execute("""
-                SELECT f.id, f.name, p.email, ps.student_id, ps.token_hash
+                SELECT f.id, f.name, p.email, ps.student_id, ps.token_hash,
+                       ps.parent_until > now() AS unlocked, ps.parent_id
                 FROM parent_sessions ps
                 JOIN parents p ON p.id = ps.parent_id
                 JOIN families f ON f.owner_id = p.id
-                WHERE ps.token_hash = %s AND ps.expires_at > now()
+                WHERE ps.token_hash = %s AND ps.expires_at > now() AND p.email_verified_at IS NOT NULL
             """ + lock, (token_hash(token),))
             account = cur.fetchone()
             if account:
+                if not account["unlocked"] and request.endpoint != "accounts.unlock":
+                    if request.method != "GET" and request.method != "HEAD":
+                        abort(403)
+                    return redirect("/parent/unlock")
                 return view(cur, account, *args, **kwargs)
         session.clear()
         return redirect("/login")
     return checked
+
+
+@accounts.route("/parent/unlock", methods=["GET", "POST"])
+@family_required
+def unlock(cur, account):
+    form = UnlockForm()
+    if not form.validate_on_submit():
+        return render_template("account.html", page="unlock", form=form), 400 if form.errors else 200
+    if not allow_attempt(account["email"], "unlock"):
+        return render_template("account.html", page="unlock", form=form,
+                               error="Please wait ten minutes and try again."), 429
+    cur.execute("SELECT password_hash FROM parents WHERE id=%s", (account["parent_id"],))
+    if not check_password_hash(cur.fetchone()["password_hash"], form.password.data):
+        return render_template("account.html", page="unlock", form=form,
+                               error="Check your password and try again."), 400
+    # Rotate the session without extending the original sign-in lifetime.
+    token = secrets.token_urlsafe(32)
+    cur.execute("""UPDATE parent_sessions SET token_hash=%s, student_id=NULL, selection_key=NULL,
+                   parent_until=now()+interval '15 minutes' WHERE token_hash=%s""",
+                (token_hash(token), account["token_hash"]))
+    session.clear()
+    session.permanent = True
+    session["parent_token"] = token
+    return redirect("/family", code=303)
 
 
 def owned_student(cur, account, student_id):
@@ -239,12 +391,15 @@ def change_student(cur, account, student_id, action):
     if not FlaskForm().validate_on_submit():
         abort(400)
     student = owned_student(cur, account, student_id)
-    if action == "select" and not student["archived"]:
+    if action in ("select", "learn") and not student["archived"]:
         # Each selection gets a fresh key, even after switching away and back.
         cur.execute("""
-            UPDATE parent_sessions SET student_id = %s, selection_key = %s
+            UPDATE parent_sessions SET student_id = %s, selection_key = %s,
+                parent_until = CASE WHEN %s THEN NULL ELSE parent_until END
             WHERE token_hash = %s
-        """, (student_id, secrets.token_hex(32), account["token_hash"]))
+        """, (student_id, secrets.token_hex(32), action == "learn", account["token_hash"]))
+        if action == "learn":
+            return redirect("/dashboard?role=student", code=303)
     elif action in ("archive", "restore"):
         if action == "archive":
             cur.execute("""

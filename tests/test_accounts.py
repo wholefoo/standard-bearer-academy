@@ -21,6 +21,10 @@ class FamilyTestCase(IsolatedPostgresTest):
         db.init_db()
 
     def setUp(self):
+        self.codes = {}
+        def capture(email, purpose, code):
+            self.codes[email, purpose] = code
+        self.enterContext(patch.dict(self.app.config, MAIL_CAPTURE=capture))
         self.client = self.app.test_client()
         self.email = f"parent-{uuid4().hex}@example.com"
         self.password = "a small orchard after rain"
@@ -39,8 +43,13 @@ class FamilyTestCase(IsolatedPostgresTest):
 
     def register(self, client=None, **updates):
         client = client or self.client
-        return client.post("/register", data={**self.details, **updates,
-                           "csrf_token": self.token("/register", client)})
+        fields = {**self.details, **updates}
+        result = client.post("/register", data={**fields, "csrf_token": self.token("/register", client)})
+        if result.location != "/verify-email":
+            return result
+        email = fields["email"].strip().lower()
+        return client.post("/verify-email", data=dict(email=email, password=fields["password"],
+                           code=self.codes[email, "verify"], csrf_token=self.token("/verify-email", client)))
 
     def login(self, **updates):
         return self.client.post("/login", data={"email": self.email, "password": self.password,
@@ -155,6 +164,82 @@ class ParentAccountsTest(FamilyTestCase):
             self.assertEqual(self.client.get("/lesson/grade1/math/counting_review").status_code, 200)
 
 
+    def send_form(self, path, **fields):
+        return self.client.post(path, data=dict(csrf_token=self.token(path), **fields))
+
+    def test_verification_required_resent_and_consumed(self):
+        self.assertEqual(self.send_form("/register", **self.details).location, "/verify-email")
+        code = self.codes[self.email, "verify"]
+        self.assertEqual(self.client.get("/family").location, "/login")
+        self.assertEqual(self.login().location, "/verify-email")
+        latest = self.codes[self.email, "verify"]
+        def verify(value):
+            return self.send_form("/verify-email", email=self.email, password=self.password, code=value)
+        self.assertEqual(verify(code).status_code, 400)
+        self.query("UPDATE parents SET verification_expires=now() WHERE email=%s", (self.email,))
+        self.assertEqual(verify(latest).status_code, 400)
+        self.login()
+        latest = self.codes[self.email, "verify"]
+        self.assertEqual(verify(latest).location, "/family")
+        self.client = self.app.test_client()
+        self.assertEqual(verify(latest).status_code, 400)
+
+    def test_reset_expires_rotates_and_revokes_all_sessions(self):
+        self.register()
+        first = self.client
+        self.client = self.app.test_client()
+        self.login()
+        second = self.client
+        self.client = self.app.test_client()
+        new = "winter stars over the field"
+        def request_code():
+            result = self.send_form("/forgot-password", email=self.email)
+            self.assertEqual(result.location, "/reset-password")
+            return self.codes[self.email, "reset"]
+        def reset(code, password=new):
+            return self.send_form("/reset-password", email=self.email, code=code,
+                                  password=password, confirm=password)
+        self.assertEqual(self.send_form("/forgot-password", email="unknown@example.com").location,
+                         "/reset-password")
+        self.assertNotIn(("unknown@example.com", "reset"), self.codes)
+        old = request_code()
+        latest = request_code()
+        self.assertEqual(reset(old).status_code, 400)
+        self.query("UPDATE parents SET reset_expires=now() WHERE email=%s", (self.email,))
+        self.assertEqual(reset(latest).status_code, 400)
+        code = request_code()
+        self.assertEqual(reset(code, "short").status_code, 400)
+        self.assertEqual(first.get("/family").status_code, 200)
+        self.assertEqual(reset(code).status_code, 303)
+        for client in (first, second, self.client):
+            self.assertEqual(client.get("/family").location, "/login")
+        self.assertEqual(reset(code).status_code, 400)
+        self.assertEqual(self.login().status_code, 400)
+        self.assertEqual(self.login(password=new).location, "/family")
+
+    def test_unverified_recovery_and_code_separation(self):
+        self.send_form("/register", **self.details)
+        self.send_form("/forgot-password", email=self.email)
+        code = self.codes[self.email, "reset"]
+        self.assertEqual(self.send_form("/verify-email", email=self.email, password=self.password,
+                                       code=code).status_code, 400)
+        for purpose, status in (("verify", 400), ("reset", 303)):
+            response = self.send_form("/reset-password", email=self.email, code=self.codes[self.email, purpose],
+                                      password=self.password, confirm=self.password)
+            self.assertEqual(response.status_code, status)
+        self.assertEqual(self.login().location, "/family")
+
+    def test_mail_failure_retry_and_recovery_limits(self):
+        with patch("account_mail.deliver", side_effect=OSError):
+            self.assertEqual(self.send_form("/register", **self.details).status_code, 503)
+        self.assertEqual(self.login().location, "/verify-email")
+        for path in ("/verify-email", "/forgot-password", "/reset-password"):
+            self.assertEqual(self.client.post(path, data={**self.details, "code": "a"*16}).status_code, 400)
+        for _ in range(10):
+            self.assertEqual(self.send_form("/forgot-password", email=self.email).status_code, 303)
+        self.assertEqual(self.send_form("/forgot-password", email=self.email).status_code, 429)
+
+
 class StudentProfilesTest(FamilyTestCase):
     def setUp(self):
         super().setUp()
@@ -165,6 +250,37 @@ class StudentProfilesTest(FamilyTestCase):
     def post(self, path, client=None, **fields):
         client = client or self.client
         return client.post(path, data=dict(csrf_token=self.token("/family", client), **fields))
+
+    def test_locked_student_can_learn_but_cannot_manage_family(self):
+        csrf = self.token("/family")
+        path = f"/family/students/{self.a}"
+        self.assertEqual(self.post(path + "/learn").location, "/dashboard?role=student")
+        self.assertIn("Robin’s dashboard", self.client.get("/dashboard").text)
+        for target in ("/family", "/family/reports", path+"/report", path+"/scores", path+"/edit",
+                       "/family/students/new"):
+            self.assertEqual(self.client.get(target).location, "/parent/unlock")
+        for target in ("/family/clear", path+"/archive", path+"/edit", f"/family/students/{self.b}/select"):
+            self.assertEqual(self.client.post(target, data=dict(csrf_token=csrf)).status_code, 403)
+        key = self.app.config["SESSION_COOKIE_NAME"]
+        original = self.client.get_cookie(key).value
+        def unlock(password):
+            return self.client.post("/parent/unlock", data=dict(password=password, csrf_token=csrf))
+        self.assertEqual(unlock("incorrect").status_code, 400)
+        self.assertEqual(unlock(self.password).location, "/family")
+        self.assertIn(self.email, self.client.get("/family").text)
+        self.client.set_cookie(key, original)
+        self.assertEqual(self.client.get("/family").location, "/login")
+
+    def test_parent_timeout_and_legacy_unverified_session(self):
+        self.select(self.a)
+        self.query("""UPDATE parent_sessions SET parent_until=now()
+                      WHERE parent_id=(SELECT id FROM parents WHERE email=%s)""", (self.email,))
+        self.assertEqual(self.client.get("/family").location, "/parent/unlock")
+        self.assertIn("Robin’s dashboard", self.client.get("/dashboard").text)
+        self.query("UPDATE parents SET email_verified_at=NULL WHERE email=%s", (self.email,))
+        self.assertNotIn("Robin’s dashboard", self.client.get("/dashboard").text)
+        self.assertEqual(self.client.get("/family").location, "/login")
+        self.assertEqual(self.login().location, "/verify-email")
 
     def add(self, nickname):
         response = self.post("/family/students/new", nickname=nickname, grade_level="grade1")
@@ -209,7 +325,7 @@ class StudentProfilesTest(FamilyTestCase):
         other = self.app.test_client()
         self.assertEqual(self.register(other, email="peer@example.com").status_code, 303)
         path = f"/family/students/{self.a}/"
-        for action in ("select", "archive", "restore", "edit"):
+        for action in ("select", "learn", "archive", "restore", "edit"):
             self.assertEqual(self.post(path + action, other, nickname="Wrong", grade_level="grade2").status_code, 404)
         for action in ("scores", "edit"):
             self.assertEqual(other.get(path + action).status_code, 404)
