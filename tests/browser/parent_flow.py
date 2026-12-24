@@ -104,6 +104,35 @@ class FamilyFlowTest(unittest.TestCase):
         add("Robin")
         add("Aspen")
         click("Select Robin")
+        browser.find_element(By.LINK_TEXT, "Student dashboard").click()
+        self.assertIn("Ready for your first lesson?", browser.find_element(By.TAG_NAME, "main").text)
+        elementary = "/lesson/grade1/math/counting_review"
+        secondary = "/lesson/grade9/civics/1_1"
+
+        def mark(path):
+            browser.get(base + path)
+            if path == secondary:
+                browser.find_element(By.CSS_SELECTOR, ".rq-textarea").send_keys("My reflection")
+            browser.find_element(By.CSS_SELECTOR, "#lesson-progress button").click()
+            WebDriverWait(browser, 10).until(
+                lambda b: "Lesson completed" in b.find_element(By.ID, "lesson-progress").text)
+            if path == secondary:
+                self.assertEqual(browser.find_element(By.CSS_SELECTOR, ".rq-textarea").get_attribute("value"),
+                                 "My reflection")
+            browser.refresh()
+            self.assertIn("Lesson completed", browser.find_element(By.ID, "lesson-progress").text)
+            self.assertFalse(browser.find_elements(By.CSS_SELECTOR, "#lesson-progress button"))
+
+        mark(secondary)
+        mark(elementary)
+        browser.get(base + "/course/grade1/math")
+        self.assertIn("1 of 6 lessons completed · 17%", browser.find_element(By.CLASS_NAME, "learner-notice").text)
+        self.assertIn("Completed", browser.find_element(By.CLASS_NAME, "lesson-list").text)
+        browser.get(base + "/dashboard")
+        browser.find_element(By.CLASS_NAME, "resume-link").click()
+        self.assertEqual(browser.current_url, base + "/lesson/grade1/math/addition_basics")
+        lesson_tab = browser.current_window_handle
+        browser.switch_to.new_window("tab")
         open_quiz("Robin")
         finish(1)
         self.assertFalse(browser.find_element(By.ID, "saveWarning").is_displayed())
@@ -117,6 +146,13 @@ class FamilyFlowTest(unittest.TestCase):
         finish(2)
         self.assertIn("sign-in changed", browser.find_element(By.ID, "saveStatus").text)
         self.assertFalse(browser.find_element(By.ID, "retrySave").is_displayed())
+        browser.close()
+        browser.switch_to.window(lesson_tab)
+        browser.find_element(By.CSS_SELECTOR, "#lesson-progress button").click()
+        WebDriverWait(browser, 10).until(
+            lambda b: "sign-in changed" in b.find_element(By.ID, "lesson-progress").text)
+        browser.get(base + "/dashboard")
+        self.assertIn("Ready for your first lesson?", browser.find_element(By.TAG_NAME, "main").text)
         open_quiz("Aspen")
         finish(0)
         browser.get(base + "/family")
@@ -124,6 +160,17 @@ class FamilyFlowTest(unittest.TestCase):
         browser.get(base + "/login")
         submit(email=email, password=password)
         for name, score in [("Robin", 7), ("Aspen", 8)]:
+            click("Select " + name)
+            browser.find_element(By.LINK_TEXT, "Student dashboard").click()
+            dashboard = browser.find_element(By.TAG_NAME, "main").text
+            heading = browser.find_element(By.CSS_SELECTOR, ".page-header h2").text
+            self.assertEqual(heading, name + "’s dashboard")
+            self.assertIn(f"{score} of 8 correct", dashboard)
+            self.assertIn("2 lessons completed" if name == "Robin" else "0 lessons completed", dashboard)
+            if name == "Robin":
+                self.assertIn("1 of 6 lessons completed", dashboard)
+                self.assertIn("1 of 4 lessons completed", dashboard)
+            browser.get(base + "/family")
             click("Scores for " + name)
             cards = browser.find_elements(By.CLASS_NAME, "student-card")
             self.assertEqual(len(cards), 1)
@@ -134,3 +181,7 @@ class FamilyFlowTest(unittest.TestCase):
                            JOIN quiz_scores ON students.id=quiz_scores.student_id ORDER BY score""")
             self.assertEqual([(r["display_name"], r["score"]) for r in cur.fetchall()],
                              [("Robin", 7), ("Aspen", 8)])
+            cur.execute("""SELECT display_name, lesson_id FROM students
+                           JOIN completed_lessons ON students.id=completed_lessons.student_id""")
+            self.assertCountEqual([(r["display_name"], r["lesson_id"]) for r in cur.fetchall()],
+                                  [("Robin", "counting_review"), ("Robin", "1_1")])

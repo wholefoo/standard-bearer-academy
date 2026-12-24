@@ -10,7 +10,9 @@ from content_loader import (
     get_all_lessons_for_course, get_lesson_navigation,
     get_available_courses
 )
-from db import record_quiz_score, init_db, selected_student, SelectionChanged
+from db import record_completed_lesson, record_quiz_score, init_db, selected_student, SelectionChanged
+from flask_wtf import FlaskForm
+from learning import read_progress, course_progress, dashboard_courses
 import psycopg2
 
 app = Flask(__name__)
@@ -116,9 +118,20 @@ def homepage():
                            curriculum_stats=get_curriculum_stats(available_courses))
 
 
+@app.after_request
+def private_learning_pages(response):
+    if request.endpoint in {"lesson", "course", "dashboard", "complete_lesson"} and (
+            session.get("parent_token") or request.method == "POST"):
+        response.headers["Cache-Control"] = "private, no-store"
+    return response
+
+
 @app.route("/dashboard")
 def dashboard():
-    role = request.args.get("role", "parent")
+    role = request.args.get("role")
+    progress = read_progress() if role in (None, "student") else None
+    if role is None and progress.student:
+        role = "student"
     if role not in USER_ROLES:
         role = "parent"
     try:
@@ -126,7 +139,10 @@ def dashboard():
     except Exception as e:
         logging.error(f"Error loading courses: {e}")
         available_courses = []
+    cards = dashboard_courses(progress, available_courses) if progress and progress.student else []
+    resume = next((c for c in cards if c["remaining"] and (c["done"] or c["attempts"])), None)
     return render_template("dashboard.html", role=role, roles=USER_ROLES,
+                           progress=progress, cards=cards, resume=resume,
                            grades=GRADE_LEVELS, subjects=SUBJECTS,
                            available_courses=available_courses)
 
@@ -153,7 +169,11 @@ def course(grade, subject):
     lessons, course_data = get_all_lessons_for_course(grade, subject)
     if not course_data:
         abort(404)
+    progress = read_progress((grade, subject))
+    completed = progress.completed.get((grade, subject), set())
     return render_template("course.html", grade=grade, grade_info=grade_info,
+                           progress=progress, completed=completed,
+                           summary=course_progress(lessons, completed),
                            subject=subject, subject_info=subject_info,
                            lessons=lessons, course_data=course_data)
 
@@ -170,15 +190,43 @@ def lesson(grade, subject, lesson_id):
         return redirect(url_for("course", grade=grade, subject=subject))
 
     has_scripture_sidebar = "scripture_connection" in lesson_data
-    has_reflection = "reflection_questions" in lesson_data
+    progress = read_progress((grade, subject))
+    completed = lesson_id in progress.completed.get((grade, subject), set())
 
     template = "lesson_civics.html" if has_scripture_sidebar else "lesson.html"
 
-    return render_template(template, lesson=lesson_data,
+    return render_template(template, lesson=lesson_data, progress=progress,
+                           completed=completed, completion_form=FlaskForm() if progress.student else None,
                            grade=grade, subject=subject,
                            grade_info=grade_info, subject_info=subject_info,
                            prev_lesson=prev_lesson, next_lesson=next_lesson,
                            course_data=load_course(grade, subject))
+
+
+@app.post("/lesson/<grade>/<subject>/<lesson_id>/complete")
+def complete_lesson(grade, subject, lesson_id):
+    token = session.get("parent_token")
+    if not token:
+        return jsonify(error="Sign in and select a student, then reopen this lesson."), 401
+    if not FlaskForm().validate_on_submit():
+        return jsonify(error="This form expired. Reopen the lesson before saving."), 400
+    if grade not in GRADE_LEVELS or subject not in SUBJECTS:
+        abort(404)
+    _, item, _ = get_lesson_navigation(grade, subject, lesson_id)
+    if not item:
+        abort(404)
+    try:
+        record_completed_lesson(None, grade, subject, lesson_id, item.get("unit_id"),
+                                session_hash=token_hash(token),
+                                selection_key=request.form.get("selection"))
+    except SelectionChanged:
+        return jsonify(error="Student or sign-in changed. Check My family and reopen this lesson."), 409
+    except (ConnectionError, psycopg2.Error):
+        return jsonify(error="Couldn’t confirm completion. Please try again."), 503
+    if request.accept_mimetypes.best == "application/json":
+        return jsonify(completed=True)
+    return redirect(url_for("lesson", grade=grade, subject=subject,
+                            lesson_id=lesson_id, _anchor="lesson-progress"), code=303)
 
 
 @app.route("/quiz/<grade>/<subject>")

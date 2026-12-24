@@ -32,13 +32,13 @@
         {% if not students %}
         <p>Add a nickname and grade for each student. No student email is needed.</p>
         {% endif %}
-        <p class="selection-tip">Select a student before opening a quiz to save their score. Switching students stops open quizzes from saving.</p>
+        <p class="selection-tip">Select a student before opening a lesson or quiz. Switching students stops open lessons and quizzes from saving.</p>
         {% for student in students %}
             {% set active = account.student_id == student.id and not student.archived %}
             {% set path = '/family/students/' ~ student.id %}
             <article class="student-card{{ ' is-active' if active else '' }}">
                 <h4>{{ student.display_name }} · {{ grades[student.grade_level].name }}</h4>
-                {% if active %}<strong class="active-label">Selected for quizzes</strong>
+                {% if active %}<strong class="active-label">Active student</strong> · <a href="/dashboard?role=student">Student dashboard</a>
                 {% elif student.archived %}<strong>Archived</strong>{% endif %}
                 <div class="profile-actions">
                     {% if active %}

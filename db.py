@@ -144,12 +144,15 @@ def init_db():
         logger.warning(f"Database initialization skipped: {e}")
 
 
-def record_completed_lesson(student_id, grade, subject, lesson_id, unit=None):
-    if student_id is None:
+def record_completed_lesson(student_id, grade, subject, lesson_id, unit=None, *,
+                            session_hash=None, selection_key=None):
+    if student_id is None and session_hash is None:
         raise ValueError("student_id is required")
     conn = get_db()
     try:
         with conn.cursor() as cur:
+            if session_hash is not None:
+                student_id = verify_selection(cur, session_hash, selection_key)
             cur.execute("""
                 INSERT INTO completed_lessons (student_id, grade, subject, unit, lesson_id)
                 VALUES (%s, %s, %s, %s, %s)
@@ -168,7 +171,7 @@ def selected_student(cur, session_hash):
     # The shared locks keep selection, membership and expiry checks in the
     # same transaction as an insert or replay. Switches wait for that write.
     cur.execute("""
-        SELECT st.id, st.display_name, ps.selection_key
+        SELECT st.id, st.display_name, st.grade_level, ps.selection_key
         FROM parent_sessions ps
         JOIN families f ON f.owner_id = ps.parent_id
         JOIN students st ON st.family_id = f.id AND st.id = ps.student_id
@@ -180,6 +183,13 @@ def selected_student(cur, session_hash):
     return cur.fetchone()
 
 
+def verify_selection(cur, session_hash, selection_key):
+    student = selected_student(cur, session_hash)
+    if not student or student["selection_key"] != selection_key:
+        raise SelectionChanged()
+    return student["id"]
+
+
 def record_quiz_score(student_id, grade, subject, quiz_id, score, total, percentage,
                       answers=None, unit=None, *, attempt_id=None, results=None,
                       expected_username=None, session_hash=None, selection_key=None):
@@ -189,10 +199,7 @@ def record_quiz_score(student_id, grade, subject, quiz_id, score, total, percent
     try:
         with conn.cursor() as cur:
             if session_hash is not None:
-                student = selected_student(cur, session_hash)
-                if not student or student["selection_key"] != selection_key:
-                    raise SelectionChanged()
-                student_id = student["id"]
+                student_id = verify_selection(cur, session_hash, selection_key)
             elif expected_username is not None:
                 # Prevent a rename between the identity check and insert or replay.
                 cur.execute("""

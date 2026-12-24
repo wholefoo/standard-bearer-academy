@@ -126,15 +126,25 @@ The application runs on **port 5000**. The database tables are initialized autom
 Use **Parent sign in** in the header, then **Create a family account**.
 One parent email owns one family. Sign out on the private **My family** page.
 Use **Add student** to register a nickname and grade, then **Select** before
-opening a quiz. **Scores** lists each student's saved attempts. **Edit** updates
+opening a lesson or quiz. **Scores** lists each student's saved attempts. **Edit** updates
 the nickname or grade. **Archive** retains history but clears active selections
 on every device. **Restore** makes a student available for selection again.
 
 Selection applies to one parent sign-in, shared by its browser tabs. Switching,
 deselecting or signing out prevents an already open quiz from saving against a
 different student. A signed-in family without a selection can practice without
-saving. Signed-out attempts remain separate guest records. The dashboard role
-selector is for browsing only. No verification or password reset email is sent.
+saving. Signed-out attempts remain separate guest records. A dashboard role never grants access to another student’s records. No verification or password reset email is sent.
+
+### Student progress
+
+With a student selected, open **Dashboard** or use **Student dashboard** in
+My family. **Mark lesson complete** saves one completion per student and lesson.
+The button does not save reflection text. Course checkmarks and percentages
+use the current lesson list. Continue learning opens the first unfinished
+lesson in the most recently studied unfinished course. Courses from other
+grades with saved activity remain visible. Recent quizzes shows five attempts,
+with a link to the full history. Switching students invalidates old lesson
+and quiz forms. Reopen the lesson for the new student before saving.
 
 Use HTTPS outside local development and a stable, random `SESSION_SECRET`
 shared across workers. Without a configured key, each process generates a
@@ -144,7 +154,7 @@ attempt limits per email and source address. The application uses the direct
 peer address, so check proxy behavior before deploying behind a shared proxy.
 
 The Python suite exercises registration and isolation in a temporary cluster.
-For an additional Firefox sign-in, student switching and score history test, run the following **separately**
+For an additional Firefox family, lesson, dashboard and quiz history test, run the following **separately**
 with Firefox and geckodriver on PATH. Set `ACADEMY_TEST_ADMIN_DSN` to a local
 PostgreSQL connection string with host `127.0.0.1` and a role with CREATEDB.
 Use a test server. The test creates and drops a uniquely named database.
@@ -225,7 +235,7 @@ Lessons are stored as JSON files in `lessons/<grade>/<subject>/`. Each course in
 The current public beta focuses on open content review. The foundation is in place to add full LMS functionality:
 
 - Teacher accounts
-- Lesson completion and progress reports
+- Family overview and parent progress reports
 - Parent/Teacher admin dashboard with assignment and grading tools
 - Per-student transcripts and credit-hour tracking
 - Diploma certificate generation

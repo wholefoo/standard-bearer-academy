@@ -1,5 +1,7 @@
 """Run with python -m unittest discover -s tests -p test_accounts.py -v."""
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
+from threading import Barrier
 import re
 from unittest.mock import patch
 from uuid import uuid4
@@ -288,3 +290,128 @@ class StudentProfilesTest(FamilyTestCase):
                       WHERE parent_id=(SELECT id FROM parents WHERE email=%s)""", (self.email,))
         self.assertFalse(self.submit(self.quiz() | {"selection": attempt["selection"]})["saved"])
         self.assertEqual(len(db.get_quiz_history(self.a)), 1)
+
+    first_lesson = "/lesson/grade1/math/counting_review"
+    secondary = "/lesson/grade9/civics/1_1"
+
+    def lesson_form(self, path):
+        page = self.client.get(path)
+        self.assertEqual(page.status_code, 200)
+        self.assertIn("Mark lesson complete", page.text)
+        self.assertIn("no-store", page.headers["Cache-Control"])
+        return {name: re.search(fr'name="{name}"[^>]*value="([^"]+)"', page.text)[1]
+                for name in ("selection", "csrf_token")}
+
+    def test_both_lesson_formats_and_repeated_completion(self):
+        self.select(self.a)
+        for path, unit in [(self.first_lesson, "addition_subtraction"), (self.secondary, "unit1")]:
+            with self.subTest(path=path):
+                form = self.lesson_form(path)
+                complete = path + "/complete"
+                result = self.client.post(complete, data=form, headers={"Accept": "application/json"})
+                self.assertEqual(result.json, {"completed": True})
+                records = db.get_student_progress(self.a)
+                self.assertEqual(records[0]["unit"], unit)
+                result = self.client.post(complete, data=form)
+                self.assertEqual(result.status_code, 303)
+                self.assertEqual(db.get_student_progress(self.a), records)
+                page = self.client.get(path)
+                self.assertIn("✓ Lesson completed", page.text)
+                self.assertNotIn("Mark lesson complete", page.text)
+        self.assertEqual(len(db.get_student_progress(self.a)), 2)
+        course = self.client.get("/course/grade1/math")
+        self.assertEqual(course.text.count("✓ Completed"), 1)
+        self.assertIn("1 of 6 lessons completed · 17%", course.text)
+        self.assertIn("1 of 4 lessons completed · 25%", self.client.get("/course/grade9/civics").text)
+
+    def test_concurrent_lesson_completion_counts_once(self):
+        self.select(self.a)
+        form = self.lesson_form(self.first_lesson)
+        cookie = self.app.config["SESSION_COOKIE_NAME"]
+        value = self.client.get_cookie(cookie).value
+        barrier = Barrier(2)
+
+        def complete():
+            client = self.app.test_client()
+            client.set_cookie(cookie, value)
+            barrier.wait(timeout=10)
+            return client.post(self.first_lesson + "/complete", data=form).status_code
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            jobs = [pool.submit(complete) for _ in range(2)]
+            self.assertEqual([job.result(timeout=20) for job in jobs], [303, 303])
+        self.assertEqual(len(db.get_student_progress(self.a)), 1)
+
+    def test_lesson_rejects_stale_tabs_forgery_and_missing_lessons(self):
+        complete = self.first_lesson + "/complete"
+        self.assertEqual(self.app.test_client().post(complete).status_code, 401)
+        self.assertNotIn("Mark lesson complete", self.client.get(self.first_lesson).text)
+        self.select(self.a)
+        form = self.lesson_form(self.first_lesson)
+        self.assertEqual(self.client.post(complete, data={"selection": form["selection"]}).status_code, 400)
+        self.assertEqual(self.client.post("/lesson/grade1/math/math_quiz/complete", data=form).status_code, 404)
+        self.select(self.b)
+        self.assertEqual(self.client.post(complete, data=form).status_code, 409)
+        self.select(self.a)
+        self.assertEqual(self.client.post(complete, data=form).status_code, 409)
+        other = self.app.test_client()
+        self.register(other, email="another@example.com")
+        self.assertEqual(self.post(complete, other, selection=form["selection"]).status_code, 409)
+        self.assertFalse(db.get_student_progress(self.a))
+        self.assertFalse(db.get_student_progress(self.b))
+        self.assertFalse(db.get_student_progress(1))
+
+    def test_dashboard_uses_selected_student_and_first_unfinished_lesson(self):
+        self.select(self.a)
+        self.assertIn("Ready for your first lesson?", self.client.get("/dashboard").text)
+        db.record_completed_lesson(self.a, "grade1", "math", "addition_basics")
+        db.record_completed_lesson(self.a, "grade1", "math", "retired_lesson")
+        db.record_completed_lesson(self.a, "grade9", "civics", "1_1")
+        self.assertTrue(self.submit(self.quiz())["saved"])
+        page = self.client.get("/dashboard?role=student")
+        self.assertIn("no-store", page.headers["Cache-Control"])
+        self.assertIn("Robin’s dashboard", page.text)
+        self.assertIn("2 lessons completed", page.text)
+        self.assertIn("1 of 6 lessons completed", page.text)
+        self.assertIn("1 of 4 lessons completed", page.text)
+        self.assertIn("8 of 8 correct · 100%", page.text)
+        self.assertIn('class="resume-link" href="/lesson/grade9/civics/1_2"', page.text)
+        self.assertIn('href="/lesson/grade1/math/counting_review">Continue', page.text)
+        self.select(self.b)
+        page = self.client.get(f"/dashboard?role=student&student_id={self.a}")
+        self.assertIn("Aspen’s dashboard", page.text)
+        self.assertIn("Ready for your first lesson?", page.text)
+        self.assertNotIn("Robin", page.text)
+        self.assertNotIn("8 of 8 correct", page.text)
+        self.assertNotIn("✓ Completed", self.client.get("/course/grade1/math").text)
+        self.assertIn("Mark lesson complete", self.client.get(self.first_lesson).text)
+
+    def test_dashboard_complete_course_and_recent_retakes(self):
+        from content_loader import get_all_lessons_for_course
+        self.select(self.a)
+        lessons, _ = get_all_lessons_for_course("grade1", "math")
+        for item in lessons:
+            db.record_completed_lesson(self.a, "grade1", "math", item["id"])
+        for score in range(6):
+            db.record_quiz_score(self.a, "grade1", "math", "math_quiz", score, 10, score*10)
+        page = self.client.get("/dashboard")
+        self.assertIn("6 of 6 lessons completed", page.text)
+        self.assertIn("✓ All lessons completed", page.text)
+        self.assertIn("100%", page.text)
+        self.assertEqual(page.text.count('class="attempt-row"'), 5)
+        self.assertIn("6 quiz attempts", page.text)
+        self.assertNotIn("0 of 10 correct", page.text)
+        self.assertIn(f'href="/family/students/{self.a}/scores"', page.text)
+
+    def test_progress_outage_does_not_claim_success_or_hide_lessons(self):
+        self.select(self.a)
+        form = self.lesson_form(self.first_lesson)
+        with patch("db.get_db", side_effect=ConnectionError):
+            self.assertEqual(self.client.post(self.first_lesson + "/complete", data=form).status_code, 503)
+            for path in (self.first_lesson, "/dashboard", "/course/grade1/math"):
+                response = self.client.get(path)
+                self.assertEqual(response.status_code, 200)
+                self.assertIn("unavailable", response.text)
+                self.assertNotIn("Lesson completed", response.text)
+        self.assertFalse(db.get_student_progress(self.a))
+        self.assertEqual(self.client.post(self.first_lesson + "/complete", data=form).status_code, 303)

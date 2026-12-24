@@ -1,0 +1,25 @@
+<section class="learner-notice completion" id="lesson-progress" aria-label="Lesson progress">
+    {% if progress.student %}
+    <div>
+        <strong>{{ progress.student.display_name }}</strong>
+        <a href="/dashboard?role=student">Student dashboard</a>
+    </div>
+    {% if not completed %}
+    <form method="post" action="{{ url_for('complete_lesson', grade=grade, subject=subject, lesson_id=lesson.id) }}">
+        {{ completion_form.hidden_tag() }}
+        <input type="hidden" name="selection" value="{{ progress.student.selection_key }}">
+        <button class="btn btn-primary" type="submit">Mark lesson complete</button>
+    </form>
+    {% endif %}
+    <p role="status" class="completion-state">{% if completed %}✓ Lesson completed{% endif %}</p>
+    {% elif progress.unavailable %}
+    <p>Progress is unavailable. You can still study this lesson.</p>
+    {% elif session.get('parent_token') %}
+    <a href="/family">Select a student to save lesson progress</a>
+    {% else %}
+    <a href="/login">Parent sign in</a> to save lesson progress.
+    {% endif %}
+</section>
+{% if progress.student and not completed %}
+<script defer src="{{ url_for('static', filename='js/completion.js') }}"></script>
+{% endif %}

@@ -1,0 +1,67 @@
+<main class="container learning">
+    <div class="learning-intro">
+        <div>
+            {% set lessons_done = cards|sum(attribute='done_count') %}
+            {% set quizzes_taken = progress.quiz_courses.values()|sum %}
+            <p class="learning-counts">{{ lessons_done }} lesson{{ 's' if lessons_done != 1 }} completed · {{ quizzes_taken }} quiz attempt{{ 's' if quizzes_taken != 1 }}</p>
+            {% if resume %}
+            <h3>Continue learning</h3>
+            <a class="resume-link" href="/lesson/{{ resume.grade }}/{{ resume.subject }}/{{ resume.remaining.id }}">{{ resume.remaining.title }} →</a>
+            {% elif not progress.completed and not progress.quiz_courses %}
+            <h3>Ready for your first lesson?</h3>
+            <p>Choose a course below. Mark a lesson complete to see your progress here.</p>
+            {% else %}
+            <h3>Choose your next course</h3>
+            {% endif %}
+        </div>
+        <div class="profile-actions"><a href="#catalog">All courses</a><a href="/family">Switch student</a></div>
+    </div>
+    <div class="learning-layout">
+        <section aria-labelledby="course-progress">
+            <h3 id="course-progress">My courses</h3>
+            {% for card in cards %}
+            {% set label = grades[card.grade].name ~ ' · ' ~ subjects[card.subject].name %}
+            <article class="study-card">
+                <p class="account-label">{{ label }}</p>
+                <h4><a href="/course/{{ card.grade }}/{{ card.subject }}">{{ card.title }}</a></h4>
+                <div class="student-heading">
+                    <span>{{ card.done_count }} of {{ card.total }} lessons completed</span>
+                    <strong>{{ card.percent }}%</strong>
+                </div>
+                <progress aria-label="{{ label }} progress" value="{{ card.done_count }}" max="{{ card.total }}"></progress>
+                {% if card.remaining %}
+                <a href="/lesson/{{ card.grade }}/{{ card.subject }}/{{ card.remaining.id }}">{{ 'Continue' if card.done else 'Start' }} · {{ card.remaining.title }} →</a>
+                {% else %}
+                <strong class="active-label">✓ All lessons completed</strong>
+                {% if card.has_quiz %}<a href="/quiz/{{ card.grade }}/{{ card.subject }}">Take the quiz →</a>{% endif %}
+                {% endif %}
+                {% if card.done %}
+                <details>
+                    <summary>Completed lessons ({{ card.done_count }})</summary>
+                    <ul>
+                        {% for item in card.done %}
+                        <li><a href="/lesson/{{ card.grade }}/{{ card.subject }}/{{ item.id }}">{{ item.title }}</a></li>
+                        {% endfor %}
+                    </ul>
+                </details>
+                {% endif %}
+            </article>
+            {% endfor %}
+        </section>
+        <section aria-labelledby="recent-quizzes">
+            <h3 id="recent-quizzes">Recent quizzes</h3>
+            <div class="study-card">
+                {% for result in progress.attempts %}
+                <article class="attempt-row">
+                    <h4>{{ subjects[result.subject].name if result.subject in subjects else result.subject }}</h4>
+                    <p>{{ grades[result.grade].name if result.grade in grades else result.grade }}{% if result.completed_at %} · {{ result.completed_at.strftime('%b %d, %Y') }}{% endif %}</p>
+                    <strong>{{ result.score }} of {{ result.total }} correct · {{ result.percentage }}%</strong>
+                </article>
+                {% else %}
+                <p>No saved quizzes yet. Your latest results will appear here.</p>
+                {% endfor %}
+                {% if progress.attempts %}<a href="/family/students/{{ progress.student.id }}/scores">All quiz attempts →</a>{% endif %}
+            </div>
+        </section>
+    </div>
+</main>

@@ -9,7 +9,7 @@ December 24, 2026. Original Replit numbers are preserved. Phase 1 starts at #126
 - **Partly**: the behavior or a related test exists, but something is missing.
 - **Not covered**: still to do.
 
-Of 54 items, 9 are covered, 15 are partly covered and 30 are not covered. Coverage was judged by reading the code and tests; the checks noted as
+Of 54 items, 12 are covered, 14 are partly covered and 28 are not covered. Coverage was judged by reading the code and tests; the checks noted as
 "confirmed" were also run.
 
 ## Phase 1 — Family accounts and student progress
@@ -31,11 +31,11 @@ Of 54 items, 9 are covered, 15 are partly covered and 30 are not covered. Covera
 - **Sprint 2:** attribute attempts and retries to the selected student.
   Keep anonymous history separate and test switching profiles mid-quiz.
 
-### #130 Lesson completion (Not covered)
+### #130 Lesson completion (Covered)
 - **Sprint 3:** let a student mark a lesson complete on both lesson layouts.
   Show the saved state on return and prevent duplicate credit.
 
-### #131 Student dashboard (Not covered)
+### #131 Student dashboard (Covered)
 - **Sprint 3:** show completed lessons, progress by course and quiz attempts
   for the active student, including an empty state for new learners.
 
@@ -200,7 +200,7 @@ Most of these touch `templates/quiz.html` and `tests/quiz_retry.test.js`.
 ## Lesson progress and quiz history
 
 These are in `db.py` and `tests/test_quiz_persistence.py`. My family shows individual quiz history.
-Lesson progress is still planned.
+The student dashboard shows completed lessons, course progress and recent quiz attempts.
 
 ### #65 Catch lost scores when separate retakes arrive together (Partly)
 - **Purpose:** two different attempts are both kept.
@@ -215,10 +215,10 @@ Lesson progress is still planned.
   first; the second saves exactly once. Use bounded waits.
 - **Overlaps:** share concurrency setup with #65 and #86.
 
-### #86 Catch duplicate lesson credit from simultaneous saves (Partly)
+### #86 Catch duplicate lesson credit from simultaneous saves (Covered)
 - **Purpose:** one lesson counts once.
 - **Outcome:** two synchronized connections both succeed and leave one record.
-- **Now:** only a sequential retry is tested.
+- **Now:** the Sprint 3 account tests synchronize two lesson completion requests and verify one record.
 
 ### #87 Catch lesson retries that overwrite the original unit (Partly)
 - **Purpose:** a retry cannot erase details.

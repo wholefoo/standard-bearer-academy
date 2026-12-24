@@ -24,12 +24,27 @@
         <div class="breadcrumb">
             <a href="/">Home</a> <span>&rsaquo;</span> Dashboard
         </div>
+        {% if progress and progress.student %}
+        <h2>{{ progress.student.display_name }}’s dashboard</h2>
+        <p>{{ grades[progress.student.grade_level].name }} · Student dashboard</p>
+        {% else %}
         <h2>{{ roles[role].name }} Dashboard</h2>
         <p>{{ roles[role].description }}</p>
+        {% endif %}
     </div>
 </div>
 
-<section class="section" style="padding-top: 0;">
+{% if progress and progress.student %}
+    {% include '_student_dashboard.html' %}
+{% elif progress and progress.unavailable %}
+    <p class="container learner-notice">Student progress is unavailable. You can still browse courses below.</p>
+{% elif role == 'student' or (progress and session.get('parent_token')) %}
+    <p class="container learner-notice">
+        {% if session.get('parent_token') %}<a href="/family">Select a student</a>{% else %}<a href="/login">Parent sign in</a>{% endif %}
+        to see individual progress.
+    </p>
+{% endif %}
+<section id="catalog" class="section" style="padding-top: 0;">
     <div class="container">
         <div class="section-title" style="margin-bottom: 32px;">
             <h2>Browse by Grade Level</h2>

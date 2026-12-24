@@ -76,6 +76,7 @@
             {% endif %}
         </div>
 
+        {% include '_completion.html' %}
         <div style="display: flex; justify-content: space-between; align-items: center;">
             {% if prev_lesson %}
             <a href="/lesson/{{ grade }}/{{ subject }}/{{ prev_lesson.id }}" class="btn btn-outline" style="color: var(--primary); border-color: var(--primary);">&larr; Previous Lesson</a>

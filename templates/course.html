@@ -35,6 +35,15 @@
 
 <section class="section" style="padding-top: 16px;">
     <div class="container">
+        {% if progress.student %}
+        <section class="learner-notice">
+            <strong>{{ progress.student.display_name }} · {{ summary.done|length }} of {{ summary.total }} lessons completed · {{ summary.percent }}%</strong>
+            <progress aria-label="Course progress" value="{{ summary.done|length }}" max="{{ summary.total or 1 }}"></progress>
+            <a href="/dashboard?role=student">Student dashboard</a>
+        </section>
+        {% elif progress.unavailable %}
+        <p class="learner-notice">Progress is unavailable. You can still open any lesson.</p>
+        {% endif %}
         {% if lessons %}
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
             <h3 style="color: var(--primary);">Lesson Plans</h3>
@@ -65,7 +74,7 @@
                             {% endif %}
                         </span>
                     </div>
-                    <span class="btn btn-sm btn-outline" style="color: var(--primary); border-color: var(--primary); flex-shrink: 0;">View Lesson</span>
+                    <span class="btn btn-sm btn-outline" style="color: var(--primary); border-color: var(--primary); flex-shrink: 0;">{% if lesson.id in completed %}✓ Completed{% else %}View Lesson{% endif %}</span>
                 </a>
             </li>
             {% endfor %}
