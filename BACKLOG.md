@@ -10,14 +10,14 @@ so items can be cross-referenced.
 - **Partly**: the behavior or a related test exists, but something is missing.
 - **Not covered**: still to do.
 
-Of 46 items, 2 are covered, 15 are partly covered and 29 are not covered. Coverage was judged by reading the code and tests; the checks noted as
+Of 46 items, 5 are covered, 15 are partly covered and 26 are not covered. Coverage was judged by reading the code and tests; the checks noted as
 "confirmed" were also run.
 
-## Start here
+## Completed priorities
 
-1. **#74**: an unclear server reply can make an unsaved score look saved.
-2. **#102 and #103**: 17 quizzes have no introduction, and 64 quiz titles already
-   end in "Quiz", so pages show "Quiz Quiz".
+- **#74**: quiz results offer a retry until the server confirms the save.
+- **#102 and #103**: every quiz has an introduction and uses a consistent
+  display title on the page and in shared links.
 
 ## Quiz content
 
@@ -35,19 +35,19 @@ Of 46 items, 2 are covered, 15 are partly covered and 29 are not covered. Covera
 - **Now:** blank choices are checked. Prompts and duplicates are not. Current
   content has neither problem.
 
-### #102 Catch quizzes with missing titles or introductions (Not covered)
+### #102 Catch quizzes with missing titles or introductions (Covered)
 - **Purpose:** no empty quiz introduction screens.
 - **Outcome:** the content test requires a nonblank title and description and
   reports grade, subject and file.
-- **Now:** no such check. 17 quizzes lack a description (in grades 1, 5, 7, 8, 9
-  and 11), so the new test will fail until they are written.
+- **Now:** all 17 missing introductions are written. The content suite checks
+  both fields for each course quiz.
 
-### #103 Avoid repeating "Quiz" in page titles and shared links (Not covered)
+### #103 Avoid repeating "Quiz" in page titles and shared links (Covered)
 - **Purpose:** titles read cleanly on the page, in the browser tab and when shared.
 - **Outcome:** `templates/quiz.html` uses one display title that adds "Quiz" only
   when missing, for the heading, tab title, social tags and structured data.
   Tests cover titles with and without the suffix.
-- **Now:** "Quiz" is always appended.
+- **Now:** the template checks the final word before adding the suffix.
 
 ## Saving and submitting quizzes
 
@@ -81,11 +81,12 @@ Most of these touch `templates/quiz.html` and `tests/quiz_retry.test.js`.
 - **Now:** the code covers both, and a stalled body is tested only when headers
   arrive at once.
 
-### #74 Keep unconfirmed quiz saves from appearing successful (Not covered)
+### #74 Keep unconfirmed quiz saves from appearing successful (Covered)
 - **Purpose:** only a confirmed save looks like a save.
 - **Outcome:** first grading treats only `saved === true` as saved; missing or
   malformed values show the warning and retry button, with tests.
-- **Now:** only `saved === false` shows the warning.
+- **Now:** only boolean `true` hides the warning. Regression tests verify that
+  missing or malformed values allow a retry with the original attempt ID.
 
 ### #70 Catch incorrect feedback when grading returns questions out of order (Partly)
 - **Purpose:** feedback lands on the right question.

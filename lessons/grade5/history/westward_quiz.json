@@ -1,6 +1,7 @@
 {
     "id": "westward_quiz",
     "title": "Westward Expansion Quiz",
+    "description": "Follow Lewis and Clark across the Louisiana Purchase, then picture the journey families made on the Oregon Trail.",
     "questions": [
         {
             "id": 1,

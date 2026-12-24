@@ -1,6 +1,7 @@
 {
     "id": "heroes_quiz",
     "title": "American Heroes Quiz",
+    "description": "Meet George Washington and Harriet Tubman again. What do you remember about the brave things they did?",
     "questions": [
         {
             "id": 1,

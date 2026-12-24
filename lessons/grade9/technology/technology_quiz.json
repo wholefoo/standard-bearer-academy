@@ -1,6 +1,7 @@
 {
     "id": "technology_quiz",
     "title": "Computer Science Foundations — Order in God's Digital Creation: Unit Quiz",
+    "description": "Compare search algorithms, recall the steps in developing software, and consider how our choices shape the way we use technology.",
     "passing_score": 70,
     "questions": [
         {

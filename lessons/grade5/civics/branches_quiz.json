@@ -1,6 +1,7 @@
 {
     "id": "branches_quiz",
     "title": "The Three Branches of Government Quiz",
+    "description": "Who makes laws, who carries them out, and who decides what they mean? Match each job to a branch of government.",
     "questions": [
         {
             "id": 1,

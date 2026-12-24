@@ -1,6 +1,7 @@
 {
     "id": "community_quiz",
     "title": "My Community Quiz",
+    "description": "Why do we have rules? Think about how you can show love for your neighbors at home and in your community.",
     "questions": [
         {
             "id": 1,

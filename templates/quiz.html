@@ -1,21 +1,23 @@
 {% extends "base.html" %}
-{% block title %}{{ quiz_data.title }} Quiz - {{ grade_info.name }} {{ subject_info.name }} - Standard Bearer Academy{% endblock %}
-{% block meta_description %}<meta name="description" content="Take the {{ quiz_data.title }} quiz for {{ grade_info.name }} {{ subject_info.name }}. Test your knowledge with {{ questions|length }} questions from Standard Bearer Academy's Bible-based curriculum.">{% endblock %}
+{% set title = quiz_data.title|trim %}
+{% set display_title = title if title.lower().split()[-1] == 'quiz' else title ~ ' Quiz' %}
+{% block title %}{{ display_title }} - {{ grade_info.name }} {{ subject_info.name }} - Standard Bearer Academy{% endblock %}
+{% block meta_description %}<meta name="description" content="Take the {{ display_title }} for {{ grade_info.name }} {{ subject_info.name }}. Test your knowledge with {{ questions|length }} questions from Standard Bearer Academy's Bible-based curriculum.">{% endblock %}
 {% block og_meta %}
-<meta property="og:title" content="{{ quiz_data.title }} Quiz - Standard Bearer Academy">
+<meta property="og:title" content="{{ display_title }} - Standard Bearer Academy">
 <meta property="og:description" content="{{ grade_info.name }} {{ subject_info.name }} quiz with {{ questions|length }} questions. Test your knowledge!">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ canonical_url }}">
 {% endblock %}
 {% block twitter_meta %}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ quiz_data.title }} Quiz - Standard Bearer Academy">
+<meta name="twitter:title" content="{{ display_title }} - Standard Bearer Academy">
 <meta name="twitter:description" content="{{ grade_info.name }} {{ subject_info.name }} quiz with {{ questions|length }} questions.">
 <meta name="twitter:url" content="{{ canonical_url }}">
 {% endblock %}
 {% block structured_data %}
 {% set course_url = site_url ~ "/course/" ~ grade ~ "/" ~ subject %}
-{% set schema = {"@context":"https://schema.org","@type":"Quiz","@id":canonical_url ~ "#quiz","url":canonical_url,"name":quiz_data.title ~ " Quiz","about":grade_info.name ~ " " ~ subject_info.name,"educationalLevel":grade_info.name,"numberOfQuestions":questions|length,"isAccessibleForFree":true,"provider":{"@id":site_url ~ "/#organization"},"isPartOf":{"@type":"Course","url":course_url},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":site_url ~ "/"},{"@type":"ListItem","position":2,"name":grade_info.name,"item":site_url ~ "/grade/" ~ grade},{"@type":"ListItem","position":3,"name":subject_info.name,"item":course_url},{"@type":"ListItem","position":4,"name":"Quiz","item":canonical_url}]}} %}
+{% set schema = {"@context":"https://schema.org","@type":"Quiz","@id":canonical_url ~ "#quiz","url":canonical_url,"name":display_title,"about":grade_info.name ~ " " ~ subject_info.name,"educationalLevel":grade_info.name,"numberOfQuestions":questions|length,"isAccessibleForFree":true,"provider":{"@id":site_url ~ "/#organization"},"isPartOf":{"@type":"Course","url":course_url},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":site_url ~ "/"},{"@type":"ListItem","position":2,"name":grade_info.name,"item":site_url ~ "/grade/" ~ grade},{"@type":"ListItem","position":3,"name":subject_info.name,"item":course_url},{"@type":"ListItem","position":4,"name":"Quiz","item":canonical_url}]}} %}
 <script type="application/ld+json">{{ schema|tojson }}</script>
 {% endblock %}
 
@@ -28,7 +30,7 @@
             <span>&rsaquo;</span> <a href="/course/{{ grade }}/{{ subject }}">{{ grade_info.name }} {{ subject_info.name }}</a>
             <span>&rsaquo;</span> Quiz
         </div>
-        <h2>{{ subject_info.icon }} {{ quiz_data.title }} Quiz</h2>
+        <h2>{{ subject_info.icon }} {{ display_title }}</h2>
         <p>{{ grade_info.name }} {{ subject_info.name }} &mdash; Test your knowledge!</p>
     </div>
 </div>
@@ -36,7 +38,7 @@
 <section class="section" style="padding-top: 16px;">
     <div class="quiz-container container">
         <div class="quiz-header">
-            <h2>{{ quiz_data.title }}</h2>
+            <h2>{{ display_title }}</h2>
             <p>{{ quiz_data.description }}</p>
         </div>
 
@@ -335,7 +337,7 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
         const summary = document.getElementById('resultsBox');
         offerReview(data.results, summary);
         const warning = document.getElementById('saveWarning');
-        warning.hidden = data.saved !== false;
+        warning.hidden = data.saved === true;
         if (!warning.hidden) offerSaveRetry(submitAttempt, data, summary, warning);
         // Hidden elements referenced by aria-describedby can still be read aloud.
         summary.setAttribute('aria-describedby', warning.hidden

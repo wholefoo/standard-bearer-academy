@@ -1,7 +1,9 @@
 """Run with python -m unittest discover -s tests -p test_quiz_content.py -v."""
 import json
+import re
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 import content_loader
 from content_loader import get_available_courses, load_course, load_quiz
@@ -29,6 +31,40 @@ class QuizContentTest(unittest.TestCase):
         if unreferenced:
             self.fail("Quizzes not referenced by their course.json quiz_id "
                       "(check for drafts or omissions):\n" + "\n".join(unreferenced))
+
+    def test_quiz_titles_and_introductions(self):
+        for course in get_available_courses():
+            grade, subject = course["grade"], course["subject"]
+            quiz_id = load_course(grade, subject)["quiz_id"]
+            quiz = load_quiz(grade, subject, quiz_id)
+            path = f"{grade}/{subject}/{quiz_id}.json"
+            for field in ("title", "description"):
+                with self.subTest(path=path, field=field):
+                    value = quiz.get(field)
+                    self.assertTrue(isinstance(value, str) and value.strip(),
+                                    f"{path}: missing or blank {field}")
+
+    def test_rendered_quiz_titles(self):
+        with patch("db.init_db"):
+            from app import app
+
+        client = app.test_client()
+        quiz = load_quiz("grade1", "math", load_course("grade1", "math")["quiz_id"])
+        for title in ("Counting", "Counting Quiz", "  Counting Quiz  "):
+            with self.subTest(title=title), patch("app.load_quiz", return_value={**quiz, "title": title}):
+                response = client.get("/quiz/grade1/math")
+                self.assertEqual(response.status_code, 200)
+                html = response.get_data(as_text=True)
+                self.assertNotIn("quiz quiz", html.lower())
+                self.assertIn("<title>Counting Quiz - ", html)
+                self.assertIn('name="description" content="Take the Counting Quiz for ', html)
+                self.assertIn('property="og:title" content="Counting Quiz - ', html)
+                self.assertIn('name="twitter:title" content="Counting Quiz - ', html)
+                self.assertEqual(html.count("Counting Quiz</h2>"), 2)
+                schemas = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+                quizzes = [obj["name"] for obj in map(json.loads, schemas)
+                           if obj.get("@type") == "Quiz"]
+                self.assertEqual(quizzes, ["Counting Quiz"])
 
     def test_course_quiz_questions(self):
         courses = get_available_courses()

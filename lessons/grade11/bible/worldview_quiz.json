@@ -1,6 +1,7 @@
 {
     "id": "worldview_quiz",
     "title": "Worldview Studies — Biblical vs. Secular Thinking: Unit Quiz",
+    "description": "Compare biblical and secular answers to questions about reason and morality. Consider how C.S. Lewis challenges naturalism.",
     "questions": [
         {
             "id": 1,

@@ -1,6 +1,7 @@
 {
     "id": "life_skills_quiz",
     "title": "Financial Foundations — Biblical Stewardship of Money: Unit Quiz",
+    "description": "How would you handle a tempting purchase? Apply biblical principles of stewardship to budgeting, borrowing, and spending.",
     "passing_score": 70,
     "questions": [
         {

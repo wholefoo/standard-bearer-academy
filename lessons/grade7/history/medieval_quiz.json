@@ -1,6 +1,7 @@
 {
     "id": "medieval_quiz",
     "title": "The Medieval World — Unit Quiz",
+    "description": "Trace the changes in Europe from the fall of the Western Roman Empire through the Crusades to the Renaissance.",
     "questions": [
         {
             "id": 1,

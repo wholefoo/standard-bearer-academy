@@ -1,6 +1,7 @@
 {
     "id": "biology_quiz",
     "title": "Biology — The Design of Life: Unit Quiz",
+    "description": "From cells to body systems, review how living things function, how traits pass between generations, and how we care for creation.",
     "passing_score": 70,
     "questions": [
         {

@@ -1,6 +1,7 @@
 {
     "id": "geometry_quiz",
     "title": "Geometry — The Architecture of Creation: Unit Quiz",
+    "description": "Start with points, lines, and planes. Use the properties of triangles and circles to reason about shapes and angles.",
     "passing_score": 70,
     "questions": [
         {

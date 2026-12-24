@@ -1,6 +1,7 @@
 {
     "id": "math_quiz",
     "title": "Pre-Calculus — Mathematics and the Mind of God: Unit Quiz",
+    "description": "Identify functions, evaluate logarithms, and sum arithmetic series. Look for connections between mathematical sequences and patterns in nature.",
     "quiz_type": "unit",
     "passing_score": 70,
     "questions": [

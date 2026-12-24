@@ -1,6 +1,7 @@
 {
     "id": "physics_quiz",
     "title": "Physics — The Laws God Wrote: Unit Quiz",
+    "description": "Use the laws of motion and the properties of waves to explain familiar phenomena, from a moving object to light passing through a prism.",
     "quiz_type": "unit",
     "passing_score": 70,
     "questions": [

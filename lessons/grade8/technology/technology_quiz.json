@@ -1,6 +1,7 @@
 {
     "id": "technology_quiz",
     "title": "Introduction to Programming — Building with Logic and Order: Unit Quiz",
+    "description": "Think like a programmer. Decide how to break a problem into steps, put them in order, and choose a loop for repeated tasks.",
     "passing_score": 70,
     "questions": [
         {

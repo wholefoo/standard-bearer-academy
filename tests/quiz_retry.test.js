@@ -192,6 +192,25 @@ test('rapid submit clicks keep one request and lock controls until grading settl
     assert.equal(focused.length, 1);
 });
 
+for (const saved of [undefined, null, 0, 1, 'true', 'false', {}, []]) {
+    test('unconfirmed save offers retry for saved=' + JSON.stringify(saved), async () => {
+        // Response.json omits the property when its value is undefined.
+        const {nodes, button, requests} = quizPage(count =>
+            Response.json(count === 1 ? {...grade, saved} : grade));
+        await button.click();
+        assert.equal(nodes.scoreDisplay.textContent, '100%');
+        assert.equal(nodes.saveWarning.hidden, false);
+        assert.match(nodes.resultsBox['aria-describedby'], /saveWarning/);
+        assert.equal(nodes.retrySaveActions.hidden, false);
+        await nodes.retrySave.click();
+        assert.equal(requests.length, 2);
+        assert.deepEqual(requests[1], requests[0]);
+        assert.equal(nodes.saveWarning.hidden, true);
+        assert.equal(nodes.retrySaveActions.hidden, true);
+        assert.equal(nodes.saveStatus.textContent, 'Your score was saved.');
+    });
+}
+
 test('retry save keeps feedback and sends one original attempt until saving recovers', async () => {
     const recovered = Promise.withResolvers();
     const {nodes, button, focused, radios, requests} = quizPage(count => {

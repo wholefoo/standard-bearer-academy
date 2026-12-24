@@ -1,6 +1,7 @@
 {
     "id": "government_quiz",
     "title": "American Government — Unit Quiz",
+    "description": "Explore how the Constitution divides power among the branches of government and between the states and the federal government.",
     "questions": [
         {
             "id": 1,
