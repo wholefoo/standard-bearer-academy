@@ -236,6 +236,49 @@ class StudentIdUpgradeTest(IsolatedPostgresTest):
                     self.assertEqual(history(), before)
 
 
+class QuizScoreUpgradeTest(IsolatedPostgresTest):
+    def test_legacy_retakes_survive_upgrade_and_keyed_attempt(self):
+        with closing(db.get_db()) as conn, conn, conn.cursor() as cur:
+            cur.execute("""
+                CREATE TABLE quiz_scores (
+                    id SERIAL PRIMARY KEY,
+                    student_id INTEGER NOT NULL,
+                    grade VARCHAR(50) NOT NULL,
+                    subject VARCHAR(50) NOT NULL,
+                    unit VARCHAR(50),
+                    quiz_id VARCHAR(100) NOT NULL,
+                    score INTEGER NOT NULL,
+                    total INTEGER NOT NULL,
+                    percentage INTEGER NOT NULL,
+                    answers JSONB,
+                    completed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                );
+                INSERT INTO quiz_scores
+                    (student_id, grade, subject, unit, quiz_id, score, total,
+                     percentage, answers, completed_at)
+                VALUES
+                    (1, 'grade1', 'math', 'unit1', 'quiz1', 0, 2, 0,
+                     '{"1": 1, "2": 1}', '2020-01-01'),
+                    (1, 'grade1', 'math', 'unit1', 'quiz1', 1, 2, 50,
+                     '{"1": 0, "2": 1}', '2020-01-02');
+                SELECT * FROM quiz_scores ORDER BY completed_at DESC
+            """)
+            legacy = [dict(row, attempt_id=None, results=None) for row in cur.fetchall()]
+
+        with self.assertNoLogs(db.logger, level='WARNING'):
+            db.init_db()
+        self.assertEqual(db.get_quiz_history(1), legacy)
+
+        attempt = dict(student_id=1, grade='grade1', subject='math', unit='unit1',
+                       quiz_id='quiz1', score=2, total=2, percentage=100,
+                       answers={'1': 0, '2': 0}, attempt_id=str(uuid4()),
+                       results=[{'id': 1, 'correct': True}, {'id': 2, 'correct': True}])
+        db.record_quiz_score(**attempt)
+        newest, *older = db.get_quiz_history(1)
+        self.assertEqual(older, legacy)
+        self.assertEqual({key: newest[key] for key in attempt}, attempt)
+
+
 class QuizRetryTest(IsolatedPostgresTest):
     def test_shared_attempt_id_replays_each_students_own_result(self):
         db.init_db()
