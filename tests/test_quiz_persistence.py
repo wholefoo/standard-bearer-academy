@@ -102,6 +102,37 @@ class StartupRollbackTest(IsolatedPostgresTest):
             self.assertEqual(cur.fetchall(), [(1, 'default', 'Default Student', 'student')])
 
 
+def check_pages_during_outage():
+    case = unittest.TestCase()
+    with patch.object(db, 'get_db', side_effect=psycopg2.OperationalError('offline')):
+        with case.assertLogs(db.logger, level='WARNING') as logs:
+            from app import app
+        case.assertIn('WARNING:db:Database initialization skipped: offline', logs.output)
+
+        client = app.test_client()
+        home = client.get('/')
+        case.assertEqual(home.status_code, 200)
+        case.assertIn(b'href="/grade/grade1"', home.data)
+
+        lesson = client.get('/lesson/grade1/math/counting_review')
+        case.assertEqual(lesson.status_code, 200)
+        case.assertIn(b'God made a world full of things we can count!', lesson.data)
+
+
+class StartupOutageTest(unittest.TestCase):
+    def test_homepage_and_lesson_survive_database_outage(self):
+        # Spawn so earlier tests cannot mask initialization with a cached app.
+        worker = multiprocessing.get_context('spawn').Process(target=check_pages_during_outage)
+        worker.start()
+        try:
+            worker.join(timeout=20)
+            self.assertEqual(worker.exitcode, 0)
+        finally:
+            if worker.is_alive():
+                worker.kill()
+                worker.join()
+
+
 class StartupRecoveryTest(IsolatedPostgresTest):
     def test_retry_after_connection_failure(self):
         outage = psycopg2.OperationalError('temporary outage')
