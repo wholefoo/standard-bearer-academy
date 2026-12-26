@@ -9,6 +9,8 @@ logger = logging.getLogger(__name__)
 
 
 def get_db():
+    if os.getenv("ACADEMY_STATIC_BUILD") == "1":
+        raise RuntimeError("Database access is forbidden during static generation")
     database_url = os.environ.get("DATABASE_URL")
     if not database_url:
         pghost = os.environ.get("PGHOST")

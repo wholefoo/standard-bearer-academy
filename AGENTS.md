@@ -54,9 +54,8 @@ run on native Windows. Use WSL there.
 
 ## Publishing
 
-The live site, https://standardbeareracademy.com, is published from Replit.
-Pushing to GitHub does not update it. To release local changes, push them to
-GitHub, pull them into the Replit project, then publish there. Do not edit in both
-places at the same time.
-
-`.replit` holds the production run command. Keep it in the repository.
+Follow STATIC_RELEASE.md for the local static build and verification. The owner
+uses Claude Code for Hostinger administration. Keep server access, uploads, DNS,
+migration, publishing and registration changes outside the build workflow.
+The separate Replit deployment still exists. Keep its .replit configuration.
+A GitHub push does not deploy the static ZIP. Keep #148 and #149 open.

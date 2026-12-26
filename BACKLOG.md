@@ -1,7 +1,7 @@
 # Backlog
 
 Unfinished work carried over from Replit, checked against the code on
-December 24, 2026. Original Replit numbers are preserved. Phase 1 starts at #126.
+December 26, 2026. Original Replit numbers are preserved. Phase 1 starts at #126.
 
 **Coverage** says how much the current code already does:
 
@@ -9,8 +9,35 @@ December 24, 2026. Original Replit numbers are preserved. Phase 1 starts at #126
 - **Partly**: the behavior or a related test exists, but something is missing.
 - **Not covered**: still to do.
 
-Of 70 items, 28 are covered, 16 are partly covered and 26 are not covered. Coverage was judged by reading the code and tests; the checks noted as
+Of 76 items, 37 are covered, 15 are partly covered and 24 are not covered. Coverage was judged by reading the code and tests; the checks noted as
 "confirmed" were also run.
+
+## Phase 2D — Static curriculum releases
+
+### #150 Generate the public curriculum offline (Covered)
+- Render the public pages from shared Flask templates and lesson JSON without
+  PostgreSQL, credentials, a running app or a crawl of the live site.
+
+### #151 Offer browser-only practice quizzes (Covered)
+- Grade locally with explanations and missed-question navigation. Leave out
+  score writes, retry requests and account controls. Answer keys are public.
+
+### #152 Separate static privacy and account behavior (Covered)
+- Include the static notice. Exclude analytics, enrollment, profile navigation,
+  saved completion and API calls. Owner review under #148 and #149 stays open.
+
+### #153 Validate the entire catalog (Covered)
+- Check curriculum references, quiz keys, links, reachability, structured data,
+  canonicals, sitemap coverage and allowed resources. Fail on invalid input.
+
+### #154 Package and verify releases (Covered)
+- Build a versioned ZIP and separate SHA-256 manifest. Verify against a fresh
+  render and reject missing, duplicate, unexpected or changed files.
+
+### #155 Test and document the handoff (Covered)
+- Run negative validation tests and Firefox practice against a local ZIP.
+  Document the static file layout, verification and rollback in STATIC_RELEASE.md.
+  Server administration remains with the owner and Claude Code.
 
 ## Phase 2C — Privacy safeguards and production readiness
 
@@ -387,25 +414,25 @@ The student dashboard shows completed lessons, course progress and recent quiz a
 
 ## Catalog pages and search descriptions
 
-Tests here belong in `tests/test_lesson_links.py`.
+See `tests/test_lesson_links.py` for navigation and `tests/test_static_site.py` for catalog counts.
 
-### #94 Catch outdated grade counts when the catalog changes (Partly)
+### #94 Catch outdated grade counts when the catalog changes (Covered)
 - **Purpose:** the homepage FAQ matches the real grade list.
 - **Outcome:** render `/` with the normal and a shortened `GRADE_LEVELS` and check
   both the structured and visible FAQ.
-- **Now:** both counts are derived from the grade list; no test.
+- **Now:** The FAQ test exercises both grade lists.
 
-### #95 Keep course totals accurate in shared homepage previews (Not covered)
+### #95 Keep course totals accurate in shared homepage previews (Covered)
 - **Purpose:** shared links show the right course count.
 - **Outcome:** `templates/index.html` descriptions use
   `curriculum_stats.course_count`, checked with a changed count.
-- **Now:** 115 is fixed in three descriptions, and also in one visible FAQ answer.
+- **Now:** Preview and FAQ tests use a smaller catalog.
 
-### #101 Keep dashboard previews accurate as the catalog changes (Not covered)
+### #101 Keep dashboard previews accurate as the catalog changes (Covered)
 - **Purpose:** dashboard search and social text stays true.
 - **Outcome:** course, subject and grade counts come from the data, checked for
   each role.
-- **Now:** fixed numbers in `templates/dashboard.html`.
+- **Now:** Every dashboard role is checked against a smaller catalog.
 - **Overlaps:** do with #95.
 
 ### #96 Catch dashboards showing the wrong role's instructions (Not covered)

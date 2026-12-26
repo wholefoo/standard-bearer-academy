@@ -1,6 +1,8 @@
 # Standard Bearer Academy
 
-A comprehensive K-12 Homeschool Learning Management System (LMS) built with Python/Flask, featuring **115 courses** and **905+ lessons and quizzes** across **10 subjects**, all rooted in a conservative, Judeo-Evangelical Christian, Creation-based (Young Earth/Biblical) worldview.
+A comprehensive K-12 Homeschool Learning Management System (LMS) built with Python/Flask, featuring **115 courses** and **675 lessons and 115 course quizzes** across **10 subjects**, all rooted in a conservative, Judeo-Evangelical Christian, Creation-based (Young Earth/Biblical) worldview.
+
+For the static curriculum ZIP, see [Build and verify a static release](STATIC_RELEASE.md). The instructions below also cover the separate Flask application.
 
 > *"Train up a child in the way he should go; even when he is old he will not depart from it."* — Proverbs 22:6
 
@@ -26,7 +28,7 @@ The platform is currently in **public beta** — the entire curriculum is freely
 ## Features
 
 - **115 courses** spanning PreK through 12th Grade across 10 subjects
-- **905+ JSON-based lesson and quiz files** with automatic course discovery
+- **905 JSON files for courses, lessons and quizzes** with automatic course discovery
 - **Interactive quizzes** with instant scoring, detailed explanations, and unlimited retakes
 - **Student profiles** with separate PostgreSQL quiz histories
 - **Responsive design** that works on desktop, laptop, tablet, and mobile
@@ -255,7 +257,7 @@ python -m unittest discover -s tests/browser -v
 
 The browser test starts its own temporary Flask server and blocks score submissions.
 
-### Before publishing
+### Replit application smoke test
 
 Run the Gunicorn smoke test separately from the syntax-only `npm run build`:
 

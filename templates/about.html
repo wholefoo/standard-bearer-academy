@@ -83,7 +83,7 @@
 
             <div class="prose-section">
                 <h2>The Curriculum</h2>
-                <p>Standard Bearer Academy currently offers <strong>115 courses</strong> across <strong>10 subjects</strong>, spanning all 15 grade levels from Pre-Kindergarten through 12th Grade. Each course includes detailed lessons, hands-on activities (for elementary grades), reflection questions (for middle and high school), scripture connections, and a comprehensive quiz.</p>
+                <p>Standard Bearer Academy currently offers <strong>{{ available_courses|length }} courses</strong> across <strong>{{ subjects|length }} subjects</strong>, spanning all {{ grades|length }} grade levels from Pre-Kindergarten through 12th Grade. Each course includes detailed lessons, hands-on activities (for elementary grades), reflection questions (for middle and high school), scripture connections, and a comprehensive quiz.</p>
                 <p>Our subjects include:</p>
                 <ul class="prose-list">
                     <li><strong>Science (PreK–12):</strong> Creation-based, Young Earth Creationist perspective</li>

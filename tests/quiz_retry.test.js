@@ -7,6 +7,8 @@ const crypto = require('node:crypto');
 
 const html = fs.readFileSync(`${__dirname}/../templates/quiz.html`, 'utf8');
 const script = html.split('<script>')[1].split('</script>')[0]
+    // The Flask quiz uses the default contents of the template blocks.
+    .replace(/{% (?:block \w+|endblock) %}/g, '')
     .replace('{{ questions|length }}', '2');
 const grade = {
     total: 2, score: 2, percentage: 100, saved: true,

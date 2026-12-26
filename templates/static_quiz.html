@@ -1,0 +1,39 @@
+{% extends "quiz.html" %}
+{% block quiz_notice %}
+    Practice quiz · Your browser grades your answers. Scores are not saved.
+{% endblock %}
+{% block save_controls %}
+    <p>Write down your score before leaving this page.</p>
+{% endblock %}
+{% block attempt_state %}{% endblock %}
+{% block retry_handlers %}{% endblock %}
+{% block attempt_key %}{% endblock %}
+{% block grade_attempt %}
+const quizAnswers = new Map([
+{% for q in questions %}
+    [{{ q.id|string|tojson }}, [{{ q.correct|tojson }}, {{ (q.explanation or '')|tojson }}]]{{ "," if not loop.last }}
+{% endfor %}
+]);
+
+async function gradePractice(answers) {
+    const results = questionCards.map(card => {
+        const id = card.dataset.questionId;
+        const [correctAnswer, explanation] = quizAnswers.get(id);
+        return { id, correct: answers[id] === correctAnswer,
+                 correct_answer: correctAnswer, user_answer: answers[id], explanation };
+    });
+    const score = results.filter(result => result.correct).length;
+    const total = results.length;
+    // Match Python round() on half ties, including 1/8 and 3/8.
+    const percent = score / total * 100;
+    const lower = Math.floor(percent);
+    const percentage = percent - lower === 0.5 ? lower + lower % 2 : Math.round(percent);
+    return { results, score, total, percentage };
+}
+{% endblock %}
+{% block submit_attempt %}
+    const submitAttempt = () => gradePractice(answers);
+{% endblock %}
+{% block save_result %}
+        summary.setAttribute('aria-describedby', 'scoreDisplay scoreFraction');
+{% endblock %}

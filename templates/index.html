@@ -1,16 +1,16 @@
 {% extends "base.html" %}
 {% block title %}Standard Bearer Academy - K-12 Homeschool Learning Management System{% endblock %}
-{% block meta_description %}<meta name="description" content="Standard Bearer Academy is a free, comprehensive K-12 homeschool LMS offering 115 courses across 10 subjects including Science, Math, History, Bible, and more — all from a conservative, Judeo-Evangelical Christian, Creation-based worldview.">{% endblock %}
+{% block meta_description %}<meta name="description" content="Standard Bearer Academy is a free, comprehensive K-12 homeschool LMS offering {{ curriculum_stats.course_count }} courses across {{ subjects|length }} subjects including Science, Math, History, Bible, and more — all from a conservative, Judeo-Evangelical Christian, Creation-based worldview.">{% endblock %}
 {% block og_meta %}
 <meta property="og:title" content="Standard Bearer Academy - K-12 Christian Homeschool Curriculum">
-<meta property="og:description" content="Free K-12 homeschool LMS with 115 courses across 10 subjects. Creation-based science, providential history, and Scripture-rooted education for every grade.">
+<meta property="og:description" content="Free K-12 homeschool LMS with {{ curriculum_stats.course_count }} courses across {{ subjects|length }} subjects. Creation-based science, providential history, and Scripture-rooted education for every grade.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{{ canonical_url }}">
 {% endblock %}
 {% block twitter_meta %}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Standard Bearer Academy - K-12 Christian Homeschool Curriculum">
-<meta name="twitter:description" content="Free K-12 homeschool LMS with 115 courses across 10 subjects. Creation-based science, providential history, and Scripture-rooted education.">
+<meta name="twitter:description" content="Free K-12 homeschool LMS with {{ curriculum_stats.course_count }} courses across {{ subjects|length }} subjects. Creation-based science, providential history, and Scripture-rooted education.">
 {% endblock %}
 {% block structured_data %}
 {% set organization_schema = {
@@ -45,7 +45,7 @@
       "name": "What is Standard Bearer Academy?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Standard Bearer Academy is a comprehensive K-12 homeschool learning management system (LMS) that provides curriculum from Pre-K through 12th grade. Every course is built on a conservative, Judeo-Evangelical Christian, and Creation-based (Young Earth/Biblical) worldview. The platform currently offers {{ curriculum_stats.course_count }} courses across 10 subjects, with {{ curriculum_stats.lesson_count }} lessons for homeschooling families."
+        "text": "Standard Bearer Academy is a comprehensive K-12 homeschool learning management system (LMS) that provides curriculum from Pre-K through 12th grade. Every course is built on a conservative, Judeo-Evangelical Christian, and Creation-based (Young Earth/Biblical) worldview. The platform currently offers {{ curriculum_stats.course_count }} courses across {{ subjects|length }} subjects, with {{ curriculum_stats.lesson_count }} lessons for homeschooling families."
       }
     },
     {
@@ -53,7 +53,7 @@
       "name": "Who is Standard Bearer Academy for?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Our platform is designed for Christian homeschooling families who want a rigorous, Bible-centered education for their children. It serves Parent/Teacher and Student roles. Whether you're homeschooling one child or several across different grade levels, Standard Bearer Academy provides structured, faith-based curriculum for every stage of learning."
+        "text": "Our platform is designed for Christian homeschooling families who want a rigorous, Bible-centered education for their children. Parents and teachers can plan lessons, and students can read the material and take practice quizzes. Whether you're homeschooling one child or several across different grade levels, Standard Bearer Academy provides structured, faith-based curriculum for every stage of learning."
       }
     },
     {
@@ -61,7 +61,7 @@
       "name": "What subjects are offered?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Standard Bearer Academy offers 10 subjects: Science, Mathematics, Reading/Language Arts, History & Social Studies, Bible & Scripture, and Civics & Government (all grades PreK-12), plus Art & Science Projects (PreK-8th), Technology (grades 6-12), Creative Writing (grades 6-12), and Life Skills (grades 6-12)."
+        "text": "Standard Bearer Academy offers {{ subjects|length }} subjects: Science, Mathematics, Reading/Language Arts, History & Social Studies, Bible & Scripture, and Civics & Government (all grades PreK-12), plus Art & Science Projects (PreK-8th), Technology (grades 6-12), Creative Writing (grades 6-12), and Life Skills (grades 6-12)."
       }
     },
     {
@@ -141,7 +141,7 @@
       "name": "How do quizzes work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Each course includes an interactive multiple-choice quiz covering material from all lessons. PreK and Kindergarten quizzes have 6 questions, elementary grades have 8 questions, and middle/high school quizzes have 8-10 questions. After submitting, students immediately see their score with detailed explanations for each answer. Select a student in My family before opening the quiz to save an individual score."
+        "text": "Each course includes an interactive multiple-choice quiz covering material from all lessons. PreK and Kindergarten quizzes have 6 questions, elementary grades have 8 questions, and middle/high school quizzes have 8-10 questions. After submitting, students immediately see their score with detailed explanations for each answer. {% if static_export %}Quizzes are graded in your browser. Scores are not saved.{% else %}Select a student in My family before opening the quiz to save an individual score.{% endif %}"
       }
     },
     {
@@ -181,7 +181,7 @@
       "name": "Does the platform track student progress?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Parents can add students by nickname and grade in My family. Select a student, then use Mark lesson complete at the end of each lesson. The student dashboard shows completed lessons, course progress and recent quiz scores. Parents can open Family reports in My family to review and print progress by date."
+        "text": "{% if static_export %}No. Families can keep their own record of finished lessons and quiz scores. This website does not save progress.{% else %}Parents can add students by nickname and grade in My family. Select a student, then use Mark lesson complete at the end of each lesson. The student dashboard shows completed lessons, course progress and recent quiz scores. Parents can open Family reports in My family to review and print progress by date.{% endif %}"
       }
     },
     {
@@ -347,7 +347,7 @@
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>Standard Bearer Academy is a comprehensive K-12 homeschool learning management system (LMS) that provides a complete curriculum from Pre-K through 12th grade. Every course is built on a conservative, Judeo-Evangelical Christian, and Creation-based (Young Earth/Biblical) worldview. Our platform currently offers {{ curriculum_stats.course_count }} courses across 10 subjects, with {{ curriculum_stats.lesson_count }} lessons designed for homeschooling families.</p>
+                        <p>Standard Bearer Academy is a comprehensive K-12 homeschool learning management system (LMS) that provides a complete curriculum from Pre-K through 12th grade. Every course is built on a conservative, Judeo-Evangelical Christian, and Creation-based (Young Earth/Biblical) worldview. Our platform currently offers {{ curriculum_stats.course_count }} courses across {{ subjects|length }} subjects, with {{ curriculum_stats.lesson_count }} lessons designed for homeschooling families.</p>
                     </div>
                 </div>
 
@@ -357,7 +357,7 @@
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>Our platform is designed for Christian homeschooling families who want a rigorous, Bible-centered education for their children. It serves two primary roles: <strong>Parent/Teacher</strong> (who can assign lessons, grade essays, view student progress, and set rewards) and <strong>Student</strong> (who can work through lessons, take quizzes, and track their own progress). Whether you're homeschooling one child or several across different grade levels, Standard Bearer Academy provides structured, faith-based curriculum for every stage of learning.</p>
+                        <p>Our platform is designed for Christian homeschooling families who want a rigorous, Bible-centered education for their children. Parents and teachers can plan lessons, and students can read the material and take practice quizzes. Whether you're homeschooling one child or several across different grade levels, Standard Bearer Academy provides structured, faith-based curriculum for every stage of learning.</p>
                     </div>
                 </div>
 
@@ -408,7 +408,7 @@
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>Standard Bearer Academy offers 10 subjects:</p>
+                        <p>Standard Bearer Academy offers {{ subjects|length }} subjects:</p>
                         <ul>
                             <li><strong>Core Subjects (all grades PreK-12):</strong> Science, Mathematics, Reading/Language Arts, History &amp; Social Studies, Bible &amp; Scripture, and Civics &amp; Government.</li>
                             <li><strong>Art &amp; Science Projects (PreK-8th grade):</strong> Hands-on STEAM projects, experiments, and creative activities that explore God's creation through art and science.</li>
@@ -425,7 +425,7 @@
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>The platform currently offers <strong>115 courses</strong> containing over <strong>900 individual lessons and quizzes</strong>. Each course typically includes 6 detailed lessons and a comprehensive quiz. The curriculum spans {{ grades|length }} grade levels (PreK through 12th grade) and covers every subject at every applicable grade level.</p>
+                        <p>The platform currently offers <strong>{{ curriculum_stats.course_count }} courses</strong> containing <strong>{{ curriculum_stats.lesson_count }} lessons and {{ curriculum_stats.quiz_count }} quizzes</strong>. Each course typically includes 6 detailed lessons and a comprehensive quiz. The curriculum spans {{ grades|length }} grade levels (PreK through 12th grade) and covers every subject at every applicable grade level.</p>
                     </div>
                 </div>
 
@@ -532,7 +532,7 @@
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>Each course includes an interactive multiple-choice quiz that covers material from all lessons in the course. PreK and Kindergarten quizzes have 6 questions, elementary grades (1st-5th) have 8 questions, and middle/high school quizzes have 8-10 questions. After submitting the quiz, students immediately see their score along with detailed explanations for each question — showing both why the correct answer is right and reinforcing the Biblical perspective. Select a student in My family before opening the quiz to save an individual score.</p>
+                        <p>Each course includes an interactive multiple-choice quiz that covers material from all lessons in the course. PreK and Kindergarten quizzes have 6 questions, elementary grades (1st-5th) have 8 questions, and middle/high school quizzes have 8-10 questions. After submitting the quiz, students immediately see their score along with detailed explanations for each question — showing both why the correct answer is right and reinforcing the Biblical perspective. {% if static_export %}Quizzes are graded in your browser. Scores are not saved.{% else %}Select a student in My family before opening the quiz to save an individual score.{% endif %}</p>
                     </div>
                 </div>
 
@@ -586,7 +586,7 @@
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>Parents can add students by nickname and grade in My family. Select a student, then use Mark lesson complete at the end of each lesson. The student dashboard shows completed lessons, course progress and recent quiz scores. Parents can open Family reports in My family to review and print progress by date.</p>
+                        <p>{% if static_export %}No. Families can keep their own record of finished lessons and quiz scores. This website does not save progress.{% else %}Parents can add students by nickname and grade in My family. Select a student, then use Mark lesson complete at the end of each lesson. The student dashboard shows completed lessons, course progress and recent quiz scores. Parents can open Family reports in My family to review and print progress by date.{% endif %}</p>
                     </div>
                 </div>
 

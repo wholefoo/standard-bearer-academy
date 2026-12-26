@@ -1,4 +1,4 @@
-from flask import Flask, session, render_template, request, jsonify, redirect, url_for, Response, make_response, abort
+from flask import Flask, g, session, render_template, request, jsonify, redirect, url_for, Response, make_response, abort
 import os
 import privacy as safeguards
 import retention
@@ -61,7 +61,7 @@ def privacy_headers(response):
 
 
 # Release workers use a runtime role. Migrate with the deployment role first.
-if os.getenv("ACADEMY_ACCESS") != "public":
+if os.getenv("ACADEMY_ACCESS") != "public" and os.getenv("ACADEMY_STATIC_BUILD") != "1":
     init_db()
 
 GRADE_LEVELS = {
@@ -113,6 +113,7 @@ def get_subject_info(subject):
 def inject_seo_helpers():
     base_url = request.url_root.rstrip("/")
     return {
+        "static_export": g.get("static_export", False),
         "canonical_url": request.base_url,
         "site_url": base_url,
         "social_image_url": f"{base_url}{url_for('static', filename='images/social-share.png')}",
@@ -288,7 +289,7 @@ def quiz(grade, subject):
         except (ConnectionError, psycopg2.Error):
             app.logger.warning("Student selection unavailable. Serving a practice quiz.")
     response = make_response(render_template(
-        "quiz.html", questions=quiz_data["questions"], quiz_data=quiz_data,
+        "static_quiz.html" if g.get("static_export") else "quiz.html", questions=quiz_data["questions"], quiz_data=quiz_data,
         grade=grade, subject=subject, grade_info=grade_info, subject_info=subject_info,
         learner=learner, selection=learner["selection_key"] if learner else
         ("practice" if token else "guest")))
@@ -391,12 +392,13 @@ def submit_quiz():
 
 @app.route("/about")
 def about():
-    return render_template("about.html")
+    return render_template("about.html", grades=GRADE_LEVELS, subjects=SUBJECTS,
+                           available_courses=get_available_courses())
 
 
 @app.route("/privacy")
 def privacy():
-    return render_template("privacy.html")
+    return render_template("static_privacy.html" if g.get("static_export") else "privacy.html")
 
 
 @app.route("/terms")
@@ -409,7 +411,7 @@ def robots_txt():
     base_url = request.url_root.rstrip("/")
     content = f"""User-agent: *
 Allow: /
-Disallow: /api/
+{"" if g.get("static_export") else "Disallow: /api/"}
 
 User-agent: GPTBot
 Allow: /
@@ -458,7 +460,7 @@ Sitemap: {base_url}/sitemap.xml
 @app.route("/sitemap.xml")
 def sitemap_xml():
     base_url = request.url_root.rstrip("/")
-    today = datetime.now().strftime("%Y-%m-%d")
+    today = g.get("release_date") or datetime.now().strftime("%Y-%m-%d")
     available_courses = get_available_courses()
 
     pages = []
@@ -501,6 +503,10 @@ def sitemap_xml():
 
 @app.route("/llms.txt")
 def llms_txt():
+    technology = ("- Static pages, no account needed\n- Quizzes are graded in the browser without saving scores"
+                  if g.get("static_export") else """- Built with Python/Flask
+- PostgreSQL database for progress tracking
+- JSON-based curriculum content""")
     available_courses = get_available_courses()
     stats = get_curriculum_stats(available_courses)
     content = f"""# Standard Bearer Academy
@@ -525,7 +531,7 @@ Standard Bearer Academy is a comprehensive K-12 homeschool learning management s
 - Life Skills (6-12): Financial literacy, home economics, career prep, independent living, Biblical stewardship
 
 ## Grade Levels
-PreK, Kindergarten, 1st Grade through 12th Grade (15 levels total)
+PreK, Kindergarten, 1st Grade through 12th Grade ({len(GRADE_LEVELS)} levels total)
 
 ## Curriculum Stats
 - {stats['course_count']} courses
@@ -547,9 +553,7 @@ All content strictly adheres to:
 - Biblical basis for ethics, government, and education
 
 ## Technology
-- Built with Python/Flask
-- PostgreSQL database for progress tracking
-- JSON-based curriculum content
+{technology}
 - Responsive web design
 
 ## Key Pages

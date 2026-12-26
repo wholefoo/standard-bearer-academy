@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2210%22 fill=%22%23183050%22/><path d=%22M29 10h6v14h13v6H35v24h-6V30H16v-6h13z%22 fill=%22white%22/></svg>">
     <title>{% block title %}Standard Bearer Academy - K-12 Homeschool Learning Management System{% endblock %}</title>
-    {% block meta_description %}<meta name="description" content="Standard Bearer Academy offers a comprehensive K-12 homeschool curriculum with 115 courses across 10 subjects, all from a conservative, Judeo-Evangelical Christian, Creation-based worldview.">{% endblock %}
+    {% block meta_description %}<meta name="description" content="Standard Bearer Academy offers a comprehensive K-12 homeschool curriculum covering core and elective subjects, all from a conservative, Judeo-Evangelical Christian, Creation-based worldview.">{% endblock %}
     {% block canonical %}<link rel="canonical" href="{{ canonical_url }}">{% endblock %}
     <meta name="author" content="Mike Mallek">
     {% if request.blueprint == 'accounts' %}
@@ -17,7 +17,7 @@
     <meta property="og:locale" content="en_US">
     {% block og_meta %}
     <meta property="og:title" content="Standard Bearer Academy - K-12 Homeschool LMS">
-    <meta property="og:description" content="A comprehensive K-12 homeschool curriculum with 115 courses across 10 subjects, rooted in Scripture and a Creation-based worldview.">
+    <meta property="og:description" content="A comprehensive K-12 homeschool curriculum covering core and elective subjects, rooted in Scripture and a Creation-based worldview.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ canonical_url }}">
     {% endblock %}
@@ -28,7 +28,7 @@
     {% block twitter_meta %}
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Standard Bearer Academy - K-12 Homeschool LMS">
-    <meta name="twitter:description" content="A comprehensive K-12 homeschool curriculum with 115 courses across 10 subjects, rooted in Scripture and a Creation-based worldview.">
+    <meta name="twitter:description" content="A comprehensive K-12 homeschool curriculum covering core and elective subjects, rooted in Scripture and a Creation-based worldview.">
     <meta name="twitter:url" content="{{ canonical_url }}">
     {% endblock %}
     <meta name="twitter:image" content="{{ social_image_url }}">
@@ -50,7 +50,7 @@
                 <a href="/dashboard">Dashboard</a>
                 {% if session.get('parent_token') %}
                 <a href="/family">My family</a>
-                {% else %}
+                {% elif not static_export %}
                 <a href="/login">Parent sign in</a>
                 {% endif %}
             </nav>

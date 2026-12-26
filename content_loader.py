@@ -12,7 +12,7 @@ def load_course(grade, subject):
     course_path = os.path.join(LESSONS_DIR, grade, subject, "course.json")
     if not os.path.exists(course_path):
         return None
-    with open(course_path, "r") as f:
+    with open(course_path, "r", encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -20,7 +20,7 @@ def load_lesson(grade, subject, lesson_id):
     lesson_path = os.path.join(LESSONS_DIR, grade, subject, f"{lesson_id}.json")
     if not os.path.exists(lesson_path):
         return None
-    with open(lesson_path, "r") as f:
+    with open(lesson_path, "r", encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -28,7 +28,7 @@ def load_quiz(grade, subject, quiz_id):
     quiz_path = os.path.join(LESSONS_DIR, grade, subject, f"{quiz_id}.json")
     if not os.path.exists(quiz_path):
         return None
-    with open(quiz_path, "r") as f:
+    with open(quiz_path, "r", encoding="utf-8") as f:
         return json.load(f)
 
 

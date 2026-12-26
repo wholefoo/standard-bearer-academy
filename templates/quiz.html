@@ -43,6 +43,7 @@
         </div>
 
         <div class="learner-notice">
+{% block quiz_notice %}
             {% if learner %}
                 Scores for this quiz will go to <strong>{{ learner.display_name }}</strong>.
                 <a href="/family">Switch student before starting</a>
@@ -52,6 +53,7 @@
             {% else %}
                 Guest practice · Scores won’t be saved. <a href="/login">Parent sign in</a> for individual scores.
             {% endif %}
+{% endblock %}
         </div>
         <form id="quizForm">
             {% for q in questions %}
@@ -92,6 +94,7 @@
         <div class="results-box" id="resultsBox" role="region" aria-label="Quiz results" tabindex="-1">
             <div class="score" id="scoreDisplay"></div>
             <div class="score-label" id="scoreFraction"></div>
+{% block save_controls %}
             <p class="save-warning" id="saveWarning" role="alert" hidden>
                 <strong>Your score was not saved.</strong> Write it down before leaving this page.
             </p>
@@ -99,6 +102,7 @@
             <div id="retrySaveActions" hidden>
                 <button type="button" class="btn btn-primary" id="retrySave">Retry save</button>
             </div>
+{% endblock %}
             <div class="message" id="scoreMessage"></div>
             <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;">
                 <span id="reviewAction" hidden><button type="button" class="btn btn-primary" id="reviewMissed">Review missed questions</button></span>
@@ -115,10 +119,12 @@
 const quizForm = document.getElementById('quizForm');
 const questionCards = Array.from(quizForm.querySelectorAll('.question-card'));
 const cardsById = new Map(questionCards.map(card => [card.dataset.questionId, card]));
+{% block attempt_state %}
 // A fresh page (Try Again) starts over, even for identical answers.
 const attempts = new Map();
 const gradingTimeoutMs = 15000;
 
+{% endblock %}
 const gapNavigation = document.getElementById('gapNavigation');
 
 function showRemaining(missing, target) {
@@ -164,6 +170,7 @@ quizForm.addEventListener('change', function(event) {
     updateGaps(event.target.closest('.question-card'), false);
 });
 
+{% block grade_attempt %}
 function requestGrade(body, answers, totalQuestions) {
     const controller = new AbortController();
     const grading = fetch('/api/quiz/submit', {
@@ -216,6 +223,7 @@ function requestGrade(body, answers, totalQuestions) {
     });
 }
 
+{% endblock %}
 function offerReview(results, summary) {
     const missedIds = new Set(results.filter(r => !r.correct).map(r => String(r.id)));
     const missed = questionCards.filter(card => missedIds.has(card.dataset.questionId));
@@ -250,6 +258,7 @@ function offerReview(results, summary) {
     });
 }
 
+{% block retry_handlers %}
 function explainUnlinkedScore(reason, summary) {
     if (reason !== 'practice' && reason !== 'selection_changed') return false;
     document.getElementById('retrySaveActions').hidden = true;
@@ -287,6 +296,7 @@ function offerSaveRetry(submitAttempt, original, summary, warning) {
     });
 }
 
+{% endblock %}
 document.getElementById('submitQuiz').addEventListener('click', function() {
     if (this.disabled) return;
 
@@ -304,14 +314,17 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
     }
 
     gapNavigation.hidden = true;
+{% block attempt_key %}
     const answerKey = JSON.stringify(answers);
     if (!attempts.has(answerKey)) attempts.set(answerKey, crypto.randomUUID());
+{% endblock %}
     const choices = quizForm.querySelectorAll('input[type="radio"]');
     for (const choice of choices) choice.disabled = true;
     this.disabled = true;
     this.textContent = 'Submitting…';
     const submissionError = document.getElementById('submissionError');
     submissionError.hidden = true;
+{% block submit_attempt %}
     const body = JSON.stringify({
         attempt_id: attempts.get(answerKey),
         selection: '{{ selection }}',
@@ -321,6 +334,7 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
         quiz_id: '{{ quiz_data.id }}'
     });
     const submitAttempt = () => requestGrade(body, answers, totalQuestions);
+{% endblock %}
     return submitAttempt()
     .then(data => {
         this.style.display = 'none';
@@ -359,6 +373,7 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
         document.getElementById('scoreMessage').textContent = message;
         const summary = document.getElementById('resultsBox');
         offerReview(data.results, summary);
+{% block save_result %}
         const warning = document.getElementById('saveWarning');
         warning.hidden = data.saved === true;
         // Hidden elements referenced by aria-describedby can still be read aloud.
@@ -367,6 +382,7 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
         if (!warning.hidden && !explainUnlinkedScore(data.save_reason, summary)) {
             offerSaveRetry(submitAttempt, data, summary, warning);
         }
+{% endblock %}
         summary.classList.add('show');
         summary.focus({preventScroll: true});
         const reduceMotion = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
