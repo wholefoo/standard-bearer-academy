@@ -7,8 +7,62 @@
         {
             "id": "heroes",
             "title": "American Heroes of Faith",
-            "lessons": ["george_washington", "abraham_lincoln", "betsy_ross", "harriet_tubman", "pilgrim_fathers", "our_flag"]
+            "lessons": [
+                "george_washington",
+                "abraham_lincoln",
+                "betsy_ross",
+                "harriet_tubman",
+                "pilgrim_fathers",
+                "our_flag"
+            ]
         }
     ],
-    "quiz_id": "heroes_quiz"
+    "quiz_id": "heroes_quiz",
+    "assessment": {
+        "george_washington": {
+            "task": "Identify Washington's first presidential role and describe one leadership choice.",
+            "questions": [
+                1
+            ],
+            "evidence": "Ask what Washington did before becoming president and what he chose to do in difficult circumstances."
+        },
+        "abraham_lincoln": {
+            "task": "Retell a story about Lincoln and explain how honesty builds trust.",
+            "questions": [
+                2
+            ],
+            "evidence": "Ask for a reason someone might trust an honest leader. Separate a remembered reputation from a claim about every action."
+        },
+        "betsy_ross": {
+            "task": "Distinguish one known fact about Betsy Ross from a story told by her family.",
+            "questions": [
+                3
+            ],
+            "evidence": "Listen for evidence of flag making and uncertainty about who made the first flag."
+        },
+        "harriet_tubman": {
+            "task": "Describe how Tubman helped others and how a traveler could find north.",
+            "questions": [
+                4
+            ],
+            "evidence": "The response should distinguish Tubman's work helping people reach freedom from the general use of a star as a direction clue."
+        },
+        "pilgrim_fathers": {
+            "task": "Name the ship and give one reason the Pilgrims made the voyage.",
+            "questions": [
+                5,
+                6
+            ],
+            "evidence": "Ask for Mayflower and the Pilgrims' desire to worship together. Name the people already living near Plymouth."
+        },
+        "our_flag": {
+            "task": "Explain what the stars and stripes represent and identify the message on the Liberty Bell.",
+            "questions": [
+                7,
+                8
+            ],
+            "evidence": "Look for states, original colonies and the idea of liberty. Ask for the meaning in the child's own words."
+        }
+    },
+    "readiness": "Sort three events into before, during and after. Use a timeline to place Plymouth before Washington and Lincoln. Explain how a record differs from a family story."
 }

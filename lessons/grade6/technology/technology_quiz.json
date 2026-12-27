@@ -5,15 +5,15 @@
     "questions": [
         {
             "id": 1,
-            "question": "According to Exodus 35:31-32, where does the ability to create and build come from?",
+            "question": "A pencil and a computer seem very different. Why can both count as technology?",
             "options": [
-                "From the Spirit of God, who gives wisdom and skill",
-                "From years of human evolution",
-                "From trial and error over millions of years",
-                "From copying what animals do in nature"
+                "People designed each tool to solve a problem",
+                "Both require electrical power",
+                "Both store information digitally",
+                "Each tool must connect to the internet"
             ],
             "correct": 0,
-            "explanation": "Exodus 35:31-32 says God filled Bezalel with His Spirit, giving him wisdom, understanding, and skill. Our ability to create — including technology — is a gift from God."
+            "explanation": "Technology includes designed tools that help people perform tasks. Writing with a pencil is a simple example."
         },
         {
             "id": 2,

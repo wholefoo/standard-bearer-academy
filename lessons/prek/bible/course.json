@@ -10,5 +10,27 @@
             "lessons": ["a", "b", "c", "d", "e"]
         }
     ],
-    "quiz_id": "abc_quiz"
+    "quiz_id": "abc_quiz",
+    "assessment": {
+        "a": {
+            "task": "Match Adam to A and tell where he lived.",
+            "questions": [1]
+        },
+        "b": {
+            "task": "Match Bethlehem to B and name the baby born there.",
+            "questions": [2]
+        },
+        "c": {
+            "task": "Name two things in the creation story that start with different sounds.",
+            "questions": [3]
+        },
+        "d": {
+            "task": "Match David to D and describe his work as a shepherd.",
+            "questions": [4]
+        },
+        "e": {
+            "task": "Point to Eden in a picture and say its first letter.",
+            "questions": [5]
+        }
+    }
 }

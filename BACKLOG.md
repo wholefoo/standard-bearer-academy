@@ -9,8 +9,41 @@ December 26, 2026. Original Replit numbers are preserved. Phase 1 starts at #126
 - **Partly**: the behavior or a related test exists, but something is missing.
 - **Not covered**: still to do.
 
-Of 87 items, 48 are covered, 15 are partly covered and 24 are not covered. Coverage was judged by reading the code and tests; the checks noted as
+Of 93 items, 54 are covered, 15 are partly covered and 24 are not covered. Coverage was judged by reading the code and tests; the checks noted as
 "confirmed" were also run.
+
+## Phase 3A — Sprint 2 · Academic review and assessment alignment
+
+See the [review record](ASSESSMENT_REVIEW.md) for the baseline, changes,
+remaining gaps and Grade 1 course decisions.
+
+### #167 Review the 41 similar prompt pairs (Covered)
+- Record each original pair and the revised question IDs. Recheck all prompts
+  at the same 80% threshold and retain purposeful practice across grades.
+
+### #168 Review 105 flagged lessons (Covered)
+- Identify related practice and give each flagged lesson a teacher check.
+  Keep lexical matches separate from the evidence a learner can demonstrate.
+
+### #169 Define measurable outcomes across the catalog (Covered)
+- Add an observable task to all 675 lessons. Map every quiz question to a
+  primary lesson and open that lesson from feedback without losing results.
+  Test missing, duplicate and invalid links and both rendered lesson layouts.
+
+### #170 Identify gaps and prerequisite needs (Covered)
+- Document next teaching steps, including Grade 1 readiness checks and
+  gaps in mathematics, writing, source interpretation and scientific reasoning.
+  A full-year sequence is future curriculum development.
+
+### #171 Strengthen assessment questions and distractors (Covered)
+- Revise 84 prompts with examples, comparisons, error checks and worked
+  applications. Preserve the distribution of correct answer positions.
+  Confirm the review destinations and feedback after shuffling.
+
+### #172 Review Grade 1 as the pilot (Covered)
+- Review seven courses and 42 lessons. Include a readiness prompt per course,
+  performance evidence for every lesson, specific content corrections and
+  next teaching steps. Retain the distinction between desk review and approval.
 
 ## Phase 3A — Sprint 1 · Curriculum integrity
 
@@ -48,10 +81,9 @@ Of 87 items, 48 are covered, 15 are partly covered and 24 are not covered. Cover
   Document standards for examples, practice, accessibility and accuracy.
 
 ### #164 Validate lesson outcomes against quiz coverage (Partly)
-- Screen all objectives or key concepts against quiz prompts and correct answers.
-  Grade 1 math has a worked mapping in the review guide. Complete the manual
-  lesson-by-lesson review, including outcomes that require demonstrations or
-  written work. Record findings and resolve substantive gaps by course.
+- Sprint 2 mapped all questions, reviewed flagged outcomes and added a Grade 1
+  pilot. Continue academic review of the other grades, including demonstration
+  and writing tasks. Resolve substantive gaps before claiming full coverage.
 
 ### #165 Describe the scope of public materials accurately (Covered)
 - Describe short supplemental units and selected-topic practice quizzes in

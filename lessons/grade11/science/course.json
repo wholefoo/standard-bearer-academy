@@ -10,5 +10,31 @@
             "lessons": ["motion_forces", "newtons_laws", "energy_work", "waves_sound", "electricity_magnetism", "light_optics"]
         }
     ],
-    "quiz_id": "physics_quiz"
+    "quiz_id": "physics_quiz",
+    "assessment": {
+        "motion_forces": {
+            "task": "Interpret a motion graph using units.",
+            "questions": [1, 10]
+        },
+        "newtons_laws": {
+            "task": "Apply a law of motion to a force diagram.",
+            "questions": [2]
+        },
+        "energy_work": {
+            "task": "Track kinetic and potential energy in a closed system.",
+            "questions": [3, 9]
+        },
+        "waves_sound": {
+            "task": "Use wavelength and frequency to calculate wave speed.",
+            "questions": [4, 8]
+        },
+        "electricity_magnetism": {
+            "task": "Explain the relationship between current and magnetic fields.",
+            "questions": [5, 6]
+        },
+        "light_optics": {
+            "task": "Construct a ray diagram and identify the resulting image.",
+            "questions": [7]
+        }
+    }
 }

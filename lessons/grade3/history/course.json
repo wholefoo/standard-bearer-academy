@@ -10,5 +10,33 @@
             "lessons": ["vikings", "columbus", "jamestown", "pilgrims", "colonial_life", "westward_dream"]
         }
     ],
-    "quiz_id": "explorers_quiz"
+    "quiz_id": "explorers_quiz",
+    "assessment": {
+        "vikings": {
+            "task": "Locate a Viking voyage on a map.",
+            "questions": [1]
+        },
+        "columbus": {
+            "task": "Trace the 1492 crossing and name a people already living there.",
+            "questions": [2]
+        },
+        "jamestown": {
+            "task": "Describe two challenges at Jamestown.",
+            "questions": [3, 8]
+        },
+        "pilgrims": {
+            "task": "Explain why the Mayflower passengers made an agreement.",
+            "questions": [4, 5]
+        },
+        "colonial_life": {
+            "task": "Compare a colonial child's schooling with your own.",
+            "questions": [6],
+            "evidence": "Compare the purpose or materials of schooling in two settings. Avoid assuming every colonial child had the same access."
+        },
+        "westward_dream": {
+            "task": "Trace a western route and describe one consequence for people living there.",
+            "questions": [7],
+            "evidence": "Identify a route on a map and explain how settlement changed access to land for an existing community."
+        }
+    }
 }

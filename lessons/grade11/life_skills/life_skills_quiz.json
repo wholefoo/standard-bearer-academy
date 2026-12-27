@@ -5,15 +5,15 @@
     "questions": [
         {
             "id": 1,
-            "question": "What is compound interest?",
+            "question": "A hypothetical $100 balance earns 10% each year, and all earnings remain in the account. Why is the second year's gain $11?",
             "options": [
-                "Interest paid only on the original investment amount",
-                "Interest earned on both the original investment and previously accumulated returns",
-                "A fee charged by banks for opening an account",
-                "Interest that decreases over time"
+                "The original deposit doubled in the first year",
+                "The second year starts with $110, including the first year's gain",
+                "The rate automatically rose to 11%",
+                "A new $10 deposit is required each year"
             ],
             "correct": 1,
-            "explanation": "Compound interest means earning returns not only on your original investment but also on the returns that have already accumulated, creating exponential growth over time."
+            "explanation": "The first year's $10 remains in the balance. Ten percent of $110 is $11, illustrating growth on earlier earnings."
         },
         {
             "id": 2,

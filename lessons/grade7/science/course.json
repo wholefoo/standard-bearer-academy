@@ -7,8 +7,56 @@
         {
             "id": "unit1",
             "title": "Unit 1: Earth Science — Exploring God's World",
-            "lessons": ["earth_structure", "rocks", "weather", "oceans", "volcanoes", "ecology"]
+            "lessons": [
+                "earth_structure",
+                "rocks",
+                "weather",
+                "oceans",
+                "volcanoes",
+                "ecology"
+            ]
         }
     ],
-    "quiz_id": "earth_quiz"
+    "quiz_id": "earth_quiz",
+    "assessment": {
+        "earth_structure": {
+            "task": "Label Earth's layers in order.",
+            "questions": [
+                1,
+                2
+            ]
+        },
+        "rocks": {
+            "task": "Connect a rock type to its formation process.",
+            "questions": [
+                3
+            ]
+        },
+        "weather": {
+            "task": "Interpret a weather chart and justify a prediction.",
+            "questions": [
+                4
+            ]
+        },
+        "oceans": {
+            "task": "Explain how currents move heat.",
+            "questions": [
+                5
+            ]
+        },
+        "volcanoes": {
+            "task": "Compare two eruption deposits using observations and distinguish an inference.",
+            "questions": [
+                6
+            ],
+            "evidence": "Describe visible differences in layer thickness or grain size before suggesting a cause. Mark the cause as an inference."
+        },
+        "ecology": {
+            "task": "Trace an environmental change through a food web.",
+            "questions": [
+                7,
+                8
+            ]
+        }
+    }
 }

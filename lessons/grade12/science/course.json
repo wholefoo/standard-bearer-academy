@@ -7,8 +7,59 @@
         {
             "id": "unit1",
             "title": "Stewardship of God's Earth",
-            "lessons": ["ecosystems_design", "water_resources", "atmosphere_climate", "soil_agriculture", "energy_resources", "conservation_stewardship"]
+            "lessons": [
+                "ecosystems_design",
+                "water_resources",
+                "atmosphere_climate",
+                "soil_agriculture",
+                "energy_resources",
+                "conservation_stewardship"
+            ]
         }
     ],
-    "quiz_id": "environmental_quiz"
+    "quiz_id": "environmental_quiz",
+    "assessment": {
+        "ecosystems_design": {
+            "task": "Model energy transfer across three trophic levels.",
+            "questions": [
+                1
+            ],
+            "evidence": "Label each trophic level and show the energy remaining after each transfer. State the efficiency assumption."
+        },
+        "water_resources": {
+            "task": "Trace a water pollutant from source to consequence.",
+            "questions": [
+                2,
+                7
+            ]
+        },
+        "atmosphere_climate": {
+            "task": "Distinguish a short weather record from a climate trend.",
+            "questions": [
+                3
+            ]
+        },
+        "soil_agriculture": {
+            "task": "Compare two farming practices using soil loss as evidence.",
+            "questions": [
+                4,
+                5
+            ]
+        },
+        "energy_resources": {
+            "task": "Compare two energy sources on reliability and environmental impact.",
+            "questions": [
+                9
+            ],
+            "evidence": "Compare both sources on the same units and period. Explain one tradeoff between reliability and habitat effects."
+        },
+        "conservation_stewardship": {
+            "task": "Defend a conservation proposal with evidence and a stewardship principle.",
+            "questions": [
+                6,
+                8,
+                10
+            ]
+        }
+    }
 }

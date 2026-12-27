@@ -29,27 +29,27 @@
         },
         {
             "id": 3,
-            "question": "Why does the Bible call our bodies 'temples of the Holy Spirit' (1 Corinthians 6:19-20)?",
+            "question": "A student often forgets an evening care task. Which plan makes it easiest to check whether the task was done?",
             "options": [
-                "Because our bodies are made of stone like a temple",
-                "Because God's Spirit lives in believers, so our bodies should be honored and cared for",
-                "Because we should worship our bodies",
-                "Because temples are old and outdated"
+                "Mark the whole week before it starts",
+                "Add it to an evening routine and mark it after finishing",
+                "Change the routine every evening",
+                "Write a goal with no specific task"
             ],
             "correct": 1,
-            "explanation": "God's Holy Spirit lives in believers, making our bodies sacred dwelling places. This means we should care for our bodies through good hygiene and healthy habits as an act of worship."
+            "explanation": "A fixed cue helps the student remember. Marking the item afterward records whether the action took place."
         },
         {
             "id": 4,
-            "question": "According to 1 Corinthians 14:40, how should things be done?",
+            "question": "A student keeps losing completed assignments among blank worksheets. Which change addresses the cause?",
             "options": [
-                "As quickly as possible",
-                "However you feel like doing them",
-                "Only when you are told to",
-                "In a fitting and orderly way"
+                "Put all the papers into one larger stack",
+                "Sort every sheet by paper color",
+                "Move the pile to a new shelf each day",
+                "Use separate labeled sections for new and finished work"
             ],
             "correct": 3,
-            "explanation": "1 Corinthians 14:40 teaches that everything should be done in a fitting and orderly way. God is a God of order, and organizing our lives reflects His character."
+            "explanation": "Sorting by purpose lets the student find finished work without searching through unrelated papers."
         },
         {
             "id": 5,

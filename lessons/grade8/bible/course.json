@@ -10,5 +10,31 @@
             "lessons": ["creation_fall", "patriarchs", "exodus_law", "conquest_judges", "kingdom_divided", "prophets_exile"]
         }
     ],
-    "quiz_id": "ot_survey_quiz"
+    "quiz_id": "ot_survey_quiz",
+    "assessment": {
+        "creation_fall": {
+            "task": "Trace a consequence of the Fall across two passages.",
+            "questions": [1]
+        },
+        "patriarchs": {
+            "task": "Compare promises to two patriarchs.",
+            "questions": [2]
+        },
+        "exodus_law": {
+            "task": "Explain the relationship between deliverance and law.",
+            "questions": [3]
+        },
+        "conquest_judges": {
+            "task": "Diagram one cycle from Judges.",
+            "questions": [4]
+        },
+        "kingdom_divided": {
+            "task": "Trace a cause and consequence of the kingdom's division.",
+            "questions": [5]
+        },
+        "prophets_exile": {
+            "task": "Connect a prophetic warning with its historical setting.",
+            "questions": [6, 7, 8]
+        }
+    }
 }

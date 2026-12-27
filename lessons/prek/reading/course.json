@@ -10,5 +10,29 @@
             "lessons": ["letter_a", "letter_b", "letter_c", "letter_m", "letter_s"]
         }
     ],
-    "quiz_id": "reading_quiz"
+    "quiz_id": "reading_quiz",
+    "assessment": {
+        "letter_a": {
+            "task": "Point to A in Ark and say its first sound.",
+            "questions": [1],
+            "evidence": "The child finds A on a card and says the opening sound heard in the spoken word Ark. Accept local pronunciation."
+        },
+        "letter_b": {
+            "task": "Find B in Bible and say its first sound.",
+            "questions": [2],
+            "evidence": "Listen for a short initial b sound in Bible and boat. Ask for another word that starts the same way."
+        },
+        "letter_c": {
+            "task": "Find C in creation and say its first sound.",
+            "questions": [3]
+        },
+        "letter_m": {
+            "task": "Say the first sound in Moses and match it to M.",
+            "questions": [4]
+        },
+        "letter_s": {
+            "task": "Name two words beginning with the sound at the start of sun.",
+            "questions": [5]
+        }
+    }
 }

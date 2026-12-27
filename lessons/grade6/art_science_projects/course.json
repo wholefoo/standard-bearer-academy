@@ -10,5 +10,32 @@
             "lessons": ["robotics_basics", "perspective_drawing", "ph_experiments", "bridge_engineering", "digital_art", "microscope_lab"]
         }
     ],
-    "quiz_id": "projects_quiz"
+    "quiz_id": "projects_quiz",
+    "assessment": {
+        "robotics_basics": {
+            "task": "Draw a robot's input, decision and output.",
+            "questions": [1]
+        },
+        "perspective_drawing": {
+            "task": "Use a vanishing point to show depth.",
+            "questions": [2]
+        },
+        "ph_experiments": {
+            "task": "Classify three sample readings on a pH scale.",
+            "questions": [3, 8]
+        },
+        "bridge_engineering": {
+            "task": "Compare two truss designs under the same load and explain one difference.",
+            "questions": [4],
+            "evidence": "Compare equal spans and loads. Identify a measured difference such as bending, and relate it to the geometry of the supports."
+        },
+        "digital_art": {
+            "task": "Build a color palette and explain two choices.",
+            "questions": [5, 7]
+        },
+        "microscope_lab": {
+            "task": "Calculate magnification from two lens labels.",
+            "questions": [6]
+        }
+    }
 }

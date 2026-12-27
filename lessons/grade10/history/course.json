@@ -10,5 +10,31 @@
             "lessons": ["medieval", "reformation", "exploration", "enlightenment", "modern_nations", "twentieth_century"]
         }
     ],
-    "quiz_id": "world_quiz"
+    "quiz_id": "world_quiz",
+    "assessment": {
+        "medieval": {
+            "task": "Explain the roles of two medieval institutions.",
+            "questions": [1]
+        },
+        "reformation": {
+            "task": "Trace a cause and two consequences of the Reformation.",
+            "questions": [2, 3]
+        },
+        "exploration": {
+            "task": "Contrast two viewpoints on a voyage of exploration.",
+            "questions": [4]
+        },
+        "enlightenment": {
+            "task": "Compare an Enlightenment argument with a biblical response.",
+            "questions": [5, 6]
+        },
+        "modern_nations": {
+            "task": "Trace a link between nationalism and political change.",
+            "questions": [9, 10]
+        },
+        "twentieth_century": {
+            "task": "Compare two twentieth-century ideologies using evidence.",
+            "questions": [7, 8]
+        }
+    }
 }

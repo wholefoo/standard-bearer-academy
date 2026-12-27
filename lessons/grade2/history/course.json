@@ -10,5 +10,32 @@
             "lessons": ["mayflower", "plymouth", "first_thanksgiving", "colonial_life", "paul_revere", "independence"]
         }
     ],
-    "quiz_id": "heritage_quiz"
+    "quiz_id": "heritage_quiz",
+    "assessment": {
+        "mayflower": {
+            "task": "Name the ship and one reason for the voyage.",
+            "questions": [1, 2]
+        },
+        "plymouth": {
+            "task": "Describe how Tisquantum helped the Plymouth settlers.",
+            "questions": [3],
+            "evidence": "Look for a specific skill such as growing corn, the person sharing it and the settlers who learned it."
+        },
+        "first_thanksgiving": {
+            "task": "Compare two contributions to the harvest gathering.",
+            "questions": [4]
+        },
+        "colonial_life": {
+            "task": "Describe a day in the life of a colonial child.",
+            "questions": [5]
+        },
+        "paul_revere": {
+            "task": "Explain whom Revere warned and why.",
+            "questions": [6]
+        },
+        "independence": {
+            "task": "Name the document adopted in July 1776 and explain its purpose.",
+            "questions": [7, 8]
+        }
+    }
 }

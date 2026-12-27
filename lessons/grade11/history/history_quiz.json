@@ -5,27 +5,27 @@
     "questions": [
         {
             "id": 1,
-            "question": "What was the significance of the Mayflower Compact (1620)?",
+            "question": "Which phrase best describes the source of the signers' mutual obligation under the Mayflower Compact?",
             "options": [
-                "It declared independence from England",
-                "It established the principle of self-government by voluntary covenant",
-                "It created the first American constitution",
-                "It abolished the monarchy in the colonies"
+                "A promise that no colony would ever levy taxes",
+                "Their agreement to form a civil body and follow its laws",
+                "A guarantee of voting rights for every inhabitant",
+                "An agreement to reject all allegiance to the king"
             ],
             "correct": 1,
-            "explanation": "The signers agreed to form a political community and follow laws made for the common good. Their agreement illustrates government by covenant."
+            "explanation": "The signers covenanted to form a political body and obey its laws. That limited agreement did not establish universal political participation."
         },
         {
             "id": 2,
-            "question": "According to the Declaration of Independence, where do human rights come from?",
+            "question": "How does the Declaration connect a principle in its opening argument with the grievances that follow?",
             "options": [
-                "From the Creator",
-                "From the Constitution",
-                "From the government",
-                "From the consent of the majority"
+                "Repeated violations of rights support the case for changing government",
+                "A list of taxes proves that every government is unjust",
+                "The grievances establish a detailed constitution for the new nation",
+                "The opening argument requires loyalty regardless of misconduct"
             ],
             "correct": 0,
-            "explanation": "The Declaration describes rights as gifts of the Creator and governments as institutions formed to secure them. That distinction places rights before government."
+            "explanation": "The Declaration gives a standard for judging government, then offers grievances as evidence that the existing government failed that standard."
         },
         {
             "id": 3,

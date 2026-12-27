@@ -10,5 +10,32 @@
             "lessons": ["colonial", "revolution", "constitution", "westward", "civil_war", "city_on_hill"]
         }
     ],
-    "quiz_id": "american_quiz"
+    "quiz_id": "american_quiz",
+    "assessment": {
+        "colonial": {
+            "task": "Explain how a colonial movement shaped public life.",
+            "questions": [1]
+        },
+        "revolution": {
+            "task": "Connect a colonial grievance to an argument for independence.",
+            "questions": [2],
+            "evidence": "Identify the imposed policy, the group protesting and its argument about consent. Cite a detail from the lesson."
+        },
+        "constitution": {
+            "task": "Describe a constitutional check and its purpose.",
+            "questions": [3, 8]
+        },
+        "westward": {
+            "task": "Compare two perspectives on westward expansion.",
+            "questions": [7]
+        },
+        "civil_war": {
+            "task": "Relate slavery to secession using a primary document.",
+            "questions": [4, 5]
+        },
+        "city_on_hill": {
+            "task": "Interpret the city-on-a-hill image in context.",
+            "questions": [6]
+        }
+    }
 }

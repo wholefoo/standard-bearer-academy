@@ -10,5 +10,32 @@
             "lessons": ["american_flag", "national_symbols", "pledge_allegiance", "laws_protect", "freedom_rights", "good_citizen"]
         }
     ],
-    "quiz_id": "nation_quiz"
+    "quiz_id": "nation_quiz",
+    "assessment": {
+        "american_flag": {
+            "task": "Explain what the stars and stripes stand for.",
+            "questions": [1]
+        },
+        "national_symbols": {
+            "task": "Match two national symbols to their meanings.",
+            "questions": [2, 3]
+        },
+        "pledge_allegiance": {
+            "task": "Explain one phrase of the Pledge in your own words.",
+            "questions": [4]
+        },
+        "laws_protect": {
+            "task": "Give two examples of laws protecting people.",
+            "questions": [5]
+        },
+        "freedom_rights": {
+            "task": "Describe one example of religious freedom.",
+            "questions": [6, 7]
+        },
+        "good_citizen": {
+            "task": "Show how to act fairly when friends disagree.",
+            "questions": [8],
+            "evidence": "Ask for the fair action and a reason it respects both friends. Try a disagreement about whose turn comes next."
+        }
+    }
 }

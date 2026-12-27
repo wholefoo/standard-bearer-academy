@@ -10,5 +10,31 @@
             "lessons": ["narrative_elements", "character_study", "figurative_language", "paragraph_writing", "research_skills", "book_presentations"]
         }
     ],
-    "quiz_id": "reading_quiz"
+    "quiz_id": "reading_quiz",
+    "assessment": {
+        "narrative_elements": {
+            "task": "Label setting, conflict and resolution in a story.",
+            "questions": [1]
+        },
+        "character_study": {
+            "task": "Support one character trait with two actions.",
+            "questions": [2]
+        },
+        "figurative_language": {
+            "task": "Explain the meaning of a simile and a metaphor.",
+            "questions": [3, 4]
+        },
+        "paragraph_writing": {
+            "task": "Write a paragraph with a topic sentence and two details.",
+            "questions": [5]
+        },
+        "research_skills": {
+            "task": "Paraphrase a fact and name its source.",
+            "questions": [6, 7]
+        },
+        "book_presentations": {
+            "task": "Present a book recommendation supported by two examples.",
+            "questions": [8]
+        }
+    }
 }

@@ -10,5 +10,31 @@
             "lessons": ["foundations_rhetoric", "logical_arguments", "persuasive_writing", "analyzing_speeches", "biblical_rhetoric", "debate_defense"]
         }
     ],
-    "quiz_id": "rhetoric_quiz"
+    "quiz_id": "rhetoric_quiz",
+    "assessment": {
+        "foundations_rhetoric": {
+            "task": "Classify three appeals in a speech.",
+            "questions": [1]
+        },
+        "logical_arguments": {
+            "task": "Identify premises and test a conclusion.",
+            "questions": [2, 3]
+        },
+        "persuasive_writing": {
+            "task": "Develop a claim with evidence and a counterargument.",
+            "questions": [4]
+        },
+        "analyzing_speeches": {
+            "task": "Explain how repetition affects an audience.",
+            "questions": [5]
+        },
+        "biblical_rhetoric": {
+            "task": "Analyze a rhetorical question in a biblical passage.",
+            "questions": [6, 7]
+        },
+        "debate_defense": {
+            "task": "Respond to an objection with evidence and respect.",
+            "questions": [8]
+        }
+    }
 }

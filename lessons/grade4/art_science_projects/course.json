@@ -10,5 +10,31 @@
             "lessons": ["catapult_building", "star_map", "cell_model", "erosion_experiment", "tessellation_art", "rocket_launch"]
         }
     ],
-    "quiz_id": "design_quiz"
+    "quiz_id": "design_quiz",
+    "assessment": {
+        "catapult_building": {
+            "task": "Compare two launch distances from the model data.",
+            "questions": [1]
+        },
+        "star_map": {
+            "task": "Locate two star patterns on a sky map.",
+            "questions": [2, 8]
+        },
+        "cell_model": {
+            "task": "Label three cell structures and describe their jobs.",
+            "questions": [3, 7]
+        },
+        "erosion_experiment": {
+            "task": "Compare soil loss with and without plant cover.",
+            "questions": [4]
+        },
+        "tessellation_art": {
+            "task": "Repeat a shape without gaps or overlaps.",
+            "questions": [5]
+        },
+        "rocket_launch": {
+            "task": "Graph flight results from two rocket designs.",
+            "questions": [6]
+        }
+    }
 }

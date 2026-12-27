@@ -7,8 +7,57 @@
         {
             "id": "unit1",
             "title": "Unit 1: Senior Portfolio — A Legacy of Words",
-            "lessons": ["reflection_and_vision", "polishing_best_work", "personal_statement", "creative_nonfiction", "submitting_publication", "lifelong_calling"]
+            "lessons": [
+                "reflection_and_vision",
+                "polishing_best_work",
+                "personal_statement",
+                "creative_nonfiction",
+                "submitting_publication",
+                "lifelong_calling"
+            ]
         }
     ],
-    "quiz_id": "portfolio_quiz"
+    "quiz_id": "portfolio_quiz",
+    "assessment": {
+        "reflection_and_vision": {
+            "task": "Identify two changes in voice across a writing portfolio.",
+            "questions": [
+                1
+            ]
+        },
+        "polishing_best_work": {
+            "task": "Revise a passage and annotate the purpose of each change.",
+            "questions": [
+                2,
+                3
+            ]
+        },
+        "personal_statement": {
+            "task": "Draft a statement that illustrates a theme through one experience.",
+            "questions": [
+                4
+            ]
+        },
+        "creative_nonfiction": {
+            "task": "Distinguish sourced facts from remembered detail in a narrative.",
+            "questions": [
+                5,
+                6
+            ]
+        },
+        "submitting_publication": {
+            "task": "Prepare a mock submission for an identified readership.",
+            "questions": [
+                7,
+                8
+            ]
+        },
+        "lifelong_calling": {
+            "task": "Design a writing practice with measurable milestones.",
+            "questions": [
+                9,
+                10
+            ]
+        }
+    }
 }

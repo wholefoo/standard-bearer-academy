@@ -10,5 +10,35 @@
             "lessons": ["integers", "expressions", "equations", "ratios", "proportions", "graphing"]
         }
     ],
-    "quiz_id": "math_quiz"
+    "quiz_id": "math_quiz",
+    "assessment": {
+        "integers": {
+            "task": "Evaluate an expression containing absolute values.",
+            "questions": [1]
+        },
+        "expressions": {
+            "task": "Combine like terms and justify one step.",
+            "questions": [2],
+            "evidence": "In 3x + 5 + 2x − 8, combine variable terms separately from constants. The result is 5x − 3."
+        },
+        "equations": {
+            "task": "Solve a two-step equation and verify the solution.",
+            "questions": [3],
+            "evidence": "For 2x + 7 = 19, subtract seven and divide by two. Substitution should return nineteen."
+        },
+        "ratios": {
+            "task": "Reduce a ratio and explain both units.",
+            "questions": [8],
+            "evidence": "Reduce 300:50 to 6:1. One width fits into the length six times. Ask what reversing the order means."
+        },
+        "proportions": {
+            "task": "Scale a recipe and show that its ratios remain equal.",
+            "questions": [4, 5],
+            "evidence": "Scaling 3 cups to 9 triples the recipe. Show why 2 cups become 6 and why both ratios are equivalent."
+        },
+        "graphing": {
+            "task": "Plot two points and calculate their slope.",
+            "questions": [6, 7]
+        }
+    }
 }

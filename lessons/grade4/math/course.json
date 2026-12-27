@@ -10,5 +10,32 @@
             "lessons": ["intro_fractions", "equivalent_fractions", "comparing_fractions", "adding_fractions", "intro_decimals", "decimals_fractions"]
         }
     ],
-    "quiz_id": "math_quiz"
+    "quiz_id": "math_quiz",
+    "assessment": {
+        "intro_fractions": {
+            "task": "Label the numerator and denominator in a drawing.",
+            "questions": [1]
+        },
+        "equivalent_fractions": {
+            "task": "Demonstrate two equivalent fractions with strips.",
+            "questions": [2]
+        },
+        "comparing_fractions": {
+            "task": "Compare fractions using equal-sized wholes.",
+            "questions": [3]
+        },
+        "adding_fractions": {
+            "task": "Add fractions with like denominators and explain why the denominator stays the same.",
+            "questions": [4, 7],
+            "evidence": "Draw seven equal parts. Shade two, then three more. Five parts are shaded while each remains a seventh."
+        },
+        "intro_decimals": {
+            "task": "Place three tenths on a number line.",
+            "questions": [5, 8]
+        },
+        "decimals_fractions": {
+            "task": "Write a fraction as a decimal and show the equivalence.",
+            "questions": [6]
+        }
+    }
 }

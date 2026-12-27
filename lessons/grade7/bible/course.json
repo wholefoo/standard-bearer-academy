@@ -10,5 +10,34 @@
             "lessons": ["romans_gospel", "corinthians_church", "galatians_freedom", "ephesians_unity", "philippians_joy", "thessalonians_hope"]
         }
     ],
-    "quiz_id": "bible_quiz"
+    "quiz_id": "bible_quiz",
+    "assessment": {
+        "romans_gospel": {
+            "task": "Explain the relationship between grace and faith in Romans.",
+            "questions": [1],
+            "evidence": "Cite a phrase in Romans about justification, then distinguish the source of the gift from the response of faith."
+        },
+        "corinthians_church": {
+            "task": "Apply Paul's body metaphor to a disagreement.",
+            "questions": [2]
+        },
+        "galatians_freedom": {
+            "task": "Contrast grace and works in Galatians.",
+            "questions": [3, 7]
+        },
+        "ephesians_unity": {
+            "task": "Use two details in Ephesians to explain unity across differences.",
+            "questions": [4],
+            "evidence": "Use two specific features of Ephesians 4, such as one body and different gifts. Explain how each supports cooperation."
+        },
+        "philippians_joy": {
+            "task": "Explain how Paul's circumstances contrast with his message of joy.",
+            "questions": [5, 8],
+            "evidence": "Compare a hardship in the letter with a stated reason for joy. Ask for two references within Philippians."
+        },
+        "thessalonians_hope": {
+            "task": "Summarize the hope Paul offers grieving believers.",
+            "questions": [6]
+        }
+    }
 }

@@ -7,8 +7,62 @@
         {
             "id": "life_of_jesus",
             "title": "The Life of Jesus",
-            "lessons": ["birth", "childhood", "calling_disciples", "miracles", "teachings", "resurrection"]
+            "lessons": [
+                "birth",
+                "childhood",
+                "calling_disciples",
+                "miracles",
+                "teachings",
+                "resurrection"
+            ]
         }
     ],
-    "quiz_id": "bible_quiz"
+    "quiz_id": "bible_quiz",
+    "assessment": {
+        "birth": {
+            "task": "Name the town where Jesus was born and retell the manger scene.",
+            "questions": [
+                1
+            ],
+            "evidence": "Listen for Bethlehem and a manger. Ask who put the baby there."
+        },
+        "childhood": {
+            "task": "Name two things Jesus did among the teachers in the Temple.",
+            "questions": [
+                2
+            ],
+            "evidence": "Accept listening and asking questions. Ask the learner to try one of these actions during a reading."
+        },
+        "calling_disciples": {
+            "task": "Name two disciples and tell what they left to follow Jesus.",
+            "questions": [
+                3,
+                7
+            ],
+            "evidence": "Look for Peter, Andrew and their nets. Ask what they chose to do next."
+        },
+        "miracles": {
+            "task": "Sequence three events in the feeding of the five thousand.",
+            "questions": [
+                4,
+                8
+            ],
+            "evidence": "Have the learner put the small lunch, the sharing and the leftovers in order."
+        },
+        "teachings": {
+            "task": "Describe two actions of the Samaritan and act out one way to help.",
+            "questions": [
+                5
+            ],
+            "evidence": "Listen for two forms of care, such as tending wounds and arranging a stay at the inn. Connect one to a safe role-play."
+        },
+        "resurrection": {
+            "task": "Retell what the women found at the tomb and what the angel said.",
+            "questions": [
+                6
+            ],
+            "evidence": "Distinguish what the women saw at the tomb from what they learned from the messenger."
+        }
+    },
+    "readiness": "Place three pictures in story order. If sequencing is new, start with just before and after. Read each passage aloud and explain unfamiliar names."
 }

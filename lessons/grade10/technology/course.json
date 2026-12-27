@@ -7,8 +7,57 @@
         {
             "id": "unit1",
             "title": "Unit 1: Cybersecurity and Ethics — Guarding Truth in a Digital Age",
-            "lessons": ["cybersecurity_basics", "encryption_privacy", "online_threats", "ethical_hacking", "digital_law", "guarding_truth"]
+            "lessons": [
+                "cybersecurity_basics",
+                "encryption_privacy",
+                "online_threats",
+                "ethical_hacking",
+                "digital_law",
+                "guarding_truth"
+            ]
         }
     ],
-    "quiz_id": "technology_quiz"
+    "quiz_id": "technology_quiz",
+    "assessment": {
+        "cybersecurity_basics": {
+            "task": "Identify two protective habits for a fictional account.",
+            "questions": [
+                1
+            ]
+        },
+        "encryption_privacy": {
+            "task": "Explain how encryption protects a message in transit.",
+            "questions": [
+                2
+            ]
+        },
+        "online_threats": {
+            "task": "Identify warning signs in a simulated unsolicited message.",
+            "questions": [
+                3
+            ]
+        },
+        "ethical_hacking": {
+            "task": "Distinguish authorized from unauthorized activity in a case study.",
+            "questions": [
+                4,
+                5
+            ]
+        },
+        "digital_law": {
+            "task": "Explain how copyright affects reuse of a digital work.",
+            "questions": [
+                6,
+                9
+            ]
+        },
+        "guarding_truth": {
+            "task": "Compare two sources before sharing a claim.",
+            "questions": [
+                7,
+                8,
+                10
+            ]
+        }
+    }
 }

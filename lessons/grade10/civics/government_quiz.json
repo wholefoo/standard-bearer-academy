@@ -5,15 +5,15 @@
     "questions": [
         {
             "id": 1,
-            "question": "According to the Declaration of Independence, where do human rights come from?",
+            "question": "A majority proposes removing a minority's basic liberties. Which argument best applies the Declaration's claim about unalienable rights?",
             "options": [
-                "From the government",
-                "From the Constitution",
-                "From the Creator",
-                "From the social contract"
+                "Rights belong only to those who win an election",
+                "Rights begin when a ruler signs a decree",
+                "A vote alone cannot make an inherent right disappear",
+                "A majority can always revoke another person's dignity"
             ],
             "correct": 2,
-            "explanation": "The Declaration states that people 'are endowed by their Creator with certain unalienable Rights,' establishing that rights come from God, not from any human authority."
+            "explanation": "The Declaration grounds rights in the Creator. On that account a majority cannot be the ultimate source of those rights."
         },
         {
             "id": 2,
@@ -41,15 +41,15 @@
         },
         {
             "id": 4,
-            "question": "Which verse from Isaiah inspired the American separation of powers into three branches?",
+            "question": "Which feature of a constitutional republic limits the authority of an elected majority?",
             "options": [
-                "Isaiah 9:6",
-                "Isaiah 33:22 — 'The LORD is our judge, lawgiver, and king'",
-                "Isaiah 40:31",
-                "Isaiah 53:5"
+                "A single election permanently fixes every policy",
+                "A higher law restricts what officials can enact",
+                "Public opinion replaces written limits",
+                "One branch decides its own powers without review"
             ],
             "correct": 1,
-            "explanation": "Isaiah 33:22 identifies three functions of governance — judicial, legislative, and executive — united only in God. The Founders separated these functions because they believed only God could be trusted with all three."
+            "explanation": "A constitution can bind officeholders even when they have electoral support. Winning an election and exercising unlimited authority are different things."
         },
         {
             "id": 5,

@@ -17,15 +17,15 @@
         },
         {
             "id": 2,
-            "question": "What did Daniel choose to eat instead of the king's rich food, and what was the result?",
+            "question": "A sample lunch contains bread and cheese. Which addition introduces a food group missing from this pair?",
             "options": [
-                "He ate only bread and became weak",
-                "He ate vegetables and water, and became healthier than those who ate the king's food",
-                "He fasted completely and had miraculous strength",
-                "He ate the king's food and enjoyed it greatly"
+                "A second bread roll",
+                "An apple",
+                "A slice of cheddar",
+                "Another wheat cracker"
             ],
             "correct": 1,
-            "explanation": "Daniel chose vegetables and water over the king's rich diet. After ten days, he appeared healthier and better nourished than those who ate the royal food (Daniel 1:12-15), showing that God honors wise food choices."
+            "explanation": "An apple adds fruit to the grain and dairy already present. The other options repeat one of those groups."
         },
         {
             "id": 3,
@@ -65,15 +65,15 @@
         },
         {
             "id": 6,
-            "question": "What does 'mise en place' mean in cooking?",
+            "question": "A room has scattered books and a dusty shelf. Which sequence avoids putting books back twice?",
             "options": [
-                "Cooking at the highest temperature",
-                "Cleaning the kitchen after cooking",
-                "Eating the meal as soon as it is cooked",
-                "Everything in its place — gathering all ingredients and tools before starting"
+                "Stack the books on the shelf before clearing it",
+                "Arrange the books twice before dusting",
+                "Dust around each book and then clear the shelf",
+                "Gather books, clear and dust the shelf, then return the books"
             ],
             "correct": 3,
-            "explanation": "'Mise en place' is a French cooking term meaning 'everything in its place.' It means reading the recipe, gathering all ingredients and tools, and preparing them before you start cooking."
+            "explanation": "Clearing the shelf first gives access to its surface. Returning the books last avoids repeating the work."
         },
         {
             "id": 7,

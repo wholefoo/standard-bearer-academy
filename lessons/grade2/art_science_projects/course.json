@@ -10,5 +10,31 @@
             "lessons": ["volcano_model", "butterfly_lifecycle", "constellation_viewer", "rock_painting", "weather_station", "terrarium"]
         }
     ],
-    "quiz_id": "art_science_quiz"
+    "quiz_id": "art_science_quiz",
+    "assessment": {
+        "volcano_model": {
+            "task": "Label the vent and flow on a model volcano.",
+            "questions": [1]
+        },
+        "butterfly_lifecycle": {
+            "task": "Sequence four stages of a butterfly's life.",
+            "questions": [2, 8]
+        },
+        "constellation_viewer": {
+            "task": "Copy a star pattern and identify it in a viewer.",
+            "questions": [3]
+        },
+        "rock_painting": {
+            "task": "Describe a painted rock using two texture words.",
+            "questions": [4, 7]
+        },
+        "weather_station": {
+            "task": "Record and compare two weather observations.",
+            "questions": [5]
+        },
+        "terrarium": {
+            "task": "Label two things a terrarium plant needs.",
+            "questions": [6]
+        }
+    }
 }

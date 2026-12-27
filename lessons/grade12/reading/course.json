@@ -10,5 +10,32 @@
             "lessons": ["foundations_thesis", "research_methods", "argument_structure", "rhetorical_analysis", "literary_criticism", "capstone_writing"]
         }
     ],
-    "quiz_id": "composition_quiz"
+    "quiz_id": "composition_quiz",
+    "assessment": {
+        "foundations_thesis": {
+            "task": "Revise a broad topic into a defensible thesis.",
+            "questions": [1, 2]
+        },
+        "research_methods": {
+            "task": "Compare the relevance and credibility of two sources.",
+            "questions": [3, 4]
+        },
+        "argument_structure": {
+            "task": "Outline a claim with evidence, warrant and counterargument.",
+            "questions": [9]
+        },
+        "rhetorical_analysis": {
+            "task": "Analyze how two appeals affect a particular audience.",
+            "questions": [5, 6, 7]
+        },
+        "literary_criticism": {
+            "task": "Compare two readings of a text using the same passage.",
+            "questions": [8]
+        },
+        "capstone_writing": {
+            "task": "Defend a thesis with two cited sources and respond to a strong objection.",
+            "questions": [10],
+            "evidence": "Check two citations against the actual sources. Identify the strongest objection and explain whether it requires narrowing the claim."
+        }
+    }
 }

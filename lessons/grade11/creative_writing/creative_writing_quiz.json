@@ -101,15 +101,15 @@
         },
         {
             "id": 9,
-            "question": "What group of Christian writers met regularly at an Oxford pub to read and critique each other's work?",
+            "question": "A workshop partner says the middle of a chapter feels slow. Which response gives the writer the most useful revision evidence?",
             "options": [
-                "The Bloomsbury Group",
-                "The Inklings",
-                "The Metaphysical Poets",
-                "The Lake Poets"
+                "Suggest replacing every long sentence in the book",
+                "Identify where the scene repeats a decision and suggest testing a cut",
+                "Recommend matching the length of another novel",
+                "Say the whole chapter needs more excitement"
             ],
             "correct": 1,
-            "explanation": "The Inklings — including C.S. Lewis, J.R.R. Tolkien, and Charles Williams — met regularly at The Eagle and Child pub in Oxford to read and critique each other's work in progress."
+            "explanation": "A specific location, an explanation of its effect and a testable change give the writer a way to evaluate the critique."
         },
         {
             "id": 10,

@@ -42,15 +42,15 @@
         },
         {
             "id": 4,
-            "question": "According to Proverbs 22:7, what is the relationship between a borrower and a lender?",
+            "question": "A fictional bicycle costs $90 today or six payments of $18. How much extra would the payments cost?",
             "options": [
-                "They are equal partners",
-                "The lender serves the borrower",
-                "The borrower is slave to the lender",
-                "They have no relationship after the loan"
+                "$6",
+                "$15",
+                "$18",
+                "$108"
             ],
             "correct": 2,
-            "explanation": "Proverbs 22:7 states that 'the borrower is slave to the lender,' meaning debt creates an obligation that limits your freedom and puts you under another person's authority."
+            "explanation": "Six payments total $108. Subtract the $90 cash price to find the additional cost."
         },
         {
             "id": 5,
@@ -66,15 +66,15 @@
         },
         {
             "id": 6,
-            "question": "What is compound interest?",
+            "question": "A sample checking account opens at $80. A $30 deposit and a $12 purchase clear. What balance should the register show?",
             "options": [
-                "Interest earned on both the original amount and previously earned interest",
-                "Interest charged only on the original amount",
-                "A type of bank fee",
-                "Interest that decreases over time"
+                "$98",
+                "$38",
+                "$62",
+                "$122"
             ],
             "correct": 0,
-            "explanation": "Compound interest means earning interest on both your original savings and on the interest that has already been added. This creates a snowball effect that grows your money faster over time."
+            "explanation": "Add the deposit to get $110, then subtract the purchase. A register lets you check each change against the statement."
         },
         {
             "id": 7,

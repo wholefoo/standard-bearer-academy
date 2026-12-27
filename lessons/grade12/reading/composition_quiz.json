@@ -53,15 +53,15 @@
         },
         {
             "id": 5,
-            "question": "What are the three classical modes of persuasion identified by Aristotle?",
+            "question": "A speaker cites years of relevant fieldwork, presents a chart and ends with a moving story. In which order do the main appeals appear?",
             "options": [
-                "Introduction, body, and conclusion",
-                "Primary, secondary, and tertiary sources",
-                "Thesis, antithesis, and synthesis",
-                "Logos (logical appeal), ethos (ethical appeal), and pathos (emotional appeal)"
+                "Logos, ethos, pathos",
+                "Pathos, logos, ethos",
+                "Ethos, pathos, logos",
+                "Ethos, logos, pathos"
             ],
             "correct": 3,
-            "explanation": "Aristotle identified logos (logical reasoning and evidence), ethos (the speaker's credibility and character), and pathos (emotional connection with the audience) as the three fundamental modes of persuasion. The strongest arguments balance all three."
+            "explanation": "Experience establishes credibility, the chart supports reasoning and the story invites an emotional response."
         },
         {
             "id": 6,
@@ -101,27 +101,27 @@
         },
         {
             "id": 9,
-            "question": "Why is addressing counterarguments considered a strength rather than a weakness in a thesis?",
+            "question": "A reviewer finds that a capstone paper ignores strong contrary evidence. Which revision best strengthens its argument?",
             "options": [
-                "It makes the paper longer and therefore more impressive",
-                "It demonstrates intellectual honesty and makes your thesis more convincing by showing it can withstand the strongest objections",
-                "It shows you couldn't make up your mind about your position",
-                "It is required by citation rules but serves no argumentative purpose"
+                "Move all contrary evidence into an unrelated appendix",
+                "Cite the evidence, respond to it and narrow the thesis if necessary",
+                "Replace the counterargument with a weaker one",
+                "Repeat the original thesis in stronger language"
             ],
             "correct": 1,
-            "explanation": "Engaging honestly with the best opposing arguments demonstrates intellectual integrity and actually strengthens your position by showing it can withstand rigorous scrutiny. Following Proverbs 18:17, hearing 'both sides' produces stronger, more credible arguments."
+            "explanation": "A fair response tests the argument against its strongest challenge. Revising the thesis may make it more defensible."
         },
         {
             "id": 10,
-            "question": "What does Ecclesiastes 12:12-13 teach about the ultimate purpose of scholarship and learning?",
+            "question": "Which final check best protects the integrity of a thesis before submission?",
             "options": [
-                "That all knowledge and study must ultimately point to fearing God and keeping His commandments",
-                "That academic achievement is the highest goal in life",
-                "That education is pointless and should be avoided",
-                "That Christians should only study the Bible and ignore other subjects"
+                "Trace each quotation to its source and match each citation to a reference",
+                "Remove every passage that complicates the argument",
+                "Increase the number of pages without checking evidence",
+                "Leave the bibliography unchanged after removing sources"
             ],
             "correct": 0,
-            "explanation": "Solomon concludes that while there is 'no end' to the making of books and study, the ultimate purpose of all human knowledge is to fear God and keep His commandments. Scholarship is valuable, but it must be kept in its proper perspective under God's authority."
+            "explanation": "A reader should be able to locate quoted evidence. Checking the text against the reference list catches omissions and misattributions."
         }
     ]
 }

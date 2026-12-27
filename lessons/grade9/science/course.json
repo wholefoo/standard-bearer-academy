@@ -10,5 +10,31 @@
             "lessons": ["cell_structure", "cell_processes", "genetics_heredity", "dna_blueprint", "body_systems", "ecology_stewardship"]
         }
     ],
-    "quiz_id": "biology_quiz"
+    "quiz_id": "biology_quiz",
+    "assessment": {
+        "cell_structure": {
+            "task": "Connect three cell structures to their functions.",
+            "questions": [1, 2]
+        },
+        "cell_processes": {
+            "task": "Compare two processes that move materials across membranes.",
+            "questions": [3]
+        },
+        "genetics_heredity": {
+            "task": "Use a simple inheritance diagram to interpret a trait.",
+            "questions": [4, 9]
+        },
+        "dna_blueprint": {
+            "task": "Explain the relationship between DNA and inherited information.",
+            "questions": [5, 6]
+        },
+        "body_systems": {
+            "task": "Trace an interaction between body systems.",
+            "questions": [7]
+        },
+        "ecology_stewardship": {
+            "task": "Calculate an energy transfer and explain a stewardship implication.",
+            "questions": [8, 10]
+        }
+    }
 }

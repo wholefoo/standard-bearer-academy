@@ -10,5 +10,28 @@
             "lessons": ["fall", "winter", "spring", "summer", "weather"]
         }
     ],
-    "quiz_id": "seasons_quiz"
+    "quiz_id": "seasons_quiz",
+    "assessment": {
+        "fall": {
+            "task": "Name two changes in trees during fall.",
+            "questions": [1]
+        },
+        "winter": {
+            "task": "Draw a winter scene and explain one clothing choice.",
+            "questions": [2]
+        },
+        "spring": {
+            "task": "Describe two signs of new growth in spring.",
+            "questions": [3]
+        },
+        "summer": {
+            "task": "Compare a summer day with a winter day.",
+            "questions": [4]
+        },
+        "weather": {
+            "task": "Draw today's weather and name one clue that supports the picture.",
+            "questions": [5],
+            "evidence": "The child names what is visible, such as a moving flag, and connects it to a weather condition."
+        }
+    }
 }

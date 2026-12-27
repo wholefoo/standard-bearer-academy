@@ -7,8 +7,55 @@
         {
             "id": "community",
             "title": "My Community",
-            "lessons": ["rules_and_laws", "community_helpers", "our_leaders", "being_a_good_neighbor", "our_country"]
+            "lessons": [
+                "rules_and_laws",
+                "community_helpers",
+                "our_leaders",
+                "being_a_good_neighbor",
+                "our_country"
+            ]
         }
     ],
-    "quiz_id": "community_quiz"
+    "quiz_id": "community_quiz",
+    "assessment": {
+        "rules_and_laws": {
+            "task": "State a rule and explain how it prevents a problem.",
+            "questions": [
+                1
+            ],
+            "evidence": "Ask what might happen without the rule. The reason should match the specific risk."
+        },
+        "community_helpers": {
+            "task": "Match three helpers to the needs they serve.",
+            "questions": [
+                2
+            ],
+            "evidence": "Try a fire, a missing library book and a letter to deliver. Ask which helper fits each need."
+        },
+        "our_leaders": {
+            "task": "Match a mayor, governor and president to the places they serve.",
+            "questions": [
+                3,
+                5,
+                8
+            ],
+            "evidence": "Use town, state and country cards. Accept local differences and compare with the U.S. examples."
+        },
+        "being_a_good_neighbor": {
+            "task": "Act out a neighborly response and explain how it shows love.",
+            "questions": [
+                4,
+                7
+            ],
+            "evidence": "Ask how the person being helped might feel. Look for an action and a reason."
+        },
+        "our_country": {
+            "task": "Name one freedom in the United States and give an example of using it.",
+            "questions": [
+                6
+            ],
+            "evidence": "Distinguish being free to choose a place of worship from choosing for someone else."
+        }
+    },
+    "readiness": "Start with home and classroom rules. Use a map to place a town inside a state and a state inside the United States. Compare with local names for these roles."
 }

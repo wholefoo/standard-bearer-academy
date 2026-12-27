@@ -10,5 +10,32 @@
             "lessons": ["functions_graphs", "polynomial_rational", "exponential_logarithmic", "trigonometry", "sequences_series", "limits_intro"]
         }
     ],
-    "quiz_id": "math_quiz"
+    "quiz_id": "math_quiz",
+    "assessment": {
+        "functions_graphs": {
+            "task": "Use the vertical line test and determine a function's domain.",
+            "questions": [1, 2]
+        },
+        "polynomial_rational": {
+            "task": "Relate zeros and asymptotes to a function's graph.",
+            "questions": [3]
+        },
+        "exponential_logarithmic": {
+            "task": "Solve an exponential equation and check the result.",
+            "questions": [4, 5]
+        },
+        "trigonometry": {
+            "task": "Locate a specified angle on the unit circle and explain its coordinates.",
+            "questions": [6]
+        },
+        "sequences_series": {
+            "task": "Distinguish arithmetic and geometric series and compute each sum.",
+            "questions": [7, 8, 10]
+        },
+        "limits_intro": {
+            "task": "Evaluate a removable limit and distinguish it from the function value.",
+            "questions": [9],
+            "evidence": "Factor x² − 4 and cancel only for x different from 2. The limit is 4 even though the original expression is undefined at 2."
+        }
+    }
 }

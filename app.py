@@ -291,6 +291,9 @@ def quiz(grade, subject):
     response = make_response(render_template(
         "static_quiz.html" if g.get("static_export") else "quiz.html", questions=quiz_data["questions"], quiz_data=quiz_data,
         grade=grade, subject=subject, grade_info=grade_info, subject_info=subject_info,
+        review_lessons={qid: (lesson_id, item["task"])
+                        for lesson_id, item in course_data.get("assessment", {}).items()
+                        for qid in item["questions"]},
         learner=learner, selection=learner["selection_key"] if learner else
         ("practice" if token else "guest")))
     response.headers["Cache-Control"] = "private, no-store"

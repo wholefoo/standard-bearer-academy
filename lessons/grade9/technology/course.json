@@ -7,8 +7,60 @@
         {
             "id": "unit1",
             "title": "Unit 1: Computer Science Foundations — Order in God's Digital Creation",
-            "lessons": ["history_computing", "binary_data", "algorithms", "programming_languages", "software_development", "faith_technology"]
+            "lessons": [
+                "history_computing",
+                "binary_data",
+                "algorithms",
+                "programming_languages",
+                "software_development",
+                "faith_technology"
+            ]
         }
     ],
-    "quiz_id": "technology_quiz"
+    "quiz_id": "technology_quiz",
+    "assessment": {
+        "history_computing": {
+            "task": "Sequence three computing milestones and identify the problem each addressed.",
+            "questions": [
+                1
+            ],
+            "evidence": "Require a sequence from the lesson, one problem per milestone and an explanation of how a later development changed the work."
+        },
+        "binary_data": {
+            "task": "Convert an unsigned byte between binary and decimal.",
+            "questions": [
+                2,
+                3,
+                9
+            ]
+        },
+        "algorithms": {
+            "task": "Trace two searches on the same sorted list and compare steps.",
+            "questions": [
+                4
+            ],
+            "evidence": "Use a sorted list of eight numbers. Record which entries each method inspects before finding the same target."
+        },
+        "programming_languages": {
+            "task": "Compare two programming languages for a chosen task.",
+            "questions": [
+                5,
+                6
+            ]
+        },
+        "software_development": {
+            "task": "Design a test plan for a small program.",
+            "questions": [
+                7,
+                8
+            ]
+        },
+        "faith_technology": {
+            "task": "Evaluate a technology decision using a biblical principle and a likely consequence.",
+            "questions": [
+                10
+            ],
+            "evidence": "Name one affected person, a principle with a reference and a likely consequence of the proposed decision."
+        }
+    }
 }

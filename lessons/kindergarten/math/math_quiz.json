@@ -6,35 +6,60 @@
         {
             "id": 1,
             "question": "What number comes after 10?",
-            "options": ["11", "9", "20", "15"],
+            "options": [
+                "11",
+                "9",
+                "20",
+                "15"
+            ],
             "correct": 0,
             "explanation": "11 comes right after 10! It is ten and one more."
         },
         {
             "id": 2,
-            "question": "What shape is the sun?",
-            "options": ["Circle", "Triangle", "Square", "Rectangle"],
+            "question": "Which flat shape has three straight sides and three corners?",
+            "options": [
+                "Triangle",
+                "Circle",
+                "Square",
+                "Rectangle"
+            ],
             "correct": 0,
-            "explanation": "The sun is shaped like a circle! Circles are round with no corners."
+            "explanation": "Trace a triangle and count each turn. You make three turns before you get back to the start."
         },
         {
             "id": 3,
-            "question": "How many sides does a triangle have?",
-            "options": ["2", "4", "3", "5"],
+            "question": "What is the last number you say when you count a full row of ten dots?",
+            "options": [
+                "9",
+                "11",
+                "10",
+                "12"
+            ],
             "correct": 2,
-            "explanation": "A triangle has 3 sides and 3 corners!"
+            "explanation": "Touch one dot for each number. The last number tells how many dots are in the row."
         },
         {
             "id": 4,
             "question": "What colors are in God's rainbow?",
-            "options": ["Only blue", "Red, orange, yellow, green, blue, and purple", "Black and white", "Only red"],
+            "options": [
+                "Only blue",
+                "Red, orange, yellow, green, blue, and purple",
+                "Black and white",
+                "Only red"
+            ],
             "correct": 1,
             "explanation": "God's rainbow has many beautiful colors: red, orange, yellow, green, blue, and purple!"
         },
         {
             "id": 5,
             "question": "What does sorting mean?",
-            "options": ["Mixing everything up", "Counting to 10", "Throwing things away", "Putting things in groups"],
+            "options": [
+                "Mixing everything up",
+                "Counting to 10",
+                "Throwing things away",
+                "Putting things in groups"
+            ],
             "correct": 3,
             "explanation": "Sorting means putting things in groups — by color, size, or shape. God is a God of order!"
         }

@@ -10,5 +10,34 @@
             "lessons": ["what_is_wisdom", "psalms_praise", "psalms_comfort", "proverbs_guidance", "proverbs_character", "ecclesiastes"]
         }
     ],
-    "quiz_id": "bible_quiz"
+    "quiz_id": "bible_quiz",
+    "assessment": {
+        "what_is_wisdom": {
+            "task": "Distinguish knowledge from wisdom using a decision.",
+            "questions": [1, 5],
+            "evidence": "Give a fact and ask how it could guide a choice. The response should distinguish possessing information from using it well."
+        },
+        "psalms_praise": {
+            "task": "Identify two expressions of praise in a psalm.",
+            "questions": [2]
+        },
+        "psalms_comfort": {
+            "task": "Explain a comforting image from Psalm 23.",
+            "questions": [3]
+        },
+        "proverbs_guidance": {
+            "task": "Use a proverb to justify a choice between two actions.",
+            "questions": [4],
+            "evidence": "Name the specific proverb, the alternatives and the part of the proverb that supports the decision."
+        },
+        "proverbs_character": {
+            "task": "Explain how an honest action builds a good reputation.",
+            "questions": [6],
+            "evidence": "Ask how admitting a mistake today can affect trust tomorrow. Connect the example to a good name in Proverbs 22."
+        },
+        "ecclesiastes": {
+            "task": "Connect a passage about seasons to a change in life.",
+            "questions": [7, 8]
+        }
+    }
 }

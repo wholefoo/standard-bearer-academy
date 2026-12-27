@@ -10,5 +10,32 @@
             "lessons": ["counting_1_5", "counting_6_10", "shapes", "colors", "big_small"]
         }
     ],
-    "quiz_id": "math_quiz"
+    "quiz_id": "math_quiz",
+    "assessment": {
+        "counting_1_5": {
+            "task": "Touch each of five objects once and tell how many.",
+            "questions": [1],
+            "evidence": "Each object gets one touch and the final number is five."
+        },
+        "counting_6_10": {
+            "task": "Count ten objects and show a set of eight.",
+            "questions": [5],
+            "evidence": "Have the child stop at eight before continuing to ten, without skipping six or seven."
+        },
+        "shapes": {
+            "task": "Find a circle and a triangle and trace their edges.",
+            "questions": [2],
+            "evidence": "Look for one curved outline and three straight edges. Let the child trace a lid and a paper triangle."
+        },
+        "colors": {
+            "task": "Match three colored cards to objects of the same colors.",
+            "questions": [3],
+            "evidence": "Use three familiar colors. Accept matching by pointing instead of naming aloud."
+        },
+        "big_small": {
+            "task": "Point to the larger and smaller of two objects.",
+            "questions": [4],
+            "evidence": "Switch the positions of two different-sized cups and check that the child still selects the larger one."
+        }
+    }
 }

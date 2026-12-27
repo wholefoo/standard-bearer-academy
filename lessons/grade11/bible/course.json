@@ -7,8 +7,58 @@
         {
             "id": "unit1",
             "title": "Unit 1: Biblical vs. Secular Thinking",
-            "lessons": ["what_is_worldview", "biblical_worldview", "naturalism_materialism", "moral_relativism", "postmodernism", "defending_biblical_worldview"]
+            "lessons": [
+                "what_is_worldview",
+                "biblical_worldview",
+                "naturalism_materialism",
+                "moral_relativism",
+                "postmodernism",
+                "defending_biblical_worldview"
+            ]
         }
     ],
-    "quiz_id": "worldview_quiz"
+    "quiz_id": "worldview_quiz",
+    "assessment": {
+        "what_is_worldview": {
+            "task": "Contrast two worldviews by their answers to a question about purpose.",
+            "questions": [
+                1
+            ],
+            "evidence": "Use the same question for both views. Give a premise and show how it leads to each view's response."
+        },
+        "biblical_worldview": {
+            "task": "Connect four stages of the biblical narrative to a moral question.",
+            "questions": [
+                2,
+                8
+            ]
+        },
+        "naturalism_materialism": {
+            "task": "Reconstruct Lewis's argument about reason and state one objection.",
+            "questions": [
+                3,
+                4
+            ]
+        },
+        "moral_relativism": {
+            "task": "Distinguish a descriptive claim about cultures from a moral obligation.",
+            "questions": [
+                5,
+                7
+            ]
+        },
+        "postmodernism": {
+            "task": "Analyze a claim about power and truth using a counterexample.",
+            "questions": [
+                6
+            ]
+        },
+        "defending_biblical_worldview": {
+            "task": "Draft a respectful response to a challenge to Christian belief.",
+            "questions": [
+                9,
+                10
+            ]
+        }
+    }
 }

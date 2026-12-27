@@ -10,5 +10,31 @@
             "lessons": ["renting_buying_home", "car_maintenance", "legal_basics", "community_involvement", "marriage_preparation", "adulting_with_purpose"]
         }
     ],
-    "quiz_id": "life_skills_quiz"
+    "quiz_id": "life_skills_quiz",
+    "assessment": {
+        "renting_buying_home": {
+            "task": "Compare costs and responsibilities in two fictional housing scenarios.",
+            "questions": [1, 2]
+        },
+        "car_maintenance": {
+            "task": "Use a sample maintenance schedule to identify upcoming tasks.",
+            "questions": [3]
+        },
+        "legal_basics": {
+            "task": "Identify responsibilities in a sample agreement and questions for a professional.",
+            "questions": [4, 5]
+        },
+        "community_involvement": {
+            "task": "Plan a service project with roles and a timeline.",
+            "questions": [6]
+        },
+        "marriage_preparation": {
+            "task": "Compare two responses to a fictional household disagreement.",
+            "questions": [7, 8]
+        },
+        "adulting_with_purpose": {
+            "task": "Draft a transition plan with priorities and checkpoints.",
+            "questions": [9, 10]
+        }
+    }
 }

@@ -10,5 +10,31 @@
             "lessons": ["anglo_saxon", "medieval_lit", "shakespeare", "puritan_milton", "romantic_victorian", "modern_british"]
         }
     ],
-    "quiz_id": "literature_quiz"
+    "quiz_id": "literature_quiz",
+    "assessment": {
+        "anglo_saxon": {
+            "task": "Analyze a feature of Anglo-Saxon verse.",
+            "questions": [1, 2]
+        },
+        "medieval_lit": {
+            "task": "Explain a medieval narrator's use of irony.",
+            "questions": [3]
+        },
+        "shakespeare": {
+            "task": "Trace a conflict through two speeches in a play.",
+            "questions": [5]
+        },
+        "puritan_milton": {
+            "task": "Explain a theological theme in a passage by Milton.",
+            "questions": [4, 6]
+        },
+        "romantic_victorian": {
+            "task": "Contrast two periods' treatments of nature.",
+            "questions": [7]
+        },
+        "modern_british": {
+            "task": "Support a reading of a modern British text with two details.",
+            "questions": [8, 9, 10]
+        }
+    }
 }

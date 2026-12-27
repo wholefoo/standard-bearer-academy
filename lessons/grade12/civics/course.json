@@ -7,8 +7,57 @@
         {
             "id": "unit1",
             "title": "Unit 1: Economics & Free Enterprise — Biblical Stewardship in the Marketplace",
-            "lessons": ["stewardship", "free_enterprise", "supply_demand", "money_banking", "govt_economy", "personal_finance"]
+            "lessons": [
+                "stewardship",
+                "free_enterprise",
+                "supply_demand",
+                "money_banking",
+                "govt_economy",
+                "personal_finance"
+            ]
         }
     ],
-    "quiz_id": "economics_quiz"
+    "quiz_id": "economics_quiz",
+    "assessment": {
+        "stewardship": {
+            "task": "Explain opportunity cost in a stewardship decision.",
+            "questions": [
+                1
+            ]
+        },
+        "free_enterprise": {
+            "task": "Describe how incentives affect two participants in an exchange.",
+            "questions": [
+                2,
+                8
+            ]
+        },
+        "supply_demand": {
+            "task": "Graph a demand shift and predict the effect on equilibrium.",
+            "questions": [
+                4
+            ]
+        },
+        "money_banking": {
+            "task": "Trace a transaction through a banking system.",
+            "questions": [
+                3,
+                5,
+                6
+            ]
+        },
+        "govt_economy": {
+            "task": "Compare two proposed economic policies using a stated criterion.",
+            "questions": [
+                7
+            ]
+        },
+        "personal_finance": {
+            "task": "Build and defend a fictional household budget.",
+            "questions": [
+                9,
+                10
+            ]
+        }
+    }
 }

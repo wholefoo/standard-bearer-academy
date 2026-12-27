@@ -7,8 +7,62 @@
         {
             "id": "creation_station",
             "title": "Creation Station Projects",
-            "lessons": ["plant_growing", "sun_prints", "paper_mache_earth", "magnet_exploration", "bird_feeder", "rain_gauge"]
+            "lessons": [
+                "plant_growing",
+                "sun_prints",
+                "paper_mache_earth",
+                "magnet_exploration",
+                "bird_feeder",
+                "rain_gauge"
+            ]
         }
     ],
-    "quiz_id": "art_science_quiz"
+    "quiz_id": "art_science_quiz",
+    "assessment": {
+        "plant_growing": {
+            "task": "Draw a bean plant on two dates and label one change.",
+            "questions": [
+                1
+            ],
+            "evidence": "Compare two dated pictures. Accept no change if the observations support it. Ask which part appeared first."
+        },
+        "sun_prints": {
+            "task": "Compare covered and uncovered paper and explain the difference.",
+            "questions": [
+                2
+            ],
+            "evidence": "Ask which shape was covered and why the paper there stayed darker. Accept a prediction if the color did not fade."
+        },
+        "paper_mache_earth": {
+            "task": "Label one ocean and one continent on a globe and show which surface covers more area.",
+            "questions": [
+                3
+            ],
+            "evidence": "Look for two accurate labels and more area colored for water. Ask what the model leaves out."
+        },
+        "magnet_exploration": {
+            "task": "Predict and test which of five objects a magnet attracts and record the results.",
+            "questions": [
+                4,
+                7
+            ],
+            "evidence": "Ask the learner to sort the results by observation, then compare one result with a prediction."
+        },
+        "bird_feeder": {
+            "task": "Draw a feeder and tell how its design lets birds reach food.",
+            "questions": [
+                5
+            ],
+            "evidence": "Have the child point to the perch and tray. Test whether a paper bird can reach the food from the perch."
+        },
+        "rain_gauge": {
+            "task": "Read a rain gauge and compare the depth of water on two days.",
+            "questions": [
+                6,
+                8
+            ],
+            "evidence": "Start each measurement at zero. Check the units and ask which day had more rain and by how much."
+        }
+    },
+    "readiness": "Check that the child can compare two pictures and use words such as more and less. Model a prediction with a drawing before the first observation."
 }

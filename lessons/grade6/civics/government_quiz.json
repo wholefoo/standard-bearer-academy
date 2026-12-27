@@ -65,27 +65,27 @@
         },
         {
             "id": 6,
-            "question": "What was the significance of the Mayflower Compact?",
+            "question": "A town posts its laws where residents can read them. Which benefit of Rome's written law does this illustrate?",
             "options": [
-                "It was the first act of self-government in America, where the Pilgrims covenanted together to form a civil government",
-                "It was a trade agreement between the Pilgrims and Native Americans",
-                "It declared independence from England",
-                "It established the first monarchy in America"
+                "Citizens can check the rule officials apply to them",
+                "Every resident now holds public office",
+                "All punishments become identical",
+                "Laws can no longer be amended"
             ],
             "correct": 0,
-            "explanation": "The Mayflower Compact (1620) was a covenant in which the Pilgrims agreed to form a government based on consent and mutual agreement before God — a pioneering act of self-government that foreshadowed the American system."
+            "explanation": "Publishing rules gives people a common reference for challenging inconsistent treatment. Written law alone does not guarantee equality."
         },
         {
             "id": 7,
-            "question": "According to the Declaration of Independence, where do human rights come from?",
+            "question": "A founder claims that government exists to secure rights. Which conclusion follows from the Declaration's reasoning?",
             "options": [
-                "From the British Parliament",
-                "From the U.S. Constitution",
-                "From the Creator — God",
-                "From the majority vote of citizens"
+                "Officials create rights when they issue a permit",
+                "A majority vote creates every human right",
+                "People possess rights before officials act to protect them",
+                "Only elected representatives possess rights"
             ],
             "correct": 2,
-            "explanation": "The Declaration states that all men 'are endowed by their Creator with certain unalienable Rights.' This means rights come from God, not from government, and therefore no government can legitimately take them away."
+            "explanation": "The Declaration identifies the Creator as the source of rights and describes securing those rights as a purpose of government."
         },
         {
             "id": 8,

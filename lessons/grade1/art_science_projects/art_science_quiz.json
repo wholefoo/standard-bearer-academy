@@ -5,59 +5,99 @@
     "questions": [
         {
             "id": 1,
-            "question": "What does a seed need to grow into a plant?",
-            "options": ["Water, soil, and sunlight", "Only darkness", "Just air", "Only a pot"],
+            "question": "Our bean has leaves now. Which plan gives it light and water without soaking its roots?",
+            "options": [
+                "Set it near a bright window and keep the soil damp",
+                "Keep it in a dark box with damp soil",
+                "Put it in a sunny spot and leave the soil dry",
+                "Keep the whole plant under water"
+            ],
             "correct": 0,
-            "explanation": "God designed seeds to grow when they receive water, soil, and sunlight. These are the things every plant needs to live and grow."
+            "explanation": "Leaves use light as the plant makes food. Damp soil provides water and leaves room for air."
         },
         {
             "id": 2,
             "question": "What happens to construction paper left in the sun?",
-            "options": ["It gets darker", "Nothing happens", "It turns white", "The color fades"],
+            "options": [
+                "It gets darker",
+                "Nothing happens",
+                "It turns white",
+                "The color fades"
+            ],
             "correct": 3,
             "explanation": "Sunlight is powerful and causes the color on construction paper to fade. Objects placed on the paper block the sunlight and keep those spots dark."
         },
         {
             "id": 3,
-            "question": "What covers most of the Earth's surface?",
-            "options": ["Land", "Sand", "Water", "Ice"],
+            "question": "Which choice makes a model globe look most like Earth?",
+            "options": [
+                "Equal areas of ocean and land",
+                "One small patch of ocean",
+                "More blue ocean than land",
+                "Only land with no ocean"
+            ],
             "correct": 2,
-            "explanation": "About 70 percent of Earth's surface is covered with water. God filled the oceans, rivers, and lakes with water that all living things need."
+            "explanation": "Water covers more of Earth than dry land. Use more blue than green and brown together."
         },
         {
             "id": 4,
             "question": "What kinds of objects do magnets attract?",
-            "options": ["Iron and steel objects", "Paper objects", "Wooden objects", "Plastic objects"],
+            "options": [
+                "Iron and steel objects",
+                "Paper objects",
+                "Wooden objects",
+                "Plastic objects"
+            ],
             "correct": 0,
             "explanation": "God designed magnetism to work with metals like iron and steel. Magnets do not attract wood, paper, or plastic."
         },
         {
             "id": 5,
-            "question": "What did Jesus say about God and the birds?",
-            "options": ["Birds take care of themselves", "We should not watch birds", "Birds are not important", "God feeds the birds"],
+            "question": "A paper bird cannot reach the seed in your feeder model. What change would help?",
+            "options": [
+                "Move the perch farther away",
+                "Cover the tray with a solid lid",
+                "Put the tray under the base",
+                "Move the perch next to the seed tray"
+            ],
             "correct": 3,
-            "explanation": "Jesus said to look at the birds because God feeds them, even though they do not plant or harvest. He cares for us even more (Matthew 6:26)."
+            "explanation": "A perch close to the tray lets a bird stand and reach food with its beak."
         },
         {
             "id": 6,
             "question": "What does a rain gauge measure?",
-            "options": ["Temperature", "Wind speed", "How much rain falls", "Cloud shapes"],
+            "options": [
+                "Temperature",
+                "Wind speed",
+                "How much rain falls",
+                "Cloud shapes"
+            ],
             "correct": 2,
             "explanation": "A rain gauge measures how much rain falls in a certain area. It helps us see how much water God sends to the Earth."
         },
         {
             "id": 7,
             "question": "What happens when you put two north poles of a magnet together?",
-            "options": ["They stick together", "They push apart", "Nothing happens", "They break"],
+            "options": [
+                "They stick together",
+                "They push apart",
+                "Nothing happens",
+                "They break"
+            ],
             "correct": 1,
             "explanation": "When two of the same poles (north-north or south-south) are brought together, they push apart. This is called repelling."
         },
         {
             "id": 8,
-            "question": "Why did God create the water cycle?",
-            "options": ["To make floods", "To keep water moving so living things have what they need", "To make rivers dry up", "To fill swimming pools"],
+            "question": "A rain gauge holds 2 cm on Monday. After you empty it, it collects 5 cm on Tuesday. How much more fell on Tuesday?",
+            "options": [
+                "2 cm",
+                "3 cm",
+                "5 cm",
+                "7 cm"
+            ],
             "correct": 1,
-            "explanation": "God designed the water cycle so that water evaporates, forms clouds, and falls as rain. This keeps water moving to provide for all living things on Earth."
+            "explanation": "Compare the depths by subtracting. Five centimeters minus two centimeters leaves three centimeters."
         }
     ]
 }

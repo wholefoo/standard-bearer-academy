@@ -44,6 +44,12 @@
         {% elif progress.unavailable %}
         <p class="learner-notice">Progress is unavailable. You can still open any lesson.</p>
         {% endif %}
+        {% if course_data.readiness %}
+        <section class="learner-notice">
+            <h3>Before you begin</h3>
+            <p>{{ course_data.readiness }}</p>
+        </section>
+        {% endif %}
         {% if lessons %}
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
             <h3 style="color: var(--primary);">Lesson Plans</h3>

@@ -10,5 +10,32 @@
             "lessons": ["programming_concepts", "variables_logic", "loops_functions", "simple_projects", "problem_solving", "ethics_in_code"]
         }
     ],
-    "quiz_id": "technology_quiz"
+    "quiz_id": "technology_quiz",
+    "assessment": {
+        "programming_concepts": {
+            "task": "Trace a sequence of program instructions.",
+            "questions": [1]
+        },
+        "variables_logic": {
+            "task": "Predict the result of a Boolean condition.",
+            "questions": [2, 3]
+        },
+        "loops_functions": {
+            "task": "Write a function containing a bounded loop.",
+            "questions": [4]
+        },
+        "simple_projects": {
+            "task": "Build a small calculation and test it with two inputs.",
+            "questions": [5],
+            "evidence": "Use a basket with two prices and an empty basket. Record expected and observed totals and explain any difference."
+        },
+        "problem_solving": {
+            "task": "Decompose a problem into three testable steps.",
+            "questions": [6, 7]
+        },
+        "ethics_in_code": {
+            "task": "Explain how attribution respects another programmer's work.",
+            "questions": [8]
+        }
+    }
 }

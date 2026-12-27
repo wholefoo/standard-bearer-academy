@@ -10,5 +10,33 @@
             "lessons": ["god_given_rights", "bill_of_rights", "civic_duties", "community_service", "state_government", "being_informed"]
         }
     ],
-    "quiz_id": "civics_quiz"
+    "quiz_id": "civics_quiz",
+    "assessment": {
+        "god_given_rights": {
+            "task": "Distinguish a right from a privilege using two examples.",
+            "questions": [1, 2],
+            "evidence": "Ask whether a school reward and a person's liberty have the same source. Look for a reason for the distinction."
+        },
+        "bill_of_rights": {
+            "task": "Match two freedoms to their amendments.",
+            "questions": [3, 4]
+        },
+        "civic_duties": {
+            "task": "Sort four civic actions into duties and voluntary responsibilities.",
+            "questions": [5]
+        },
+        "community_service": {
+            "task": "Plan a service project and name the need it addresses.",
+            "questions": [6],
+            "evidence": "Require a specific need, an action that meets it and a way to tell whom the action helped."
+        },
+        "state_government": {
+            "task": "Match a state office to a decision it makes.",
+            "questions": [7]
+        },
+        "being_informed": {
+            "task": "Compare two accounts of one event and identify their sources.",
+            "questions": [8]
+        }
+    }
 }

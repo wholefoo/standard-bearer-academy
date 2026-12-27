@@ -10,5 +10,31 @@
             "lessons": ["elements_of_narrative", "world_building", "writing_moral_complexity", "flash_fiction", "scriptwriting", "the_christian_storyteller"]
         }
     ],
-    "quiz_id": "creative_writing_quiz"
+    "quiz_id": "creative_writing_quiz",
+    "assessment": {
+        "elements_of_narrative": {
+            "task": "Structure a scene around a reversal.",
+            "questions": [1]
+        },
+        "world_building": {
+            "task": "Show how a setting constrains a character.",
+            "questions": [2, 10]
+        },
+        "writing_moral_complexity": {
+            "task": "Write a choice involving competing obligations.",
+            "questions": [3, 9]
+        },
+        "flash_fiction": {
+            "task": "Revise a short story to remove unnecessary exposition.",
+            "questions": [4, 8]
+        },
+        "scriptwriting": {
+            "task": "Convert a prose scene into dialogue and stage directions.",
+            "questions": [5]
+        },
+        "the_christian_storyteller": {
+            "task": "Explain how a narrative choice reveals a Christian theme.",
+            "questions": [6, 7]
+        }
+    }
 }

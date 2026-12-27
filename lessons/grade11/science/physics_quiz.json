@@ -31,15 +31,15 @@
         },
         {
             "id": 3,
-            "question": "The Law of Conservation of Energy states that energy:",
+            "question": "A cart starts with 60 J of gravitational potential energy and zero kinetic energy. It loses 20 J of potential energy without friction. What is its kinetic energy now?",
             "options": [
-                "Can be created but not destroyed",
-                "Can be destroyed but not created",
-                "Cannot be created or destroyed, only transformed",
-                "Increases over time in a closed system"
+                "40 J",
+                "60 J",
+                "20 J",
+                "80 J"
             ],
             "correct": 2,
-            "explanation": "The Law of Conservation of Energy states that energy cannot be created or destroyed by natural processes — it can only be transformed from one form to another."
+            "explanation": "With no energy transferred out of the system, the decrease in potential energy equals the increase in kinetic energy."
         },
         {
             "id": 4,

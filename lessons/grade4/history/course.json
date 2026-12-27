@@ -10,5 +10,32 @@
             "lessons": ["columbus", "pilgrims", "founders", "declaration", "constitution", "one_nation"]
         }
     ],
-    "quiz_id": "heritage_quiz"
+    "quiz_id": "heritage_quiz",
+    "assessment": {
+        "columbus": {
+            "task": "Map Columbus's first voyage and distinguish European and Indigenous place names.",
+            "questions": [1]
+        },
+        "pilgrims": {
+            "task": "Explain the purpose of the Mayflower Compact.",
+            "questions": [2, 3]
+        },
+        "founders": {
+            "task": "Match two founders to their contributions.",
+            "questions": [8]
+        },
+        "declaration": {
+            "task": "Distinguish the source of rights from the job of government in the Declaration.",
+            "questions": [4]
+        },
+        "constitution": {
+            "task": "Diagram three constitutional branches and one limit on each.",
+            "questions": [5, 6],
+            "evidence": "Accept a labeled three-branch diagram with an example of a restraint on each. Ask which branch applies the restraint."
+        },
+        "one_nation": {
+            "task": "Explain one national motto in its historical setting.",
+            "questions": [7]
+        }
+    }
 }

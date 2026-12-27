@@ -1,5 +1,7 @@
 """Exercise a newly built archive with no Flask endpoints available."""
 from hashlib import sha256
+from html import unescape
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -28,6 +30,29 @@ class StaticBrowserTest(unittest.TestCase):
                        cwd=ROOT, check=True)
         archive = ZipFile(next(Path(folder.name).glob("*.zip")))
         self.addCleanup(archive.close)
+        # Check the entire archive, including courses outside the browser samples.
+        for item in content_loader.get_available_courses():
+            grade, subject = item["grade"], item["subject"]
+            course = content_loader.load_course(grade, subject)
+            key = f"{grade}/{subject}"
+            if grade == "grade1":
+                overview = unescape(archive.read(f"course/{key}.html").decode())
+                self.assertIn(course["readiness"], overview, key)
+            quiz = archive.read(f"quiz/{key}.html").decode()
+            expected = {}
+            for name, check in course["assessment"].items():
+                path = f"/lesson/{key}/{name}"
+                lesson = unescape(archive.read(path[1:] + ".html").decode())
+                self.assertIn(check["task"], lesson, path)
+                if "evidence" in check:
+                    self.assertIn(check["evidence"], lesson, path)
+                for number in check["questions"]:
+                    expected[str(number)] = path
+            actual = re.findall(r'data-question-id="(\d+)".*?class="review-lesson">\s*<a href="([^"]+)"',
+                                quiz, re.S)
+            self.assertEqual(len(actual), len(expected), key)
+            self.assertEqual(dict(actual), expected, key)
+
         unexpected = []
         css = archive.read("static/css/style.css")
         self.assertNotIn(b"\r", css)
@@ -77,6 +102,7 @@ class StaticBrowserTest(unittest.TestCase):
             answers = {str(q["id"]): (q["correct"] + int(i >= score)) % len(q["options"])
                        for i, q in enumerate(questions)}
             driver.get(f"{origin}/quiz/{grade}/{subject}")
+            self.assertFalse(driver.find_element("css selector", ".review-lesson").is_displayed())
             if score == 3:
                 driver.find_element("id", "shuffleChoices").click()
                 self.assertEqual(driver.find_element("id", "shuffleStatus").text, "Choices shuffled.")
@@ -93,6 +119,12 @@ class StaticBrowserTest(unittest.TestCase):
             self.assertFalse(driver.find_element("id", "shuffleChoices").is_enabled())
             for question in questions:
                 card = driver.find_element("css selector", f'[data-question-id="{question["id"]}"]')
+                link = card.find_element("css selector", ".review-lesson a")
+                self.assertTrue(link.is_displayed())
+                lesson = next(name for name, check in course["assessment"].items()
+                              if question["id"] in check["questions"])
+                self.assertEqual(link.get_attribute("href"), f"{origin}/lesson/{grade}/{subject}/{lesson}")
+                self.assertEqual(link.get_attribute("target"), "_blank")
                 label = card.find_element("css selector", ".option-label.correct")
                 self.assertEqual(label.text, question["options"][question["correct"]])
                 self.assertIn(question["explanation"], card.find_element("css selector", ".explanation").text)

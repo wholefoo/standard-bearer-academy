@@ -10,5 +10,31 @@
             "lessons": ["pentecost", "peter_preaches", "early_believers", "stephen", "paul_conversion", "missionary_journeys"]
         }
     ],
-    "quiz_id": "acts_quiz"
+    "quiz_id": "acts_quiz",
+    "assessment": {
+        "pentecost": {
+            "task": "Retell what happened at Pentecost in three steps.",
+            "questions": [1]
+        },
+        "peter_preaches": {
+            "task": "Summarize Peter's message and his listeners' response.",
+            "questions": [2]
+        },
+        "early_believers": {
+            "task": "Describe two ways early believers helped one another.",
+            "questions": [3]
+        },
+        "stephen": {
+            "task": "Explain Stephen's response to opposition.",
+            "questions": [4, 5]
+        },
+        "paul_conversion": {
+            "task": "Compare Saul's actions before and after the Damascus road.",
+            "questions": [6]
+        },
+        "missionary_journeys": {
+            "task": "Trace two stops on one of Paul's journeys.",
+            "questions": [7, 8]
+        }
+    }
 }

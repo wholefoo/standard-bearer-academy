@@ -10,5 +10,31 @@
             "lessons": ["louisiana_purchase", "lewis_and_clark", "trail_of_tears", "oregon_trail", "gold_rush", "transcontinental_railroad"]
         }
     ],
-    "quiz_id": "westward_quiz"
+    "quiz_id": "westward_quiz",
+    "assessment": {
+        "louisiana_purchase": {
+            "task": "Compare maps before and after the Louisiana Purchase.",
+            "questions": [1]
+        },
+        "lewis_and_clark": {
+            "task": "Trace the expedition and explain one contribution of Sacagawea.",
+            "questions": [2, 7]
+        },
+        "trail_of_tears": {
+            "task": "Identify the cause and two effects of forced removal.",
+            "questions": [3]
+        },
+        "oregon_trail": {
+            "task": "Plan a route and explain two challenges for travelers.",
+            "questions": [4]
+        },
+        "gold_rush": {
+            "task": "Compare the effects of the gold rush on two communities.",
+            "questions": [5]
+        },
+        "transcontinental_railroad": {
+            "task": "Locate the meeting point of the railroads and explain one change in travel.",
+            "questions": [6, 8]
+        }
+    }
 }

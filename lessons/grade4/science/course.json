@@ -7,8 +7,56 @@
         {
             "id": "astronomy",
             "title": "The Heavens Declare God's Glory",
-            "lessons": ["sun", "moon", "planets", "stars", "galaxies", "space_exploration"]
+            "lessons": [
+                "sun",
+                "moon",
+                "planets",
+                "stars",
+                "galaxies",
+                "space_exploration"
+            ]
         }
     ],
-    "quiz_id": "astronomy_quiz"
+    "quiz_id": "astronomy_quiz",
+    "assessment": {
+        "sun": {
+            "task": "Explain two ways sunlight affects Earth.",
+            "questions": [
+                1,
+                2
+            ]
+        },
+        "moon": {
+            "task": "Model why we see different Moon phases.",
+            "questions": [
+                3
+            ]
+        },
+        "planets": {
+            "task": "Order the planets and compare two features.",
+            "questions": [
+                4,
+                5
+            ]
+        },
+        "stars": {
+            "task": "Distinguish a star from a planet by its light source.",
+            "questions": [
+                6
+            ]
+        },
+        "galaxies": {
+            "task": "Draw a diagram placing our solar system within a galaxy.",
+            "questions": [
+                7
+            ],
+            "evidence": "Look for a solar system inside the Milky Way. Have the learner explain why a single star cannot stand for the entire galaxy."
+        },
+        "space_exploration": {
+            "task": "Sequence two milestones in lunar exploration.",
+            "questions": [
+                8
+            ]
+        }
+    }
 }

@@ -7,8 +7,57 @@
         {
             "id": "unit1",
             "title": "Unit 1: Ancient & Medieval History",
-            "lessons": ["creation_early_civilizations", "ancient_israel", "classical_greece", "roman_empire", "rise_of_christendom", "medieval_world"]
+            "lessons": [
+                "creation_early_civilizations",
+                "ancient_israel",
+                "classical_greece",
+                "roman_empire",
+                "rise_of_christendom",
+                "medieval_world"
+            ]
         }
     ],
-    "quiz_id": "history_quiz"
+    "quiz_id": "history_quiz",
+    "assessment": {
+        "creation_early_civilizations": {
+            "task": "Compare two early civilizations using settlement patterns.",
+            "questions": [
+                1
+            ]
+        },
+        "ancient_israel": {
+            "task": "Place two events from ancient Israel on a timeline.",
+            "questions": [
+                2,
+                3
+            ]
+        },
+        "classical_greece": {
+            "task": "Compare two models of Greek political participation.",
+            "questions": [
+                4
+            ]
+        },
+        "roman_empire": {
+            "task": "Trace an effect of Roman expansion.",
+            "questions": [
+                5,
+                6
+            ]
+        },
+        "rise_of_christendom": {
+            "task": "Connect a change in church status to its historical context.",
+            "questions": [
+                7
+            ]
+        },
+        "medieval_world": {
+            "task": "Explain how two medieval institutions divided authority.",
+            "questions": [
+                8,
+                9,
+                10
+            ]
+        }
+    }
 }

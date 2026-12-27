@@ -7,8 +7,56 @@
         {
             "id": "unit1",
             "title": "Unit 1: Life Science — The Miracle of Living Things",
-            "lessons": ["cells", "classification", "plants", "animals", "human_body", "ecosystems"]
+            "lessons": [
+                "cells",
+                "classification",
+                "plants",
+                "animals",
+                "human_body",
+                "ecosystems"
+            ]
         }
     ],
-    "quiz_id": "life_science_quiz"
+    "quiz_id": "life_science_quiz",
+    "assessment": {
+        "cells": {
+            "task": "Label three organelles and explain their functions.",
+            "questions": [
+                1,
+                7
+            ]
+        },
+        "classification": {
+            "task": "Classify two organisms by observable traits.",
+            "questions": [
+                3
+            ]
+        },
+        "plants": {
+            "task": "Diagram how a plant makes food.",
+            "questions": [
+                2
+            ]
+        },
+        "animals": {
+            "task": "Compare two animal adaptations and explain the benefit of each in its habitat.",
+            "questions": [
+                4
+            ],
+            "evidence": "Name the trait and give a reason it helps each animal in its habitat. Distinguish a shared trait from a difference."
+        },
+        "human_body": {
+            "task": "Explain how two organ systems cooperate.",
+            "questions": [
+                5
+            ]
+        },
+        "ecosystems": {
+            "task": "Predict one effect of removing a food-web connection.",
+            "questions": [
+                6,
+                8
+            ]
+        }
+    }
 }

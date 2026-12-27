@@ -10,5 +10,29 @@
             "lessons": ["following_rules", "being_kind", "sharing", "telling_truth", "helping_others"]
         }
     ],
-    "quiz_id": "civics_quiz"
+    "quiz_id": "civics_quiz",
+    "assessment": {
+        "following_rules": {
+            "task": "Act out one rule for taking turns.",
+            "questions": [1]
+        },
+        "being_kind": {
+            "task": "Show how to welcome a child who is playing alone.",
+            "questions": [2],
+            "evidence": "Look for an invitation in the child's own words or gestures."
+        },
+        "sharing": {
+            "task": "Divide four toy blocks fairly between two children.",
+            "questions": [3],
+            "evidence": "Each child ends with two blocks. Have the learner give them out one at a time."
+        },
+        "telling_truth": {
+            "task": "Tell what happened in a pretend spill without blaming someone else.",
+            "questions": [4]
+        },
+        "helping_others": {
+            "task": "Choose a cleanup job and show how to do it.",
+            "questions": [5]
+        }
+    }
 }

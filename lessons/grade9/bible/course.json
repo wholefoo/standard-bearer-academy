@@ -10,5 +10,33 @@
             "lessons": ["the_gospels", "life_of_christ", "acts_early_church", "pauline_epistles", "general_epistles", "revelation_hope"]
         }
     ],
-    "quiz_id": "nt_quiz"
+    "quiz_id": "nt_quiz",
+    "assessment": {
+        "the_gospels": {
+            "task": "Compare two Gospel accounts and cite a distinctive emphasis in each.",
+            "questions": [1],
+            "evidence": "Name the two accounts, identify a shared event or theme and cite a detail distinctive to each account."
+        },
+        "life_of_christ": {
+            "task": "Connect a teaching of Christ to a recorded encounter.",
+            "questions": [8]
+        },
+        "acts_early_church": {
+            "task": "Trace the church's expansion through two events in Acts.",
+            "questions": [2]
+        },
+        "pauline_epistles": {
+            "task": "Match a problem in a Pauline letter to Paul's proposed response.",
+            "questions": [3, 6],
+            "evidence": "Identify the recipients, quote or paraphrase the problem and explain how a passage from the letter responds."
+        },
+        "general_epistles": {
+            "task": "Compare faith and action in two epistles.",
+            "questions": [4, 5]
+        },
+        "revelation_hope": {
+            "task": "Explain how an image in Revelation conveys hope.",
+            "questions": [7, 9, 10]
+        }
+    }
 }

@@ -53,15 +53,15 @@
         },
         {
             "id": 5,
-            "question": "Why are marine fossils found on the tops of mountains?",
+            "question": "Which observation would be most useful to someone comparing the movement of ocean water at two shorelines?",
             "options": [
-                "Ancient people carried them there",
-                "The mountains were once covered by water during the Genesis Flood",
-                "Marine animals once lived at high altitudes",
-                "Wind carried the fossils to the mountaintops"
+                "A single photograph of a mountain",
+                "A record of tide heights at both sites over the same day",
+                "A list of rock colors from one inland site",
+                "The height of the tallest nearby tree"
             ],
             "correct": 1,
-            "explanation": "Marine fossils on mountaintops are best explained by the Genesis Flood, which covered the entire Earth with water. Marine organisms were buried in sediment that was later uplifted as mountains formed during and after the Flood."
+            "explanation": "Measurements taken at matching times make a comparison possible. Neither a single inland photograph nor a list of colors describes changes in water level."
         },
         {
             "id": 6,

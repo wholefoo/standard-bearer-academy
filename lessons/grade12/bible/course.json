@@ -10,5 +10,31 @@
             "lessons": ["worldview_integration", "vocation_calling", "marriage_family", "church_community", "cultural_engagement", "eternal_perspective"]
         }
     ],
-    "quiz_id": "capstone_quiz"
+    "quiz_id": "capstone_quiz",
+    "assessment": {
+        "worldview_integration": {
+            "task": "Apply a biblical principle to two fields of study.",
+            "questions": [1]
+        },
+        "vocation_calling": {
+            "task": "Compare two accounts of vocation using a concrete decision.",
+            "questions": [2, 3]
+        },
+        "marriage_family": {
+            "task": "Analyze a fictional family responsibility in light of a passage.",
+            "questions": [4, 5]
+        },
+        "church_community": {
+            "task": "Design a service response to a stated community need.",
+            "questions": [6]
+        },
+        "cultural_engagement": {
+            "task": "Respond to a cultural argument with evidence and charity.",
+            "questions": [7, 8]
+        },
+        "eternal_perspective": {
+            "task": "Explain how an eternal perspective changes a short-term decision.",
+            "questions": [9, 10]
+        }
+    }
 }

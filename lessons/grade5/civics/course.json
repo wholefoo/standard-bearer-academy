@@ -10,5 +10,32 @@
             "lessons": ["why_three_branches", "legislative_branch", "executive_branch", "judicial_branch", "checks_and_balances", "citizen_responsibility"]
         }
     ],
-    "quiz_id": "branches_quiz"
+    "quiz_id": "branches_quiz",
+    "assessment": {
+        "why_three_branches": {
+            "task": "Explain why the branches share power.",
+            "questions": [1, 8]
+        },
+        "legislative_branch": {
+            "task": "Compare the two chambers of Congress.",
+            "questions": [2, 5]
+        },
+        "executive_branch": {
+            "task": "Trace how an executive department carries out a law.",
+            "questions": [4]
+        },
+        "judicial_branch": {
+            "task": "Describe how a court resolves a dispute.",
+            "questions": [3]
+        },
+        "checks_and_balances": {
+            "task": "Show how a veto and an override check power.",
+            "questions": [6]
+        },
+        "citizen_responsibility": {
+            "task": "Propose a civic response to a local problem and identify the responsible office.",
+            "questions": [7],
+            "evidence": "Ask who can address the problem and what information the official would need. A report should identify the issue and place."
+        }
+    }
 }

@@ -16,7 +16,7 @@ from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile, ZipInfo
 from flask import g
 
 import content_loader as content
-from curriculum_audit import check_distribution, validate_lesson, validate_question
+from curriculum_audit import check_distribution, validate_assessment, validate_lesson, validate_question
 
 ROOT = Path(__file__).resolve().parent
 ORIGIN = "https://standardbeareracademy.com"
@@ -77,6 +77,7 @@ def catalog(grades):
             validate_question(q, f"{key}/{qid}.json Q{ident}")
             answers[ident] = [q["correct"], q["explanation"]]
         check_distribution(quiz["questions"], key)
+        validate_assessment(course, quiz["questions"], key)
         quizzes["/quiz/" + key] = answers
     root = Path(content.LESSONS_DIR)
     actual = {p.relative_to(root).as_posix() for p in root.rglob("*.json")}

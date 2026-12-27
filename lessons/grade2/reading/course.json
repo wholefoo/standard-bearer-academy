@@ -7,8 +7,56 @@
         {
             "id": "reading",
             "title": "Growing in Reading",
-            "lessons": ["vowel_teams", "prefixes_suffixes", "fluency", "comprehension", "bible_vocabulary", "story_writing"]
+            "lessons": [
+                "vowel_teams",
+                "prefixes_suffixes",
+                "fluency",
+                "comprehension",
+                "bible_vocabulary",
+                "story_writing"
+            ]
         }
     ],
-    "quiz_id": "reading_quiz"
+    "quiz_id": "reading_quiz",
+    "assessment": {
+        "vowel_teams": {
+            "task": "Read three words with vowel teams and underline each team.",
+            "questions": [
+                1
+            ]
+        },
+        "prefixes_suffixes": {
+            "task": "Explain how un- and -ful change two base words.",
+            "questions": [
+                2,
+                3
+            ],
+            "evidence": "Accept a new pair such as kind and unkind, then care and careful. Ask what the added part contributes."
+        },
+        "fluency": {
+            "task": "Read a paragraph twice and mark smoother phrases.",
+            "questions": [
+                4
+            ]
+        },
+        "comprehension": {
+            "task": "State a main idea and two supporting details.",
+            "questions": [
+                5
+            ]
+        },
+        "bible_vocabulary": {
+            "task": "Use two new Bible words in original sentences.",
+            "questions": [
+                6,
+                8
+            ]
+        },
+        "story_writing": {
+            "task": "Write a story with a beginning, middle and end.",
+            "questions": [
+                7
+            ]
+        }
+    }
 }

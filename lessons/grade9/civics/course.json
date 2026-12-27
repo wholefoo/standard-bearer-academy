@@ -10,5 +10,24 @@
             "lessons": ["1_1", "1_2", "1_3", "1_4"]
         }
     ],
-    "quiz_id": "unit1_quiz"
+    "quiz_id": "unit1_quiz",
+    "assessment": {
+        "1_1": {
+            "task": "Contrast two accounts of the source of authority.",
+            "questions": [1, 2]
+        },
+        "1_2": {
+            "task": "Distinguish a right from a privilege in two scenarios.",
+            "questions": [3, 4, 9]
+        },
+        "1_3": {
+            "task": "Analyze a safeguard against misuse of power.",
+            "questions": [5, 10]
+        },
+        "1_4": {
+            "task": "Diagram delegated authority in the Hebrew community using a passage.",
+            "questions": [6, 7, 8],
+            "evidence": "Identify who decides ordinary cases and who hears difficult ones in Exodus 18. Use arrows to show the path of an appeal."
+        }
+    }
 }

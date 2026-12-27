@@ -7,8 +7,71 @@
         {
             "id": "creation",
             "title": "The Seven Days of Creation",
-            "lessons": ["day1", "day2", "day3", "day4", "day5", "day6", "day7"]
+            "lessons": [
+                "day1",
+                "day2",
+                "day3",
+                "day4",
+                "day5",
+                "day6",
+                "day7"
+            ]
         }
     ],
-    "quiz_id": "creation_quiz"
+    "quiz_id": "creation_quiz",
+    "assessment": {
+        "day1": {
+            "task": "Draw and label the light and darkness in the first day of Genesis.",
+            "questions": [
+                1
+            ],
+            "evidence": "Ask the child to point to day and night and explain what was separated."
+        },
+        "day2": {
+            "task": "Draw the expanse between the waters and name the day described in Genesis.",
+            "questions": [
+                2
+            ],
+            "evidence": "Look for sky between two areas of water and the second day. Ask which parts come from the passage and which are observed today."
+        },
+        "day3": {
+            "task": "Sort three pictures into land, sea and plant life from Day 3.",
+            "questions": [
+                3,
+                8
+            ],
+            "evidence": "Use a stone, a wave and a tree as picture clues. Ask how a plant differs from the other two."
+        },
+        "day4": {
+            "task": "Name the lights described on Day 4 and give one way they mark time.",
+            "questions": [
+                4
+            ],
+            "evidence": "Accept the sun, moon and stars. Ask how a repeated change helps people mark a day or month."
+        },
+        "day5": {
+            "task": "Match a bird and a sea creature to the places described on Day 5.",
+            "questions": [
+                5
+            ],
+            "evidence": "Match the bird to the sky and the sea creature to the water. Ask for another example of each."
+        },
+        "day6": {
+            "task": "Name two groups described on Day 6 and explain what Genesis says about people.",
+            "questions": [
+                6,
+                10
+            ],
+            "evidence": "Name land animals and people. Listen for the child's own explanation of the image of God in Genesis."
+        },
+        "day7": {
+            "task": "Explain why Day 7 was set apart and describe one way a family can rest.",
+            "questions": [
+                7,
+                9
+            ],
+            "evidence": "Listen for finished work and rest. Ask for one example of setting time apart."
+        }
+    },
+    "readiness": "Practice ordering seven picture cards. Explain that the lesson follows Genesis. Ask the child to distinguish what the passage says from an observation made today."
 }

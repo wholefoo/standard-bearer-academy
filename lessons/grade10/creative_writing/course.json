@@ -10,5 +10,31 @@
             "lessons": ["poetry_as_prayer", "meter_and_rhyme", "free_verse", "imagery_and_symbolism", "writing_a_chapbook", "the_psalms_as_poetry"]
         }
     ],
-    "quiz_id": "creative_writing_quiz"
+    "quiz_id": "creative_writing_quiz",
+    "assessment": {
+        "poetry_as_prayer": {
+            "task": "Draft an original prayer poem using parallelism.",
+            "questions": [1]
+        },
+        "meter_and_rhyme": {
+            "task": "Scan a stanza and chart its rhyme scheme.",
+            "questions": [2, 3]
+        },
+        "free_verse": {
+            "task": "Justify two line breaks in a free verse draft.",
+            "questions": [4, 10]
+        },
+        "imagery_and_symbolism": {
+            "task": "Develop an image into a recurring symbol.",
+            "questions": [5, 7]
+        },
+        "writing_a_chapbook": {
+            "task": "Arrange a collection around a theme and justify its order.",
+            "questions": [8]
+        },
+        "the_psalms_as_poetry": {
+            "task": "Compare two forms of parallelism in the Psalms.",
+            "questions": [6, 9]
+        }
+    }
 }

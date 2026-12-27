@@ -10,5 +10,34 @@
             "lessons": ["intro_ratios", "equivalent_ratios", "rates", "proportions", "percentages", "applications"]
         }
     ],
-    "quiz_id": "ratios_quiz"
+    "quiz_id": "ratios_quiz",
+    "assessment": {
+        "intro_ratios": {
+            "task": "Write a ratio in two forms and explain the order.",
+            "questions": [1],
+            "evidence": "For two red and three blue objects, accept 2:3 and 2 to 3. Ask what would change if blue came first."
+        },
+        "equivalent_ratios": {
+            "task": "Build a table of equivalent ratios.",
+            "questions": [2]
+        },
+        "rates": {
+            "task": "Find a unit rate and state its units.",
+            "questions": [3]
+        },
+        "proportions": {
+            "task": "Solve a proportion and verify it with a scale factor.",
+            "questions": [4],
+            "evidence": "For 4/6 = x/15, the scale factor is 2.5, giving x = 10. Check by simplifying both ratios."
+        },
+        "percentages": {
+            "task": "Find a percentage of a quantity using a fraction.",
+            "questions": [5, 6],
+            "evidence": "A quarter of 160 is 40. Ask for a diagram or an equivalent fraction to explain the calculation."
+        },
+        "applications": {
+            "task": "Compare two prices using a common unit.",
+            "questions": [7, 8]
+        }
+    }
 }

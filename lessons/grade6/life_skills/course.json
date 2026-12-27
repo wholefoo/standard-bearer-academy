@@ -7,8 +7,58 @@
         {
             "id": "unit1",
             "title": "Unit 1: Foundations for Life — Building Good Habits God's Way",
-            "lessons": ["personal_responsibility", "time_management", "hygiene", "organization", "manners", "goal_setting"]
+            "lessons": [
+                "personal_responsibility",
+                "time_management",
+                "hygiene",
+                "organization",
+                "manners",
+                "goal_setting"
+            ]
         }
     ],
-    "quiz_id": "life_skills_quiz"
+    "quiz_id": "life_skills_quiz",
+    "assessment": {
+        "personal_responsibility": {
+            "task": "Choose a responsibility and describe how to repair a missed commitment.",
+            "questions": [
+                1
+            ],
+            "evidence": "The plan names the missed commitment, who was affected and a practical step to repair it."
+        },
+        "time_management": {
+            "task": "Make a timetable with three priorities.",
+            "questions": [
+                2,
+                7
+            ]
+        },
+        "hygiene": {
+            "task": "Sequence a daily care routine and explain the purpose of two steps.",
+            "questions": [
+                3
+            ],
+            "evidence": "Look for an ordered routine, two distinct purposes and a realistic cue to remember it. Use a fictional example."
+        },
+        "organization": {
+            "task": "Group materials by purpose and demonstrate how to retrieve them.",
+            "questions": [
+                4
+            ],
+            "evidence": "Have a partner find a named worksheet using only the labels. Revise a category if the partner cannot find it."
+        },
+        "manners": {
+            "task": "Role-play a respectful introduction and response.",
+            "questions": [
+                5
+            ]
+        },
+        "goal_setting": {
+            "task": "Write a goal with a deadline and a way to measure progress.",
+            "questions": [
+                6,
+                8
+            ]
+        }
+    }
 }

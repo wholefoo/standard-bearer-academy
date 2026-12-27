@@ -10,5 +10,29 @@
             "lessons": ["vowels", "consonants", "blending", "sight_words", "bible_stories"]
         }
     ],
-    "quiz_id": "reading_quiz"
+    "quiz_id": "reading_quiz",
+    "assessment": {
+        "vowels": {
+            "task": "Point to the five vowel letters in an alphabet chart.",
+            "questions": [1],
+            "evidence": "Check A, E, I, O and U in mixed order. Allow a point or spoken response."
+        },
+        "consonants": {
+            "task": "Match three consonants to the first sounds of familiar words.",
+            "questions": [2],
+            "evidence": "Use familiar pictures such as sun, map and ball. Listen for each first sound before showing a letter."
+        },
+        "blending": {
+            "task": "Blend three sounds to read a word such as cat.",
+            "questions": [3]
+        },
+        "sight_words": {
+            "task": "Read three familiar sight words in a sentence.",
+            "questions": [4]
+        },
+        "bible_stories": {
+            "task": "Retell a Bible story in two events.",
+            "questions": [5]
+        }
+    }
 }

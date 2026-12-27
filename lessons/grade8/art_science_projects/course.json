@@ -10,5 +10,32 @@
             "lessons": ["research_project", "oil_painting", "physics_of_sound", "environmental_audit", "graphic_design", "forensic_science"]
         }
     ],
-    "quiz_id": "art_science_quiz"
+    "quiz_id": "art_science_quiz",
+    "assessment": {
+        "research_project": {
+            "task": "Write a focused research question with a testable prediction.",
+            "questions": [1]
+        },
+        "oil_painting": {
+            "task": "Plan a painting in layers and explain the order.",
+            "questions": [2]
+        },
+        "physics_of_sound": {
+            "task": "Predict how changing frequency affects pitch.",
+            "questions": [3, 8]
+        },
+        "environmental_audit": {
+            "task": "Compare two resource readings and propose a measurable conservation goal.",
+            "questions": [4],
+            "evidence": "Compare quantities measured over equal periods. Show the difference, use the original amount as the denominator and propose a target with a date."
+        },
+        "graphic_design": {
+            "task": "Use two visual cues to establish a reading order.",
+            "questions": [5]
+        },
+        "forensic_science": {
+            "task": "Distinguish observation from inference in a mock evidence report.",
+            "questions": [6, 7]
+        }
+    }
 }

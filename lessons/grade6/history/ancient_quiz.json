@@ -65,15 +65,15 @@
         },
         {
             "id": 6,
-            "question": "What does Galatians 4:4 mean when it says Jesus came in 'the fullness of time'?",
+            "question": "How could Roman roads help a letter travel from one province to another?",
             "options": [
-                "Jesus was born too late to make a difference",
-                "Jesus was born at exactly the right moment in history, when God had prepared the perfect conditions for the Gospel to spread",
-                "Jesus came at a random time that had no special significance",
-                "Jesus came when the Roman Empire was at its weakest point"
+                "They removed every barrier of language",
+                "They connected towns along established routes",
+                "They let ships cross dry land",
+                "They made all provincial laws identical"
             ],
             "correct": 1,
-            "explanation": "God orchestrated the conditions of the Roman Empire — common language, roads, peace, and legal system — so that when Christ came, the Gospel could spread rapidly throughout the known world."
+            "explanation": "Connected roads made overland travel between towns easier. They did not erase cultural differences between provinces."
         },
         {
             "id": 7,

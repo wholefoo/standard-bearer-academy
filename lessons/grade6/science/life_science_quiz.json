@@ -41,15 +41,15 @@
         },
         {
             "id": 4,
-            "question": "According to Genesis 1, God created living things 'according to their kinds.' What does this mean for how we understand the diversity of life?",
+            "question": "Which observation best supports classifying an unfamiliar animal as a mammal rather than a bird?",
             "options": [
-                "All organisms descended from a single common ancestor",
-                "All organisms were created looking exactly as they do today with no variation",
-                "No variation is possible within any group of organisms",
-                "God created distinct groups of organisms, and while variation occurs within kinds, one kind does not change into a fundamentally different kind"
+                "It has two eyes",
+                "It can move through air",
+                "It can live on land",
+                "The mother produces milk for her young"
             ],
             "correct": 3,
-            "explanation": "The Biblical concept of 'created kinds' teaches that God made distinct groups of organisms. Significant variation can occur within a kind (such as the many breeds of dogs), but one kind does not transform into an entirely different kind."
+            "explanation": "Milk production distinguishes mammals from birds. The other observations can apply to both groups."
         },
         {
             "id": 5,

@@ -10,5 +10,31 @@
             "lessons": ["noah", "abraham", "joseph", "moses", "joshua", "david"]
         }
     ],
-    "quiz_id": "bible_quiz"
+    "quiz_id": "bible_quiz",
+    "assessment": {
+        "noah": {
+            "task": "Retell Noah's response to God's instructions.",
+            "questions": [1, 2]
+        },
+        "abraham": {
+            "task": "Name a promise to Abraham and his response.",
+            "questions": [3]
+        },
+        "joseph": {
+            "task": "Sequence three events in Joseph's story.",
+            "questions": [4]
+        },
+        "moses": {
+            "task": "Describe how Moses led Israel out of Egypt.",
+            "questions": [5]
+        },
+        "joshua": {
+            "task": "Retell Joshua's instructions at Jericho.",
+            "questions": [6]
+        },
+        "david": {
+            "task": "Compare David and Goliath using two details.",
+            "questions": [7, 8]
+        }
+    }
 }

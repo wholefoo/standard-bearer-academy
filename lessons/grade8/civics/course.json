@@ -7,8 +7,56 @@
         {
             "id": "unit1",
             "title": "Unit 1: Biblical Justice in America",
-            "lessons": ["biblical_justice", "rule_of_law", "constitutional_rights", "criminal_civil_law", "citizen_duties", "justice_mercy"]
+            "lessons": [
+                "biblical_justice",
+                "rule_of_law",
+                "constitutional_rights",
+                "criminal_civil_law",
+                "citizen_duties",
+                "justice_mercy"
+            ]
         }
     ],
-    "quiz_id": "civics_quiz"
+    "quiz_id": "civics_quiz",
+    "assessment": {
+        "biblical_justice": {
+            "task": "Apply a biblical principle of justice to a dispute.",
+            "questions": [
+                1
+            ]
+        },
+        "rule_of_law": {
+            "task": "Explain how a public rule constrains an official.",
+            "questions": [
+                2,
+                3
+            ]
+        },
+        "constitutional_rights": {
+            "task": "Match a constitutional protection to a case study.",
+            "questions": [
+                4
+            ]
+        },
+        "criminal_civil_law": {
+            "task": "Distinguish a criminal charge from a civil claim.",
+            "questions": [
+                5
+            ]
+        },
+        "citizen_duties": {
+            "task": "Defend a civic action using both duty and respect for others.",
+            "questions": [
+                8
+            ],
+            "evidence": "The response names a responsibility, a specific civic action and an effect on a person with a different viewpoint."
+        },
+        "justice_mercy": {
+            "task": "Propose a response that balances accountability and mercy.",
+            "questions": [
+                6,
+                7
+            ]
+        }
+    }
 }

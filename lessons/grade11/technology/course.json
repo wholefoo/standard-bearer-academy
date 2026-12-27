@@ -7,8 +7,57 @@
         {
             "id": "unit1",
             "title": "Unit 1: Data Science and Society — Understanding God's World Through Data",
-            "lessons": ["what_is_data_science", "collecting_cleaning_data", "statistical_analysis", "data_visualization", "machine_learning_basics", "ethical_use_data"]
+            "lessons": [
+                "what_is_data_science",
+                "collecting_cleaning_data",
+                "statistical_analysis",
+                "data_visualization",
+                "machine_learning_basics",
+                "ethical_use_data"
+            ]
         }
     ],
-    "quiz_id": "technology_quiz"
+    "quiz_id": "technology_quiz",
+    "assessment": {
+        "what_is_data_science": {
+            "task": "Frame a question that can be answered with data.",
+            "questions": [
+                1
+            ]
+        },
+        "collecting_cleaning_data": {
+            "task": "Document two cleaning decisions in a fictional dataset.",
+            "questions": [
+                2,
+                8
+            ]
+        },
+        "statistical_analysis": {
+            "task": "Compare mean and median after adding an outlier.",
+            "questions": [
+                3
+            ]
+        },
+        "data_visualization": {
+            "task": "Justify a chart type and label its axes.",
+            "questions": [
+                4
+            ]
+        },
+        "machine_learning_basics": {
+            "task": "Explain the different roles of training and test data.",
+            "questions": [
+                5,
+                9
+            ]
+        },
+        "ethical_use_data": {
+            "task": "Evaluate a proposed data use for bias and privacy.",
+            "questions": [
+                6,
+                7,
+                10
+            ]
+        }
+    }
 }

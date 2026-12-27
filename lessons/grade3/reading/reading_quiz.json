@@ -6,56 +6,96 @@
         {
             "id": 1,
             "question": "Which word in this sentence is a noun? 'Moses led the people through the desert.'",
-            "options": ["Moses", "Through", "Led", "The"],
+            "options": [
+                "Moses",
+                "Through",
+                "Led",
+                "The"
+            ],
             "correct": 0,
             "explanation": "Moses is a noun because it names a person. Nouns name people, places, or things."
         },
         {
             "id": 2,
             "question": "Which word in this sentence is a verb? 'God created the heavens and the earth.'",
-            "options": ["God", "Created", "Heavens", "Earth"],
+            "options": [
+                "God",
+                "Created",
+                "Heavens",
+                "Earth"
+            ],
             "correct": 1,
             "explanation": "Created is a verb because it shows an action — something God did."
         },
         {
             "id": 3,
             "question": "In Psalm 23, who is the shepherd?",
-            "options": ["King David", "Moses", "Abraham", "The Lord"],
+            "options": [
+                "King David",
+                "Moses",
+                "Abraham",
+                "The Lord"
+            ],
             "correct": 3,
             "explanation": "In Psalm 23, David says 'The Lord is my shepherd,' meaning God is the shepherd who cares for us."
         },
         {
             "id": 4,
             "question": "What does every complete sentence need?",
-            "options": ["An adjective and an adverb", "A subject and a predicate", "Three nouns", "At least ten words"],
+            "options": [
+                "An adjective and an adverb",
+                "A subject and a predicate",
+                "Three nouns",
+                "At least ten words"
+            ],
             "correct": 1,
             "explanation": "Every complete sentence needs a subject (who or what it is about) and a predicate (what the subject does)."
         },
         {
             "id": 5,
             "question": "What punctuation mark goes at the end of a question?",
-            "options": ["Period", "Exclamation point", "Question mark", "Comma"],
+            "options": [
+                "Period",
+                "Exclamation point",
+                "Question mark",
+                "Comma"
+            ],
             "correct": 2,
             "explanation": "A question mark (?) goes at the end of an interrogative sentence — a sentence that asks a question."
         },
         {
             "id": 6,
             "question": "What does the word 'diligent' mean?",
-            "options": ["Hardworking and careful", "Lazy and careless", "Angry and upset", "Quiet and shy"],
+            "options": [
+                "Hardworking and careful",
+                "Lazy and careless",
+                "Angry and upset",
+                "Quiet and shy"
+            ],
             "correct": 0,
             "explanation": "Diligent means hardworking and careful. Proverbs 12:24 teaches that diligent hands will rule."
         },
         {
             "id": 7,
-            "question": "What are context clues?",
-            "options": ["Pictures in a book", "The title of a story", "Hints in a sentence that help you figure out a word's meaning", "Words that rhyme"],
+            "question": "“Jo was diligent. She checked each line twice and fixed every mistake.” Which detail best explains diligent?",
+            "options": [
+                "Her name was Jo",
+                "The story has two sentences",
+                "She checked each line twice",
+                "The page has lines"
+            ],
             "correct": 2,
-            "explanation": "Context clues are words and sentences around an unknown word that give hints about its meaning."
+            "explanation": "Checking each line twice shows careful work. The nearby action helps explain the unfamiliar word."
         },
         {
             "id": 8,
             "question": "When writing a book report about a Bible story, which of these should you include?",
-            "options": ["Only the ending of the story", "Only the memory verse", "Just a drawing", "Characters, setting, and what happened"],
+            "options": [
+                "Only the ending of the story",
+                "Only the memory verse",
+                "Just a drawing",
+                "Characters, setting, and what happened"
+            ],
             "correct": 3,
             "explanation": "A good book report includes the characters, the setting, a summary of what happened (beginning, middle, end), and the lesson of the story."
         }

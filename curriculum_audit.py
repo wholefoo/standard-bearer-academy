@@ -120,6 +120,35 @@ def alignment(lessons, questions):
             yield lesson["id"]
 
 
+def validate_assessment(course, questions, location):
+    """Require a concrete task per lesson and one primary review destination per question."""
+    mapping = required(course, "assessment", location, dict)
+    ids = [name for unit in course["units"] for name in unit["lessons"]]
+    if len(set(ids)) != len(ids) or set(mapping) != set(ids):
+        raise ValueError(f"{location}: assessment does not match lesson IDs")
+    primary = course.get("grade") == "grade1"
+    if primary:
+        required(course, "readiness", location)
+    links = []
+    tasks = set()
+    for name, item in mapping.items():
+        path = f"{location}/{name}"
+        task = normalize(required(item, "task", path))
+        if len(task.split()) < 5 or task in tasks or task.startswith(("learn ", "understand ", "know ")):
+            raise ValueError(f"{path}: use a distinct observable task")
+        tasks.add(task)
+        if primary or "evidence" in item:
+            required(item, "evidence", path)
+        refs = required(item, "questions", path, list)
+        if any(type(qid) is not int for qid in refs):
+            raise ValueError(f"{path}: invalid question ID")
+        links.extend(refs)
+    actual = [q["id"] for q in questions]
+    if (any(type(qid) is not int for qid in actual)
+            or len(set(actual)) != len(actual) or sorted(links) != sorted(actual)):
+        raise ValueError(f"{location}: every question must have one review lesson")
+
+
 def report():
     courses = {(c["grade"], c["subject"]) for c in content.get_available_courses()}
     expected = {(g, s) for g in GRADES for s in subjects(g)}
@@ -146,7 +175,11 @@ def report():
             prompts.append((ref, q["question"]))
             positions[chr(65 + q["correct"])] += 1
         check_distribution(questions, key)
+        validate_assessment(course, questions, key)
+        mapping = course["assessment"]
+        counts["evidence"] += sum("evidence" in item for item in mapping.values())
         gaps = list(alignment(lessons, questions))
+        counts["without_notes"] += sum(not mapping[name].get("evidence") for name in gaps)
         if gaps:
             review.append(f"- {key} — " + ", ".join(gaps))
         counts.update(units=len(units), lessons=len(lessons), questions=len(questions),
@@ -163,16 +196,21 @@ def report():
         f"{counts['sources']} lessons list a primary source. "
         f"All {counts['questions']} questions passed the explanation checks.", "",
         "Correct choices by position — " + ", ".join(f"{p} {positions[p]}" for p in sorted(positions)), "",
+        f"All {counts['lessons']} lessons have a performance task. Each question links back to one lesson. "
+        f"{counts['evidence']} lessons include additional guidance on evaluating the task. "
+        "See [Sprint 2 review](ASSESSMENT_REVIEW.md) for decisions and limitations.", "",
         "## Course coverage", "",
-        "| Course | Units | Lessons | Questions | Lessons to check |",
+        "| Course | Units | Lessons | Questions | Word-match flags |",
         "|---|---:|---:|---:|---:|", *rows, "",
         f"## Similar prompts ({len(similar)} pairs)", "",
         "At least 80% overlap in unique words. Check for intentional review, reused wording or distinct skills.", "",
-        *["- " + pair for pair in similar], "",
-        f"## Outcome review ({counts['flagged']} lessons)", "",
-        "These objectives or key concepts share no distinctive word with a prompt or its keyed answer "
+        *(["- " + pair for pair in similar] or ["No pairs currently meet this threshold."]), "",
+        f"## Word-match flags ({counts['flagged']} lessons)", "",
+        f"Of these, {counts['without_notes']} lack specific teacher guidance. "
+        "A performance task can assess a skill that a quiz only samples.", "",
+        "Listed objectives or key concepts share no distinctive word with a prompt or its keyed answer "
         "in the same course. Inspect manually. Synonyms and number problems can trigger false alarms. "
-        "A word match alone cannot establish coverage.", "", *review, ""])
+        "A word match alone cannot establish coverage.", *review, ""])
 
 
 if __name__ == "__main__":

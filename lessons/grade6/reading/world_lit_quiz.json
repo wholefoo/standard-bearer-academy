@@ -65,15 +65,15 @@
         },
         {
             "id": 6,
-            "question": "What does it mean to read literature with a 'Christian worldview'?",
+            "question": "A modern character forgives someone who has caused harm. Which evidence best supports a reading of forgiveness as a theme?",
             "options": [
-                "Rejecting every book that is not explicitly Christian",
-                "Evaluating what we read against the truth of Scripture, recognizing both truth and error in literature",
-                "Reading only the Bible and no other books",
-                "Accepting everything an author writes without question"
+                "The publisher lists the book as fiction",
+                "A later choice shows the cost of refusing revenge",
+                "The author writes short chapters",
+                "The title contains the name of a place"
             ],
             "correct": 1,
-            "explanation": "Reading with a Christian worldview means engaging thoughtfully with literature while evaluating its messages against Biblical truth. This allows us to appreciate excellent writing, recognize universal truths, and identify false philosophies."
+            "explanation": "A theme is supported by what the story develops. A costly choice shows how forgiveness matters in the character's life."
         },
         {
             "id": 7,

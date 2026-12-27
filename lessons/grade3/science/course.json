@@ -10,5 +10,31 @@
             "lessons": ["seeds", "plant_parts", "photosynthesis", "habitats", "food_chains", "stewardship"]
         }
     ],
-    "quiz_id": "plants_quiz"
+    "quiz_id": "plants_quiz",
+    "assessment": {
+        "seeds": {
+            "task": "Sequence a seed's growth through the first leaves.",
+            "questions": [1]
+        },
+        "plant_parts": {
+            "task": "Label roots, stem and leaves and describe their jobs.",
+            "questions": [2]
+        },
+        "photosynthesis": {
+            "task": "Draw the inputs and products of photosynthesis.",
+            "questions": [3, 4]
+        },
+        "habitats": {
+            "task": "Match two plant traits to their habitats.",
+            "questions": [5]
+        },
+        "food_chains": {
+            "task": "Draw a food chain and explain the arrows.",
+            "questions": [6, 7]
+        },
+        "stewardship": {
+            "task": "Plan one action to care for a local habitat.",
+            "questions": [8]
+        }
+    }
 }

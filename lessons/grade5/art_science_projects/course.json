@@ -10,5 +10,31 @@
             "lessons": ["dna_model", "crystal_growing", "stop_motion", "topographic_map", "chemical_reactions", "architectural_design"]
         }
     ],
-    "quiz_id": "projects_quiz"
+    "quiz_id": "projects_quiz",
+    "assessment": {
+        "dna_model": {
+            "task": "Label paired bases in a DNA model.",
+            "questions": [1, 2]
+        },
+        "crystal_growing": {
+            "task": "Compare two crystal drawings made on different days.",
+            "questions": [3]
+        },
+        "stop_motion": {
+            "task": "Arrange still images to show movement.",
+            "questions": [4]
+        },
+        "topographic_map": {
+            "task": "Read contour lines to identify a steep slope.",
+            "questions": [5]
+        },
+        "chemical_reactions": {
+            "task": "Describe two observable signs of a chemical change.",
+            "questions": [6]
+        },
+        "architectural_design": {
+            "task": "Draw a floor plan with a scale and labeled dimensions.",
+            "questions": [7, 8]
+        }
+    }
 }

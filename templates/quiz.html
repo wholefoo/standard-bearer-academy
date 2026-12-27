@@ -72,6 +72,13 @@
                     {% endfor %}
                 </div>
                 <div class="explanation" id="explanation-{{ q.id }}"></div>
+                {% if q.id in review_lessons %}
+                {% set review_id, task = review_lessons[q.id] %}
+                <p class="review-lesson">
+                    <a href="/lesson/{{ grade }}/{{ subject }}/{{ review_id }}" target="_blank" rel="noopener">Review lesson (new tab)</a>
+                    {{ task }}
+                </p>
+                {% endif %}
             </div>
             {% endfor %}
             <div id="gapNavigation" hidden style="margin-top: 16px;">

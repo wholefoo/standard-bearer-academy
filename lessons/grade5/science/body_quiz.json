@@ -6,49 +6,84 @@
         {
             "id": 1,
             "question": "How many bones are in the adult human body?",
-            "options": ["106", "506", "306", "206"],
+            "options": [
+                "106",
+                "506",
+                "306",
+                "206"
+            ],
             "correct": 3,
             "explanation": "The adult human body has 206 bones that work together to provide structure, protection, and movement — all carefully designed by God."
         },
         {
             "id": 2,
             "question": "Which type of muscle is found only in the heart?",
-            "options": ["Cardiac muscle", "Smooth muscle", "Skeletal muscle", "Voluntary muscle"],
+            "options": [
+                "Cardiac muscle",
+                "Smooth muscle",
+                "Skeletal muscle",
+                "Voluntary muscle"
+            ],
             "correct": 0,
             "explanation": "Cardiac muscle is found only in the heart. God designed it to beat non-stop for your entire life without you ever having to think about it."
         },
         {
             "id": 3,
-            "question": "What protects the stomach from being dissolved by its own acid?",
-            "options": ["The rib cage", "The skin", "A special mucus lining", "Bone tissue"],
+            "question": "Which route follows food through the digestive system in the right order?",
+            "options": [
+                "Mouth, stomach, esophagus, small intestine",
+                "Mouth, small intestine, stomach, esophagus",
+                "Mouth, esophagus, stomach, small intestine",
+                "Mouth, esophagus, small intestine, stomach"
+            ],
             "correct": 2,
-            "explanation": "God designed a special mucus lining that protects the stomach wall from its own powerful digestive acids — an example of brilliant, purposeful design."
+            "explanation": "The esophagus carries swallowed food to the stomach. The mixture then passes to the small intestine, where many nutrients are absorbed."
         },
         {
             "id": 4,
             "question": "About how many times does the heart beat each day?",
-            "options": ["1,000 times", "10,000 times", "1,000,000 times", "100,000 times"],
+            "options": [
+                "1,000 times",
+                "10,000 times",
+                "1,000,000 times",
+                "100,000 times"
+            ],
             "correct": 3,
             "explanation": "Your heart beats about 100,000 times every day, pumping blood to all 37 trillion cells in your body. Only God could design such a tireless organ."
         },
         {
             "id": 5,
             "question": "What are the tiny air sacs in the lungs where gas exchange occurs?",
-            "options": ["Bronchi", "Alveoli", "Capillaries", "Villi"],
+            "options": [
+                "Bronchi",
+                "Alveoli",
+                "Capillaries",
+                "Villi"
+            ],
             "correct": 1,
             "explanation": "Alveoli are tiny air sacs in the lungs — about 600 million of them — where oxygen enters the blood and carbon dioxide is removed. God designed this enormous surface area for maximum efficiency."
         },
         {
             "id": 6,
             "question": "About how many neurons (nerve cells) are in the human brain?",
-            "options": ["86 thousand", "86 million", "86 billion", "86 trillion"],
+            "options": [
+                "86 thousand",
+                "86 million",
+                "86 billion",
+                "86 trillion"
+            ],
             "correct": 2,
             "explanation": "The human brain contains about 86 billion neurons with trillions of connections — more complex than any computer, pointing to an intelligent Creator."
         },
         {
             "id": 7,
             "question": "Which Bible verse says 'the life of a creature is in the blood'?",
-            "options": ["Leviticus 17:11", "Psalm 139:14", "Genesis 1:1", "Isaiah 40:29"],
+            "options": [
+                "Leviticus 17:11",
+                "Psalm 139:14",
+                "Genesis 1:1",
+                "Isaiah 40:29"
+            ],
             "correct": 0,
             "explanation": "Leviticus 17:11 declares that 'the life of a creature is in the blood' — a truth God revealed thousands of years before modern science confirmed how blood sustains life."
         },

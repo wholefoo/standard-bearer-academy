@@ -5,57 +5,97 @@
     "questions": [
         {
             "id": 1,
-            "question": "Who was the first president of the United States?",
-            "options": ["George Washington", "Abraham Lincoln", "Betsy Ross", "Benjamin Franklin"],
+            "question": "Which job did George Washington take after leading the American army?",
+            "options": [
+                "First president of the United States",
+                "First king of the United States",
+                "Mayor of every American town",
+                "Governor of all thirteen states"
+            ],
             "correct": 0,
-            "explanation": "George Washington led the American army and later became the first U.S. president. He took office in 1789."
+            "explanation": "Washington had led soldiers during the Revolution. Later he took office as the first U.S. president."
         },
         {
             "id": 2,
             "question": "Why did people call Abraham Lincoln 'Honest Abe'?",
-            "options": ["He was very tall", "He lived in a big house", "People knew they could trust him", "He was a soldier"],
+            "options": [
+                "He was very tall",
+                "He lived in a big house",
+                "People knew they could trust him",
+                "He was a soldier"
+            ],
             "correct": 2,
             "explanation": "People trusted Lincoln because he was known for telling the truth. That is how he earned his nickname."
         },
         {
             "id": 3,
-            "question": "In the story told by her family, what did Betsy Ross sew?",
-            "options": ["A quilt", "A dress", "A blanket", "The first American flag"],
+            "question": "Which statement about Betsy Ross is a family story that historians cannot prove?",
+            "options": [
+                "She lived in Philadelphia",
+                "She worked with fabric",
+                "She made flags",
+                "She sewed the very first American flag"
+            ],
             "correct": 3,
-            "explanation": "Betsy Ross made flags. Her family said she sewed the first American flag, but we do not know for sure."
+            "explanation": "We have evidence that Ross made flags. Her family passed down the first-flag story, but we cannot be certain who made that flag."
         },
         {
             "id": 4,
-            "question": "Which star could help Harriet Tubman find north at night?",
-            "options": ["She used a map", "She used a flashlight", "She followed the North Star", "She followed a road"],
+            "question": "Which clue in the night sky can help a traveler find north in the United States?",
+            "options": [
+                "The brightest planet",
+                "The shape of the Moon",
+                "The North Star",
+                "The first star seen at sunset"
+            ],
             "correct": 2,
-            "explanation": "The North Star helps travelers find north. It was one clue people could use on a dark night."
+            "explanation": "The North Star appears close to the north direction. A bright planet can appear in different places."
         },
         {
             "id": 5,
             "question": "Why did the Pilgrims want to start a new community in America?",
-            "options": ["To find gold", "To worship God freely", "To go on vacation", "To build a castle"],
+            "options": [
+                "To find gold",
+                "To worship God freely",
+                "To go on vacation",
+                "To build a castle"
+            ],
             "correct": 1,
             "explanation": "The Pilgrims wanted a place where they could worship God together in their own way."
         },
         {
             "id": 6,
             "question": "What ship did the Pilgrims sail on?",
-            "options": ["The Titanic", "The Freedom", "The Santa Maria", "The Mayflower"],
+            "options": [
+                "The Titanic",
+                "The Freedom",
+                "The Santa Maria",
+                "The Mayflower"
+            ],
             "correct": 3,
             "explanation": "The Mayflower carried the Pilgrims across the Atlantic Ocean in 1620."
         },
         {
             "id": 7,
             "question": "What words in the Pledge of Allegiance remind us that America honors God?",
-            "options": ["Liberty and justice", "One nation under God", "Stars and stripes", "We the people"],
+            "options": [
+                "Liberty and justice",
+                "One nation under God",
+                "Stars and stripes",
+                "We the people"
+            ],
             "correct": 1,
             "explanation": "The words “under God” come right after “one nation” in the pledge. They remind us to honor God."
         },
         {
             "id": 8,
             "question": "What Bible verse is on the Liberty Bell?",
-            "options": ["Leviticus 25:10", "John 3:16", "Genesis 1:1", "Psalm 23:1"],
+            "options": [
+                "Leviticus 25:10",
+                "John 3:16",
+                "Genesis 1:1",
+                "Psalm 23:1"
+            ],
             "correct": 0,
             "explanation": "The bell bears words from Leviticus about proclaiming liberty. Liberty is another word for freedom."
         }

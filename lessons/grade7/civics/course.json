@@ -10,5 +10,31 @@
             "lessons": ["constitutional_foundations", "legislative_branch", "executive_branch", "judicial_branch", "federalism", "citizen_duties"]
         }
     ],
-    "quiz_id": "government_quiz"
+    "quiz_id": "government_quiz",
+    "assessment": {
+        "constitutional_foundations": {
+            "task": "Explain how the Preamble frames constitutional authority.",
+            "questions": [1]
+        },
+        "legislative_branch": {
+            "task": "Trace a bill through Congress.",
+            "questions": [2]
+        },
+        "executive_branch": {
+            "task": "Connect a presidential duty to its constitutional limit.",
+            "questions": [3, 8]
+        },
+        "judicial_branch": {
+            "task": "Apply judicial review to a fictional statute.",
+            "questions": [4]
+        },
+        "federalism": {
+            "task": "Distinguish national and state responsibilities.",
+            "questions": [5, 7]
+        },
+        "citizen_duties": {
+            "task": "Compare a voluntary civic act with a legal duty.",
+            "questions": [6]
+        }
+    }
 }

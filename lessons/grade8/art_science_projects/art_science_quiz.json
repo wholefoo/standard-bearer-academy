@@ -41,15 +41,15 @@
         },
         {
             "id": 4,
-            "question": "According to Genesis 2:15, what responsibility did God give humanity regarding creation?",
+            "question": "An audit finds that a classroom used 120 sheets last week and 90 this week. Which statement measures the change accurately?",
             "options": [
-                "To work the earth and take care of it",
-                "To use all resources as quickly as possible",
-                "To build cities and eliminate wilderness",
-                "To avoid touching anything in nature"
+                "Paper use fell by one quarter",
+                "Paper use fell by one third",
+                "Paper use fell by three quarters",
+                "Paper use rose by one quarter"
             ],
             "correct": 0,
-            "explanation": "Genesis 2:15 tells us that God placed humanity in the garden 'to work it and take care of it.' This establishes our role as stewards — using creation's resources responsibly while also protecting and nurturing the environment."
+            "explanation": "The difference is 30 sheets. Divide by the starting amount of 120 to get 25 percent, a measurable result for the stewardship project."
         },
         {
             "id": 5,

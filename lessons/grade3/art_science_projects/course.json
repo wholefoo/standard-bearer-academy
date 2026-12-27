@@ -10,5 +10,31 @@
             "lessons": ["simple_circuits", "bridge_building", "water_filtration", "ecosystem_diorama", "solar_oven", "fossil_impressions"]
         }
     ],
-    "quiz_id": "inventors_quiz"
+    "quiz_id": "inventors_quiz",
+    "assessment": {
+        "simple_circuits": {
+            "task": "Draw a closed circuit and label each part.",
+            "questions": [1, 7]
+        },
+        "bridge_building": {
+            "task": "Compare how two model bridges support the same load.",
+            "questions": [2]
+        },
+        "water_filtration": {
+            "task": "Compare water samples visually before and after filtering.",
+            "questions": [3]
+        },
+        "ecosystem_diorama": {
+            "task": "Label producers and consumers in a habitat model.",
+            "questions": [4]
+        },
+        "solar_oven": {
+            "task": "Diagram how light reaches a model solar oven.",
+            "questions": [5, 8]
+        },
+        "fossil_impressions": {
+            "task": "Compare two impressions and identify their original objects.",
+            "questions": [6]
+        }
+    }
 }

@@ -10,5 +10,32 @@
             "lessons": ["rainbow_colors", "leaf_rubbings", "simple_machines_play", "water_experiments", "clay_sculpting", "shadow_art"]
         }
     ],
-    "quiz_id": "art_science_quiz"
+    "quiz_id": "art_science_quiz",
+    "assessment": {
+        "rainbow_colors": {
+            "task": "Arrange three rainbow colors in order.",
+            "questions": [1]
+        },
+        "leaf_rubbings": {
+            "task": "Make a leaf rubbing and trace a vein.",
+            "questions": [2]
+        },
+        "simple_machines_play": {
+            "task": "Roll a toy down a ramp and describe its path.",
+            "questions": [3],
+            "evidence": "The child shows which end is higher and describes how the toy moves toward the lower end."
+        },
+        "water_experiments": {
+            "task": "Predict which of two objects will float and check your prediction.",
+            "questions": [4]
+        },
+        "clay_sculpting": {
+            "task": "Shape a clay animal and label two parts aloud.",
+            "questions": [5]
+        },
+        "shadow_art": {
+            "task": "Move a toy in front of a lamp and show how its shadow changes.",
+            "questions": [6]
+        }
+    }
 }

@@ -7,8 +7,57 @@
         {
             "id": "unit1",
             "title": "Unit 1: Comparative Government — Liberty vs. Tyranny",
-            "lessons": ["foundations_of_liberty", "constitutional_republics", "socialism_communism", "fascism_authoritarianism", "democracy_limits", "american_exceptionalism"]
+            "lessons": [
+                "foundations_of_liberty",
+                "constitutional_republics",
+                "socialism_communism",
+                "fascism_authoritarianism",
+                "democracy_limits",
+                "american_exceptionalism"
+            ]
         }
     ],
-    "quiz_id": "government_quiz"
+    "quiz_id": "government_quiz",
+    "assessment": {
+        "foundations_of_liberty": {
+            "task": "Distinguish inherent rights from majority preferences.",
+            "questions": [
+                1,
+                9,
+                10
+            ]
+        },
+        "constitutional_republics": {
+            "task": "Compare the limits on power in two republics.",
+            "questions": [
+                2,
+                4
+            ]
+        },
+        "socialism_communism": {
+            "task": "Distinguish two systems by their treatment of ownership.",
+            "questions": [
+                3
+            ]
+        },
+        "fascism_authoritarianism": {
+            "task": "Identify two features of authoritarian rule in a historical example.",
+            "questions": [
+                5,
+                8
+            ]
+        },
+        "democracy_limits": {
+            "task": "Explain how a majority decision could conflict with a protected right.",
+            "questions": [
+                6
+            ]
+        },
+        "american_exceptionalism": {
+            "task": "Support and qualify a claim about American distinctiveness.",
+            "questions": [
+                7
+            ]
+        }
+    }
 }

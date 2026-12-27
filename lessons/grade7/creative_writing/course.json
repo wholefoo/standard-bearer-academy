@@ -7,8 +7,55 @@
         {
             "id": "unit1",
             "title": "Unit 1: Stories of Virtue — Crafting Fiction with Purpose",
-            "lessons": ["character_development", "plot_and_conflict", "dialogue", "writing_virtuous_heroes", "poetry_forms", "editing_and_revision"]
+            "lessons": [
+                "character_development",
+                "plot_and_conflict",
+                "dialogue",
+                "writing_virtuous_heroes",
+                "poetry_forms",
+                "editing_and_revision"
+            ]
         }
     ],
-    "quiz_id": "writing_quiz"
+    "quiz_id": "writing_quiz",
+    "assessment": {
+        "character_development": {
+            "task": "Reveal a character's motive through a choice.",
+            "questions": [
+                1
+            ]
+        },
+        "plot_and_conflict": {
+            "task": "Plot three obstacles that make the same character’s goal progressively harder to reach.",
+            "questions": [
+                2,
+                3
+            ]
+        },
+        "dialogue": {
+            "task": "Write dialogue that reveals a disagreement.",
+            "questions": [
+                4
+            ]
+        },
+        "writing_virtuous_heroes": {
+            "task": "Show a virtue through a costly decision.",
+            "questions": [
+                5,
+                8
+            ]
+        },
+        "poetry_forms": {
+            "task": "Compare two verse forms using line patterns.",
+            "questions": [
+                6
+            ]
+        },
+        "editing_and_revision": {
+            "task": "Revise a paragraph and justify two edits.",
+            "questions": [
+                7
+            ]
+        }
+    }
 }

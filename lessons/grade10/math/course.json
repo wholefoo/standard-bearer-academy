@@ -10,5 +10,33 @@
             "lessons": ["polynomials", "rational_expressions", "radical_functions", "exponential_functions", "logarithmic_functions", "sequences_series"]
         }
     ],
-    "quiz_id": "algebra2_quiz"
+    "quiz_id": "algebra2_quiz",
+    "assessment": {
+        "polynomials": {
+            "task": "Factor a polynomial and verify by multiplication.",
+            "questions": [1, 2]
+        },
+        "rational_expressions": {
+            "task": "Simplify a rational expression while preserving excluded values.",
+            "questions": [3]
+        },
+        "radical_functions": {
+            "task": "Simplify a sum of radicals and justify each extracted factor.",
+            "questions": [4],
+            "evidence": "Rewrite √75, 2√48 and √27 as 5√3, 8√3 and 3√3. Combining them with the given signs yields 10√3."
+        },
+        "exponential_functions": {
+            "task": "Write an exponential model and interpret its growth factor and interval.",
+            "questions": [7, 10],
+            "evidence": "Check the model at zero and one doubling interval. For an initial 200 doubling every three hours, expect 200 and 400."
+        },
+        "logarithmic_functions": {
+            "task": "Convert between exponential and logarithmic forms.",
+            "questions": [5, 6]
+        },
+        "sequences_series": {
+            "task": "Compute a series sum and explain the convergence condition.",
+            "questions": [8, 9]
+        }
+    }
 }

@@ -7,8 +7,57 @@
         {
             "id": "unit1",
             "title": "Unit 1: Advanced Fiction — The Art of the Christian Novel",
-            "lessons": ["novel_structure", "point_of_view", "theme_and_allegory", "writing_christian_fiction", "workshop_and_critique", "legacy_christian_authors"]
+            "lessons": [
+                "novel_structure",
+                "point_of_view",
+                "theme_and_allegory",
+                "writing_christian_fiction",
+                "workshop_and_critique",
+                "legacy_christian_authors"
+            ]
         }
     ],
-    "quiz_id": "creative_writing_quiz"
+    "quiz_id": "creative_writing_quiz",
+    "assessment": {
+        "novel_structure": {
+            "task": "Outline a character arc across three turning points.",
+            "questions": [
+                1,
+                8
+            ]
+        },
+        "point_of_view": {
+            "task": "Rewrite a scene from a different perspective and assess its effect.",
+            "questions": [
+                2,
+                6
+            ]
+        },
+        "theme_and_allegory": {
+            "task": "Trace an allegorical pattern across a narrative.",
+            "questions": [
+                3
+            ]
+        },
+        "writing_christian_fiction": {
+            "task": "Develop a moral conflict through action and consequence.",
+            "questions": [
+                5,
+                10
+            ]
+        },
+        "workshop_and_critique": {
+            "task": "Revise a passage in response to two specific critiques.",
+            "questions": [
+                9
+            ]
+        },
+        "legacy_christian_authors": {
+            "task": "Compare two authors' approaches to a Christian theme.",
+            "questions": [
+                4,
+                7
+            ]
+        }
+    }
 }

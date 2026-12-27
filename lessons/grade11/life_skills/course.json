@@ -10,5 +10,31 @@
             "lessons": ["investing", "taxes", "insurance", "credit", "major_purchases", "retirement_planning"]
         }
     ],
-    "quiz_id": "life_skills_quiz"
+    "quiz_id": "life_skills_quiz",
+    "assessment": {
+        "investing": {
+            "task": "Compare simple and compound growth using fictional figures.",
+            "questions": [1, 2]
+        },
+        "taxes": {
+            "task": "Classify entries on a fictional tax summary.",
+            "questions": [3]
+        },
+        "insurance": {
+            "task": "Compare premiums and deductibles in two sample policies.",
+            "questions": [4, 9]
+        },
+        "credit": {
+            "task": "Calculate total repayment from a sample credit schedule.",
+            "questions": [5, 6]
+        },
+        "major_purchases": {
+            "task": "Compare two purchases using total ownership costs.",
+            "questions": [7]
+        },
+        "retirement_planning": {
+            "task": "Graph two hypothetical saving timelines under the same assumptions.",
+            "questions": [8, 10]
+        }
+    }
 }

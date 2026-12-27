@@ -10,5 +10,30 @@
             "lessons": ["counting10", "counting20", "shapes", "colors_patterns", "sorting"]
         }
     ],
-    "quiz_id": "math_quiz"
+    "quiz_id": "math_quiz",
+    "assessment": {
+        "counting10": {
+            "task": "Count ten counters and arrange them into two rows of five.",
+            "questions": [3],
+            "evidence": "Moving a counter into each spot makes two complete rows of five. Ask for the total without starting over."
+        },
+        "counting20": {
+            "task": "Count aloud to twenty and name the numbers just before and after fifteen.",
+            "questions": [1],
+            "evidence": "Listen for fourteen, fifteen, sixteen in order and a final count of twenty."
+        },
+        "shapes": {
+            "task": "Sort three shapes by their number of straight sides.",
+            "questions": [2],
+            "evidence": "A circle has no straight sides, a triangle has three and a square has four. Rotate the cards and repeat."
+        },
+        "colors_patterns": {
+            "task": "Continue a two-color pattern for four more places.",
+            "questions": [4]
+        },
+        "sorting": {
+            "task": "Sort a set by size and then by color.",
+            "questions": [5]
+        }
+    }
 }

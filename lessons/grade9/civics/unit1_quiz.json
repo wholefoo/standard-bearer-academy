@@ -53,15 +53,15 @@
         },
         {
             "id": 5,
-            "question": "Why did James Madison write, 'If men were angels, no government would be necessary'?",
+            "question": "A council must obtain approval from a separately elected body before spending public money. Which principle in Federalist No. 51 does this illustrate?",
             "options": [
-                "Because he believed people were basically good",
-                "Because he understood the Biblical doctrine of human depravity and the need for checks on power",
-                "Because he wanted to abolish government entirely",
-                "Because he thought angels should rule instead of humans"
+                "Popular elections eliminate conflicting interests",
+                "One center of power can restrain another",
+                "Public officials need unlimited discretion",
+                "Every branch should perform identical functions"
             ],
             "correct": 1,
-            "explanation": "Madison understood that because of human sinfulness (depravity), both government and checks on government are necessary. If people were perfect, no external controls would be needed."
+            "explanation": "Madison describes institutional incentives for resisting encroachment. Independent approval gives one body a way to check the other."
         },
         {
             "id": 6,

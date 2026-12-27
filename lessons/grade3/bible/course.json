@@ -10,5 +10,32 @@
             "lessons": ["king_saul", "king_david", "king_solomon", "divided_kingdom", "elijah", "josiah"]
         }
     ],
-    "quiz_id": "bible_quiz"
+    "quiz_id": "bible_quiz",
+    "assessment": {
+        "king_saul": {
+            "task": "Explain one consequence of Saul's disobedience.",
+            "questions": [1, 2]
+        },
+        "king_david": {
+            "task": "Use a story detail to explain why David was chosen.",
+            "questions": [3]
+        },
+        "king_solomon": {
+            "task": "Retell Solomon's request and explain his reason.",
+            "questions": [4]
+        },
+        "divided_kingdom": {
+            "task": "Link Rehoboam's decision to the division of the kingdom.",
+            "questions": [5],
+            "evidence": "The response connects a rejected request for relief with the northern tribes' refusal to follow Rehoboam."
+        },
+        "elijah": {
+            "task": "Sequence the events at Mount Carmel.",
+            "questions": [6]
+        },
+        "josiah": {
+            "task": "Explain how finding the book of the Law changed Josiah's actions.",
+            "questions": [7, 8]
+        }
+    }
 }

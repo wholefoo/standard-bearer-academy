@@ -7,8 +7,57 @@
         {
             "id": "unit1",
             "title": "Unit 1: Modern World History — The 20th Century and Beyond",
-            "lessons": ["world_war_one", "rise_of_totalitarianism", "world_war_two", "cold_war", "fall_of_communism", "twenty_first_century"]
+            "lessons": [
+                "world_war_one",
+                "rise_of_totalitarianism",
+                "world_war_two",
+                "cold_war",
+                "fall_of_communism",
+                "twenty_first_century"
+            ]
         }
     ],
-    "quiz_id": "modern_history_quiz"
+    "quiz_id": "modern_history_quiz",
+    "assessment": {
+        "world_war_one": {
+            "task": "Distinguish the immediate trigger from underlying causes of World War I.",
+            "questions": [
+                1
+            ]
+        },
+        "rise_of_totalitarianism": {
+            "task": "Compare methods used by two totalitarian regimes.",
+            "questions": [
+                2,
+                3
+            ]
+        },
+        "world_war_two": {
+            "task": "Trace a turning point across two theaters of World War II.",
+            "questions": [
+                4,
+                5
+            ]
+        },
+        "cold_war": {
+            "task": "Compare two Cold War strategies using historical examples.",
+            "questions": [
+                6
+            ]
+        },
+        "fall_of_communism": {
+            "task": "Weigh two explanations for the collapse of Soviet power.",
+            "questions": [
+                7,
+                9
+            ]
+        },
+        "twenty_first_century": {
+            "task": "Evaluate competing accounts of a recent historical development.",
+            "questions": [
+                8,
+                10
+            ]
+        }
+    }
 }

@@ -10,5 +10,31 @@
             "lessons": ["birth_of_jesus", "baptism_temptation", "sermon_on_mount", "parables", "miracles_of_jesus", "death_resurrection"]
         }
     ],
-    "quiz_id": "gospels_quiz"
+    "quiz_id": "gospels_quiz",
+    "assessment": {
+        "birth_of_jesus": {
+            "task": "Sequence events in two accounts of Jesus' birth.",
+            "questions": [1]
+        },
+        "baptism_temptation": {
+            "task": "Explain how Jesus used Scripture in one temptation.",
+            "questions": [2, 3]
+        },
+        "sermon_on_mount": {
+            "task": "Apply a teaching from the Sermon on the Mount to a conflict.",
+            "questions": [4]
+        },
+        "parables": {
+            "task": "Explain the central comparison in one parable.",
+            "questions": [5]
+        },
+        "miracles_of_jesus": {
+            "task": "Compare the needs and responses in two miracles.",
+            "questions": [6]
+        },
+        "death_resurrection": {
+            "task": "Trace the sequence from crucifixion to resurrection.",
+            "questions": [7, 8]
+        }
+    }
 }

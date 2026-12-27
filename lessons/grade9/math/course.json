@@ -10,5 +10,31 @@
             "lessons": ["foundations_geometry", "parallel_perpendicular", "triangles", "congruence_similarity", "circles", "area_volume"]
         }
     ],
-    "quiz_id": "geometry_quiz"
+    "quiz_id": "geometry_quiz",
+    "assessment": {
+        "foundations_geometry": {
+            "task": "Construct and label complementary angles.",
+            "questions": [1, 10]
+        },
+        "parallel_perpendicular": {
+            "task": "Use angle relationships to justify a parallel-line claim.",
+            "questions": [2]
+        },
+        "triangles": {
+            "task": "Calculate a missing triangle angle and justify the result.",
+            "questions": [3, 9]
+        },
+        "congruence_similarity": {
+            "task": "Distinguish similarity from congruence using side ratios.",
+            "questions": [4, 5]
+        },
+        "circles": {
+            "task": "Find circumference and area from a given radius.",
+            "questions": [6, 7]
+        },
+        "area_volume": {
+            "task": "Compare surface area and volume with appropriate units.",
+            "questions": [8]
+        }
+    }
 }

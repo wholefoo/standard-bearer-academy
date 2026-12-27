@@ -1,0 +1,13 @@
+{% set check = course_data.get('assessment', {}).get(lesson.id) if course_data else none %}
+{% if check %}
+<section class="lesson-section" id="learning-check">
+    <h3>Show what you learned</h3>
+    <p>{{ check.task }}</p>
+    <details>
+        <summary>Parent and teacher notes</summary>
+        {% if check.evidence %}<p>{{ check.evidence }}</p>{% endif %}
+        <p>Related practice in the course quiz {% for number in check.questions %}Q{{ number }}{{ ", " if not loop.last else "." }}{% endfor %}
+        Ask the learner to demonstrate the task as well as answer the quiz.</p>
+    </details>
+</section>
+{% endif %}

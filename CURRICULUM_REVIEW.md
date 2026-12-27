@@ -37,6 +37,15 @@ rendered lesson and quiz on a phone-sized screen before signing off.
    Identify short units as supplements. Reserve full-year descriptions for a
    documented sequence with pacing, practice, assessment and editorial approval.
 
+## Assessment links
+
+Each course.json contains an assessment object keyed by lesson ID. Write a
+specific observable task, list related integer question IDs in questions and
+add evidence for work that needs a teacher check. Assign each question to one
+primary lesson. Add a readiness prompt for Grade 1 and evidence for each of
+its lessons. Recheck links when editing questions, even if their numbers stay
+the same. Use the [Sprint 2 decisions](ASSESSMENT_REVIEW.md) for review history.
+
 ## Worked example · Grade 1 mathematics
 
 Desk review of [the unit](lessons/grade1/math/course.json) and its eight questions.
@@ -44,12 +53,12 @@ The following is an initial assessment of coverage for a teacher to review.
 
 | Lesson | Evidence in practice quiz | Decision |
 |---|---|---|
-| counting_review | Q3 uses four pairs | Check counting from 1 through 20 orally and with objects. Counting pairs alone is insufficient. |
+| counting_review | Q3 counts on from ten | Check counting from 1 through 20 orally and with objects. Verify one-to-one correspondence by moving each counter. |
 | addition_basics | Q1 adds within 10 and Q6 checks the plus sign | Ask the student to combine two small groups and describe the result. |
-| addition_practice | Q3 counts pairs and Q4 adds across 10 | Ask the student to show how making ten helps solve 8 + 7. |
+| addition_practice | Q4 adds across 10 | Ask the student to show how making ten helps solve 8 + 7. |
 | subtraction_basics | Q2 subtracts within 10 | Demonstrate taking three counters from nine. |
-| subtraction_practice | Q5 and Q7 subtract within 20 | Add a sharing example and ask the learner to explain what remains. |
-| word_problems | Q7 and Q8 use story contexts | Ask which operation fits each story and why. Label invented details as imagined scenarios. |
+| subtraction_practice | Q5 subtracts within 20 | Add a sharing example and ask the learner to explain what remains. |
+| word_problems | Q7 and Q8 use story contexts | Ask which operation fits each story and why. Compare joining a group with taking some away. |
 
 ## Automated checks and limits
 

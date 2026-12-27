@@ -7,8 +7,48 @@
         {
             "id": "good_helper",
             "title": "Rules and Responsibilities",
-            "lessons": ["rules_help", "home_helpers", "school_helpers", "community_helpers", "being_kind"]
+            "lessons": [
+                "rules_help",
+                "home_helpers",
+                "school_helpers",
+                "community_helpers",
+                "being_kind"
+            ]
         }
     ],
-    "quiz_id": "civics_quiz"
+    "quiz_id": "civics_quiz",
+    "assessment": {
+        "rules_help": {
+            "task": "Name a classroom rule and show whom it helps.",
+            "questions": [
+                1
+            ],
+            "evidence": "Ask the child to show how waiting for a turn gives the next person space."
+        },
+        "home_helpers": {
+            "task": "Demonstrate one way to help at home.",
+            "questions": [
+                2
+            ]
+        },
+        "school_helpers": {
+            "task": "Match a teacher and a librarian to their school jobs.",
+            "questions": [
+                5
+            ],
+            "evidence": "The child can explain who helps with a lesson and who helps locate a book."
+        },
+        "community_helpers": {
+            "task": "Name a community helper for two different needs.",
+            "questions": [
+                3
+            ]
+        },
+        "being_kind": {
+            "task": "Act out the Golden Rule with a partner.",
+            "questions": [
+                4
+            ]
+        }
+    }
 }

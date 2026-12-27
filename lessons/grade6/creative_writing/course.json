@@ -10,5 +10,31 @@
             "lessons": ["power_of_words", "descriptive_writing", "short_story_basics", "poetry_introduction", "journal_writing", "writing_as_worship"]
         }
     ],
-    "quiz_id": "writing_quiz"
+    "quiz_id": "writing_quiz",
+    "assessment": {
+        "power_of_words": {
+            "task": "Revise a sentence to change its tone.",
+            "questions": [1]
+        },
+        "descriptive_writing": {
+            "task": "Describe a setting through three senses.",
+            "questions": [2, 8]
+        },
+        "short_story_basics": {
+            "task": "Write a conflict with a plausible resolution.",
+            "questions": [3, 4]
+        },
+        "poetry_introduction": {
+            "task": "Build a stanza around one image.",
+            "questions": [5]
+        },
+        "journal_writing": {
+            "task": "Write a journal entry from a fictional perspective.",
+            "questions": [6]
+        },
+        "writing_as_worship": {
+            "task": "Revise a short passage to express gratitude through detail.",
+            "questions": [7]
+        }
+    }
 }

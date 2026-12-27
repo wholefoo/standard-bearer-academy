@@ -10,5 +10,31 @@
             "lessons": ["atomic_structure", "periodic_table", "chemical_bonds", "chemical_reactions", "stoichiometry", "acids_bases"]
         }
     ],
-    "quiz_id": "chemistry_quiz"
+    "quiz_id": "chemistry_quiz",
+    "assessment": {
+        "atomic_structure": {
+            "task": "Relate atomic number and mass number to particle counts.",
+            "questions": [1, 2]
+        },
+        "periodic_table": {
+            "task": "Predict a periodic trend and justify the prediction.",
+            "questions": [3]
+        },
+        "chemical_bonds": {
+            "task": "Distinguish ionic and covalent bonding with diagrams.",
+            "questions": [4, 5]
+        },
+        "chemical_reactions": {
+            "task": "Balance a chemical equation and verify atom counts.",
+            "questions": [6]
+        },
+        "stoichiometry": {
+            "task": "Use a mole ratio to solve a quantity problem.",
+            "questions": [7]
+        },
+        "acids_bases": {
+            "task": "Classify solutions by given pH values.",
+            "questions": [8, 9, 10]
+        }
+    }
 }

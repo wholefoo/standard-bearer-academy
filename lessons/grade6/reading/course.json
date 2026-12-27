@@ -7,8 +7,55 @@
         {
             "id": "unit1",
             "title": "Unit 1: World Literature — Stories of Faith Across Cultures",
-            "lessons": ["intro_world_lit", "ancient_literature", "medieval_literature", "allegory_parable", "poetry_world", "modern_faith_lit"]
+            "lessons": [
+                "intro_world_lit",
+                "ancient_literature",
+                "medieval_literature",
+                "allegory_parable",
+                "poetry_world",
+                "modern_faith_lit"
+            ]
         }
     ],
-    "quiz_id": "world_lit_quiz"
+    "quiz_id": "world_lit_quiz",
+    "assessment": {
+        "intro_world_lit": {
+            "task": "Identify a theme shared by two cultures' stories.",
+            "questions": [
+                1,
+                2,
+                3
+            ]
+        },
+        "ancient_literature": {
+            "task": "Compare a hero's decision with a biblical principle.",
+            "questions": [
+                5
+            ]
+        },
+        "medieval_literature": {
+            "task": "Explain a medieval setting's influence on a character.",
+            "questions": [
+                7
+            ]
+        },
+        "allegory_parable": {
+            "task": "Distinguish a parable from an allegory using examples.",
+            "questions": [
+                4
+            ]
+        },
+        "poetry_world": {
+            "task": "Compare two poems' use of imagery.",
+            "questions": [
+                8
+            ]
+        },
+        "modern_faith_lit": {
+            "task": "Support an interpretation of faith in a modern work.",
+            "questions": [
+                6
+            ]
+        }
+    }
 }

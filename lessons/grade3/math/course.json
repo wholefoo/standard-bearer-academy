@@ -7,8 +7,60 @@
         {
             "id": "mult_div",
             "title": "Multiplication and Division",
-            "lessons": ["groups_arrays", "times_tables", "multiply_practice", "division_intro", "division_practice", "word_problems"]
+            "lessons": [
+                "groups_arrays",
+                "times_tables",
+                "multiply_practice",
+                "division_intro",
+                "division_practice",
+                "word_problems"
+            ]
         }
     ],
-    "quiz_id": "math_quiz"
+    "quiz_id": "math_quiz",
+    "assessment": {
+        "groups_arrays": {
+            "task": "Draw three rows of six and write the matching product.",
+            "questions": [
+                2
+            ],
+            "evidence": "The drawing should show three equal rows, six marks per row and a total of eighteen."
+        },
+        "times_tables": {
+            "task": "Use skip counting to check three multiplication facts.",
+            "questions": [
+                1
+            ],
+            "evidence": "For 4 × 7, count 7, 14, 21, 28. Check a different fact by drawing equal groups."
+        },
+        "multiply_practice": {
+            "task": "Solve two products by breaking a factor into parts.",
+            "questions": [
+                3,
+                7
+            ],
+            "evidence": "For 4 × 7, split seven into five and two. The two smaller products total 20 + 8 = 28. Try another split."
+        },
+        "division_intro": {
+            "task": "Share twenty counters equally and write a division equation.",
+            "questions": [
+                4
+            ]
+        },
+        "division_practice": {
+            "task": "Divide seventeen by five and explain what remains.",
+            "questions": [
+                6
+            ],
+            "evidence": "Show three groups of five with two left. Check that the remainder is smaller than the group size."
+        },
+        "word_problems": {
+            "task": "Solve one grouping and one sharing story and label both answers.",
+            "questions": [
+                5,
+                8
+            ],
+            "evidence": "Check both the units and the operation. Twenty stickers shared among four friends gives five each, while 24 pencils in packs of six gives four packs."
+        }
+    }
 }

@@ -10,5 +10,31 @@
             "lessons": ["original_intent", "first_amendment", "second_fourth_amendments", "federalism_separation", "judicial_review", "constitutional_future"]
         }
     ],
-    "quiz_id": "constitutional_quiz"
+    "quiz_id": "constitutional_quiz",
+    "assessment": {
+        "original_intent": {
+            "task": "Compare two approaches to interpreting a constitutional phrase.",
+            "questions": [1]
+        },
+        "first_amendment": {
+            "task": "Distinguish establishment and free exercise using examples.",
+            "questions": [2]
+        },
+        "second_fourth_amendments": {
+            "task": "Compare the reasoning behind two constitutional protections.",
+            "questions": [3, 10]
+        },
+        "federalism_separation": {
+            "task": "Diagram one horizontal and one vertical limit on power.",
+            "questions": [4, 5, 7]
+        },
+        "judicial_review": {
+            "task": "Explain why a conflicting statute mattered in Marbury.",
+            "questions": [6]
+        },
+        "constitutional_future": {
+            "task": "Defend a proposal for sustaining constitutional government.",
+            "questions": [8, 9]
+        }
+    }
 }

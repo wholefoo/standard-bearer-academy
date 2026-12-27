@@ -6,11 +6,13 @@ All 115 planned courses across 14 grade levels and 10 subjects have a quiz. 115 
 
 Correct choices by position — A 239, B 239, C 238, D 238
 
+All 675 lessons have a performance task. Each question links back to one lesson. 141 lessons include additional guidance on evaluating the task. See [Sprint 2 review](ASSESSMENT_REVIEW.md) for decisions and limitations.
+
 ## Course coverage
 
-| Course | Units | Lessons | Questions | Lessons to check |
+| Course | Units | Lessons | Questions | Word-match flags |
 |---|---:|---:|---:|---:|
-| [prek/art_science_projects](lessons/prek/art_science_projects/course.json) | 1 | 6 | 6 | 1 |
+| [prek/art_science_projects](lessons/prek/art_science_projects/course.json) | 1 | 6 | 6 | 3 |
 | [prek/bible](lessons/prek/bible/course.json) | 1 | 5 | 5 | 0 |
 | [prek/civics](lessons/prek/civics/course.json) | 1 | 5 | 5 | 2 |
 | [prek/history](lessons/prek/history/course.json) | 1 | 5 | 5 | 0 |
@@ -24,12 +26,12 @@ Correct choices by position — A 239, B 239, C 238, D 238
 | [kindergarten/math](lessons/kindergarten/math/course.json) | 1 | 5 | 5 | 3 |
 | [kindergarten/reading](lessons/kindergarten/reading/course.json) | 1 | 5 | 5 | 2 |
 | [kindergarten/science](lessons/kindergarten/science/course.json) | 1 | 5 | 5 | 1 |
-| [grade1/art_science_projects](lessons/grade1/art_science_projects/course.json) | 1 | 6 | 8 | 2 |
+| [grade1/art_science_projects](lessons/grade1/art_science_projects/course.json) | 1 | 6 | 8 | 0 |
 | [grade1/bible](lessons/grade1/bible/course.json) | 1 | 6 | 8 | 2 |
-| [grade1/civics](lessons/grade1/civics/course.json) | 1 | 5 | 8 | 0 |
+| [grade1/civics](lessons/grade1/civics/course.json) | 1 | 5 | 8 | 1 |
 | [grade1/history](lessons/grade1/history/course.json) | 1 | 6 | 8 | 0 |
 | [grade1/math](lessons/grade1/math/course.json) | 1 | 6 | 8 | 4 |
-| [grade1/reading](lessons/grade1/reading/course.json) | 1 | 6 | 8 | 3 |
+| [grade1/reading](lessons/grade1/reading/course.json) | 1 | 6 | 8 | 4 |
 | [grade1/science](lessons/grade1/science/course.json) | 1 | 7 | 10 | 1 |
 | [grade2/art_science_projects](lessons/grade2/art_science_projects/course.json) | 1 | 6 | 8 | 0 |
 | [grade2/bible](lessons/grade2/bible/course.json) | 1 | 6 | 8 | 0 |
@@ -42,13 +44,13 @@ Correct choices by position — A 239, B 239, C 238, D 238
 | [grade3/bible](lessons/grade3/bible/course.json) | 1 | 6 | 8 | 1 |
 | [grade3/civics](lessons/grade3/civics/course.json) | 1 | 6 | 8 | 1 |
 | [grade3/history](lessons/grade3/history/course.json) | 1 | 6 | 8 | 2 |
-| [grade3/math](lessons/grade3/math/course.json) | 1 | 6 | 8 | 4 |
+| [grade3/math](lessons/grade3/math/course.json) | 1 | 6 | 8 | 5 |
 | [grade3/reading](lessons/grade3/reading/course.json) | 1 | 5 | 8 | 1 |
 | [grade3/science](lessons/grade3/science/course.json) | 1 | 6 | 8 | 0 |
 | [grade4/art_science_projects](lessons/grade4/art_science_projects/course.json) | 1 | 6 | 8 | 0 |
 | [grade4/bible](lessons/grade4/bible/course.json) | 1 | 6 | 8 | 0 |
 | [grade4/civics](lessons/grade4/civics/course.json) | 1 | 6 | 8 | 2 |
-| [grade4/history](lessons/grade4/history/course.json) | 1 | 6 | 8 | 1 |
+| [grade4/history](lessons/grade4/history/course.json) | 1 | 6 | 8 | 0 |
 | [grade4/math](lessons/grade4/math/course.json) | 1 | 6 | 8 | 1 |
 | [grade4/reading](lessons/grade4/reading/course.json) | 1 | 6 | 8 | 0 |
 | [grade4/science](lessons/grade4/science/course.json) | 1 | 6 | 8 | 1 |
@@ -58,19 +60,19 @@ Correct choices by position — A 239, B 239, C 238, D 238
 | [grade5/history](lessons/grade5/history/course.json) | 1 | 6 | 8 | 0 |
 | [grade5/math](lessons/grade5/math/course.json) | 1 | 6 | 8 | 1 |
 | [grade5/reading](lessons/grade5/reading/course.json) | 1 | 6 | 8 | 0 |
-| [grade5/science](lessons/grade5/science/course.json) | 1 | 6 | 8 | 1 |
+| [grade5/science](lessons/grade5/science/course.json) | 1 | 6 | 8 | 0 |
 | [grade6/art_science_projects](lessons/grade6/art_science_projects/course.json) | 1 | 6 | 8 | 1 |
 | [grade6/bible](lessons/grade6/bible/course.json) | 1 | 6 | 8 | 0 |
-| [grade6/civics](lessons/grade6/civics/course.json) | 1 | 6 | 8 | 1 |
+| [grade6/civics](lessons/grade6/civics/course.json) | 1 | 6 | 8 | 0 |
 | [grade6/creative_writing](lessons/grade6/creative_writing/course.json) | 1 | 6 | 8 | 0 |
-| [grade6/history](lessons/grade6/history/course.json) | 1 | 6 | 8 | 1 |
-| [grade6/life_skills](lessons/grade6/life_skills/course.json) | 1 | 6 | 8 | 3 |
+| [grade6/history](lessons/grade6/history/course.json) | 1 | 6 | 8 | 0 |
+| [grade6/life_skills](lessons/grade6/life_skills/course.json) | 1 | 6 | 8 | 1 |
 | [grade6/math](lessons/grade6/math/course.json) | 1 | 6 | 8 | 3 |
 | [grade6/reading](lessons/grade6/reading/course.json) | 1 | 6 | 8 | 0 |
-| [grade6/science](lessons/grade6/science/course.json) | 1 | 6 | 8 | 0 |
+| [grade6/science](lessons/grade6/science/course.json) | 1 | 6 | 8 | 1 |
 | [grade6/technology](lessons/grade6/technology/course.json) | 1 | 6 | 8 | 1 |
-| [grade7/art_science_projects](lessons/grade7/art_science_projects/course.json) | 1 | 6 | 8 | 2 |
-| [grade7/bible](lessons/grade7/bible/course.json) | 1 | 6 | 8 | 3 |
+| [grade7/art_science_projects](lessons/grade7/art_science_projects/course.json) | 1 | 6 | 8 | 1 |
+| [grade7/bible](lessons/grade7/bible/course.json) | 1 | 6 | 8 | 2 |
 | [grade7/civics](lessons/grade7/civics/course.json) | 1 | 6 | 8 | 0 |
 | [grade7/creative_writing](lessons/grade7/creative_writing/course.json) | 1 | 6 | 8 | 0 |
 | [grade7/history](lessons/grade7/history/course.json) | 1 | 6 | 8 | 2 |
@@ -82,8 +84,8 @@ Correct choices by position — A 239, B 239, C 238, D 238
 | [grade8/art_science_projects](lessons/grade8/art_science_projects/course.json) | 1 | 6 | 8 | 1 |
 | [grade8/bible](lessons/grade8/bible/course.json) | 1 | 6 | 8 | 0 |
 | [grade8/civics](lessons/grade8/civics/course.json) | 1 | 6 | 8 | 1 |
-| [grade8/creative_writing](lessons/grade8/creative_writing/course.json) | 1 | 6 | 8 | 1 |
-| [grade8/history](lessons/grade8/history/course.json) | 1 | 6 | 8 | 1 |
+| [grade8/creative_writing](lessons/grade8/creative_writing/course.json) | 1 | 6 | 8 | 0 |
+| [grade8/history](lessons/grade8/history/course.json) | 1 | 6 | 8 | 0 |
 | [grade8/life_skills](lessons/grade8/life_skills/course.json) | 1 | 6 | 8 | 2 |
 | [grade8/math](lessons/grade8/math/course.json) | 1 | 6 | 8 | 3 |
 | [grade8/reading](lessons/grade8/reading/course.json) | 1 | 6 | 8 | 0 |
@@ -122,76 +124,37 @@ Correct choices by position — A 239, B 239, C 238, D 238
 | [grade12/history](lessons/grade12/history/course.json) | 1 | 6 | 10 | 0 |
 | [grade12/life_skills](lessons/grade12/life_skills/course.json) | 1 | 6 | 10 | 0 |
 | [grade12/math](lessons/grade12/math/course.json) | 1 | 6 | 10 | 0 |
-| [grade12/reading](lessons/grade12/reading/course.json) | 1 | 6 | 10 | 1 |
-| [grade12/science](lessons/grade12/science/course.json) | 1 | 6 | 10 | 1 |
+| [grade12/reading](lessons/grade12/reading/course.json) | 1 | 6 | 10 | 0 |
+| [grade12/science](lessons/grade12/science/course.json) | 1 | 6 | 10 | 2 |
 | [grade12/technology](lessons/grade12/technology/course.json) | 1 | 6 | 10 | 0 |
 
-## Similar prompts (41 pairs)
+## Similar prompts (0 pairs)
 
 At least 80% overlap in unique words. Check for intentional review, reused wording or distinct skills.
 
-- prek/history Q3 and prek/reading Q4 (100%)
-- prek/art_science_projects Q4 and prek/science Q1 (100%)
-- prek/art_science_projects Q6 and prek/science Q5 (100%)
-- prek/civics Q1 and kindergarten/civics Q1 (100%)
-- prek/math Q2 and kindergarten/math Q2 (100%)
-- prek/art_science_projects Q5 and kindergarten/science Q5 (100%)
-- kindergarten/civics Q1 and grade1/civics Q1 (100%)
-- prek/civics Q1 and grade1/civics Q1 (100%)
-- kindergarten/history Q2 and grade1/history Q1 (100%)
-- kindergarten/reading Q4 and grade1/reading Q7 (100%)
-- kindergarten/history Q1 and grade2/civics Q1 (100%)
-- grade1/history Q8 and grade2/civics Q3 (89%)
-- grade2/reading Q8 and grade3/reading Q7 (100%)
-- grade3/civics Q5 and grade4/civics Q3 (100%)
-- grade4/civics Q1 and grade4/history Q4 (100%)
-- grade3/civics Q2 and grade5/civics Q7 (100%)
-- grade4/civics Q1 and grade6/civics Q7 (85%)
-- grade4/history Q4 and grade6/civics Q7 (85%)
-- grade6/science Q8 and grade8/art_science_projects Q4 (80%)
-- grade4/civics Q1 and grade8/civics Q1 (85%)
-- grade4/history Q4 and grade8/civics Q1 (85%)
-- grade6/civics Q7 and grade8/civics Q1 (100%)
-- grade3/civics Q5 and grade8/civics Q4 (86%)
-- grade4/civics Q3 and grade8/civics Q4 (86%)
-- grade7/reading Q7 and grade8/creative_writing Q6 (90%)
-- grade8/history Q3 and grade9/civics Q5 (93%)
-- grade4/civics Q1 and grade10/civics Q1 (85%)
-- grade4/history Q4 and grade10/civics Q1 (85%)
-- grade6/civics Q7 and grade10/civics Q1 (100%)
-- grade8/civics Q1 and grade10/civics Q1 (100%)
-- grade6/civics Q6 and grade11/history Q1 (88%)
-- grade10/civics Q1 and grade11/history Q2 (100%)
-- grade4/civics Q1 and grade11/history Q2 (85%)
-- grade4/history Q4 and grade11/history Q2 (85%)
-- grade6/civics Q7 and grade11/history Q2 (100%)
-- grade8/civics Q1 and grade11/history Q2 (100%)
-- grade8/life_skills Q6 and grade11/life_skills Q1 (100%)
-- grade8/science Q5 and grade11/science Q3 (100%)
-- grade11/bible Q8 and grade12/bible Q7 (82%)
-- grade8/reading Q1 and grade12/reading Q5 (91%)
-- grade9/science Q8 and grade12/science Q1 (100%)
+No pairs currently meet this threshold.
 
-## Outcome review (105 lessons)
+## Word-match flags (99 lessons)
 
-These objectives or key concepts share no distinctive word with a prompt or its keyed answer in the same course. Inspect manually. Synonyms and number problems can trigger false alarms. A word match alone cannot establish coverage.
+Of these, 0 lack specific teacher guidance. A performance task can assess a skill that a quiz only samples.
 
-- prek/art_science_projects — weather_art
+Listed objectives or key concepts share no distinctive word with a prompt or its keyed answer in the same course. Inspect manually. Synonyms and number problems can trigger false alarms. A word match alone cannot establish coverage.
+- prek/art_science_projects — playdough_animals, weather_art, sensory_exploration
 - prek/civics — being_kind, sharing
 - prek/math — counting_1_5, counting_6_10, shapes, colors, big_small
 - prek/reading — letter_a, letter_b
 - prek/science — water
 - kindergarten/art_science_projects — simple_machines_play
 - kindergarten/bible — num1
-- kindergarten/civics — school_helpers
+- kindergarten/civics — rules_help
 - kindergarten/math — counting10, counting20, shapes
 - kindergarten/reading — vowels, consonants
 - kindergarten/science — weather
-- grade1/art_science_projects — paper_mache_earth, bird_feeder
 - grade1/bible — childhood, resurrection
-- grade1/math — counting_review, subtraction_basics, subtraction_practice, word_problems
-- grade1/reading — short_vowels, comprehension, reading_aloud
-- grade1/science — day2
+- grade1/civics — our_country
+- grade1/math — addition_practice, subtraction_basics, subtraction_practice, word_problems
+- grade1/reading — short_vowels, sight_words, comprehension, reading_aloud
+- grade1/science — day5
 - grade2/civics — good_citizen
 - grade2/history — plymouth
 - grade2/math — comparing_numbers, addition_regrouping, subtraction_regrouping
@@ -199,32 +162,27 @@ These objectives or key concepts share no distinctive word with a prompt or its 
 - grade3/bible — divided_kingdom
 - grade3/civics — good_citizen
 - grade3/history — colonial_life, westward_dream
-- grade3/math — groups_arrays, multiply_practice, division_practice, word_problems
+- grade3/math — groups_arrays, times_tables, multiply_practice, division_practice, word_problems
 - grade3/reading — parts_of_speech
 - grade4/civics — god_given_rights, community_service
-- grade4/history — constitution
 - grade4/math — adding_fractions
 - grade4/science — galaxies
 - grade5/bible — what_is_wisdom, proverbs_guidance, proverbs_character
 - grade5/civics — citizen_responsibility
 - grade5/math — expressions
-- grade5/science — digestive
 - grade6/art_science_projects — bridge_engineering
-- grade6/civics — roman_law
-- grade6/history — rome
-- grade6/life_skills — personal_responsibility, hygiene, organization
+- grade6/life_skills — personal_responsibility
 - grade6/math — intro_ratios, proportions, percentages
+- grade6/science — animals
 - grade6/technology — what_is_technology
-- grade7/art_science_projects — architectural_model, geology_field_study
-- grade7/bible — romans_gospel, ephesians_unity, philippians_joy
+- grade7/art_science_projects — geology_field_study
+- grade7/bible — romans_gospel, ephesians_unity
 - grade7/history — rise_of_christendom, crusades
 - grade7/life_skills — nutrition
 - grade7/math — expressions, equations, ratios, proportions
 - grade7/science — volcanoes
 - grade8/art_science_projects — environmental_audit
 - grade8/civics — citizen_duties
-- grade8/creative_writing — publishing_your_work
-- grade8/history — revolution
 - grade8/life_skills — avoiding_debt, understanding_banking
 - grade8/math — variables_expressions, solving_equations, systems_equations
 - grade8/technology — simple_projects
@@ -235,5 +193,4 @@ These objectives or key concepts share no distinctive word with a prompt or its 
 - grade10/math — radical_functions, exponential_functions
 - grade11/bible — what_is_worldview
 - grade11/math — limits_intro
-- grade12/reading — capstone_writing
-- grade12/science — energy_resources
+- grade12/science — ecosystems_design, energy_resources

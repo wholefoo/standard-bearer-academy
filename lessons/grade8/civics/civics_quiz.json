@@ -5,15 +5,15 @@
     "questions": [
         {
             "id": 1,
-            "question": "According to the Declaration of Independence, where do human rights come from?",
+            "question": "Which action best illustrates impartial judgment in a dispute between a wealthy person and a poor person?",
             "options": [
-                "From the government and the Constitution",
-                "From the consent of the majority",
-                "From international law and treaties",
-                "From the Creator — they are God-given and unalienable"
+                "Trust the wealthier person automatically",
+                "Decide in favor of the more popular person",
+                "Presume the poorer person is always right",
+                "Apply the same standard of evidence to both"
             ],
             "correct": 3,
-            "explanation": "The Declaration of Independence states that all people 'are endowed by their Creator with certain unalienable Rights.' Rights come from God, not government, which means no government can legitimately take them away."
+            "explanation": "Impartial justice requires evaluating the case without favoritism. Neither wealth nor poverty settles what happened."
         },
         {
             "id": 2,
@@ -41,15 +41,15 @@
         },
         {
             "id": 4,
-            "question": "What is the purpose of the Bill of Rights?",
+            "question": "Why would a constitutional protection for unpopular speech matter most when a majority opposes the speaker?",
             "options": [
-                "To grant rights to citizens that they did not previously have",
-                "To give the federal government expanded powers",
-                "To establish a national church and official religion",
-                "To prohibit the government from infringing upon rights that already exist"
+                "It guarantees the speaker a favorable audience",
+                "It requires everyone to share the speaker's view",
+                "It makes public disagreement unlawful",
+                "It limits what officials may suppress even when suppression is popular"
             ],
             "correct": 3,
-            "explanation": "The Bill of Rights does not grant rights — it prohibits the government from violating rights that already exist as God-given and natural. The amendments list specific things the government may not do."
+            "explanation": "A protected liberty can constrain the government even when a majority would prefer a different result. Protection does not imply agreement."
         },
         {
             "id": 5,
@@ -65,15 +65,15 @@
         },
         {
             "id": 6,
-            "question": "According to Romans 13:4, what is the God-given role of government in relation to criminal justice?",
+            "question": "A student damages a borrowed book. Which response combines accountability and mercy?",
             "options": [
-                "Government should forgive all crimes without punishment",
-                "Government should only concern itself with economic matters",
-                "Government is God's servant to punish wrongdoers and commend those who do right",
-                "Government has unlimited authority to do whatever it wants"
+                "Ignore the damage and hide the book",
+                "Demand payment for ten new books",
+                "Arrange a fair repair and offer help completing it",
+                "Refuse to listen to the student's account"
             ],
             "correct": 2,
-            "explanation": "Romans 13:4 declares that the governing authority is 'God's servant for your good' and 'does not bear the sword for nothing.' Government has a God-given responsibility to punish evil and protect the innocent."
+            "explanation": "A fair repair recognizes the loss. Offering help makes restoration possible while still holding the borrower responsible."
         },
         {
             "id": 7,

@@ -5,57 +5,97 @@
     "questions": [
         {
             "id": 1,
-            "question": "Why do we have rules?",
-            "options": ["To keep us safe and happy", "To make us sad", "To be mean", "For no reason"],
+            "question": "A class puts its bags on hooks instead of in the aisle. What problem does this rule help prevent?",
+            "options": [
+                "Someone tripping on a bag",
+                "Someone forgetting a lunch at home",
+                "A pencil losing its point",
+                "A book getting wet outside"
+            ],
             "correct": 0,
-            "explanation": "A rule like waiting your turn helps everyone play safely and fairly."
+            "explanation": "An open aisle gives people room to walk. The rule removes a tripping hazard."
         },
         {
             "id": 2,
             "question": "Who keeps us safe by putting out fires?",
-            "options": ["Teachers", "Mail carriers", "Librarians", "Firefighters"],
+            "options": [
+                "Teachers",
+                "Mail carriers",
+                "Librarians",
+                "Firefighters"
+            ],
             "correct": 3,
             "explanation": "Firefighters use hoses and other tools to put out fires. They also help people get to safety."
         },
         {
             "id": 3,
             "question": "Who leads the executive branch of the United States?",
-            "options": ["The mayor", "The president", "The teacher", "The governor"],
+            "options": [
+                "The mayor",
+                "The president",
+                "The teacher",
+                "The governor"
+            ],
             "correct": 1,
             "explanation": "The president leads the executive branch of the United States. A mayor helps lead a city."
         },
         {
             "id": 4,
             "question": "What did Jesus say is the second greatest commandment?",
-            "options": ["Run fast", "Go to sleep early", "Eat your vegetables", "Love your neighbor as yourself"],
+            "options": [
+                "Run fast",
+                "Go to sleep early",
+                "Eat your vegetables",
+                "Love your neighbor as yourself"
+            ],
             "correct": 3,
             "explanation": "Jesus put loving our neighbors right after loving God. Think about how you want others to treat you (Matthew 22:37–39)."
         },
         {
             "id": 5,
             "question": "What does the Bible say we should do for our leaders?",
-            "options": ["Pray for them", "Ignore them", "Be mean to them", "Forget about them"],
+            "options": [
+                "Pray for them",
+                "Ignore them",
+                "Be mean to them",
+                "Forget about them"
+            ],
             "correct": 0,
             "explanation": "In 1 Timothy 2:1–2, Paul asks us to pray for those in charge so people can live in peace."
         },
         {
             "id": 6,
-            "question": "According to our lesson, who gives us our freedoms?",
-            "options": ["From school", "From the store", "From God", "From TV"],
+            "question": "Which example shows freedom of worship in the United States?",
+            "options": [
+                "A town chooses a church for every family",
+                "A school chooses everyone's prayers",
+                "A family chooses where to worship",
+                "A mayor chooses each family's beliefs"
+            ],
             "correct": 2,
-            "explanation": "The Declaration of Independence says our Creator gives us rights. In this lesson we learn that God gives each person worth."
+            "explanation": "Freedom of worship lets families make religious choices for themselves. A government official does not make that choice for everyone."
         },
         {
             "id": 7,
-            "question": "What is a good way to be a good neighbor?",
-            "options": ["Being mean", "Not sharing", "Being kind and helpful", "Ignoring others"],
+            "question": "A new child is standing alone at recess. How could you show love for your neighbor?",
+            "options": [
+                "Save every place for old friends",
+                "Whisper about the child",
+                "Invite the child to join your game",
+                "Wait for the child to leave"
+            ],
             "correct": 2,
-            "explanation": "Helping a neighbor carry groceries is one way to show love. A small kindness can make a hard job easier."
+            "explanation": "An invitation makes room for someone who may feel left out. Think how you would like to be welcomed."
         },
         {
             "id": 8,
             "question": "Who helps lead many American cities and towns?",
-            "options": ["The president", "The mayor", "The governor", "The principal"],
+            "options": [
+                "The president",
+                "The mayor",
+                "The governor",
+                "The principal"
+            ],
             "correct": 1,
             "explanation": "Many towns elect a mayor to help lead the community. The mayor works with others to solve local problems."
         }

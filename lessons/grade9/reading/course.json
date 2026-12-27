@@ -10,5 +10,31 @@
             "lessons": ["ancient_epics", "greek_drama", "roman_rhetoric", "medieval_literature", "renaissance_works", "modern_world_lit"]
         }
     ],
-    "quiz_id": "literature_quiz"
+    "quiz_id": "literature_quiz",
+    "assessment": {
+        "ancient_epics": {
+            "task": "Compare an epic hero's choice with the course's view of virtue.",
+            "questions": [1]
+        },
+        "greek_drama": {
+            "task": "Trace the effect of a tragic decision.",
+            "questions": [2, 3]
+        },
+        "roman_rhetoric": {
+            "task": "Analyze an appeal in a Roman speech.",
+            "questions": [4]
+        },
+        "medieval_literature": {
+            "task": "Interpret a medieval symbol using textual evidence.",
+            "questions": [5]
+        },
+        "renaissance_works": {
+            "task": "Explain how a Renaissance text portrays human agency.",
+            "questions": [6, 7]
+        },
+        "modern_world_lit": {
+            "task": "Compare a modern work with an earlier treatment of its theme.",
+            "questions": [8, 9, 10]
+        }
+    }
 }

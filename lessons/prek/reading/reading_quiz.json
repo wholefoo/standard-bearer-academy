@@ -6,35 +6,60 @@
         {
             "id": 1,
             "question": "What Bible word starts with the letter A?",
-            "options": ["Ark", "Bible", "Moses", "Shepherd"],
+            "options": [
+                "Ark",
+                "Bible",
+                "Moses",
+                "Shepherd"
+            ],
             "correct": 0,
             "explanation": "A is for Ark! God told Noah to build a big Ark to keep the animals safe (Genesis 6:14)."
         },
         {
             "id": 2,
-            "question": "What is the Bible?",
-            "options": ["A toy", "A game", "A snack", "God's special book"],
+            "question": "Which word starts with the same sound as Bible?",
+            "options": [
+                "Apple",
+                "Sun",
+                "Mat",
+                "Boat"
+            ],
             "correct": 3,
-            "explanation": "The Bible is God's special book! It tells us about God and how much He loves us. B is for Bible!"
+            "explanation": "Bible and boat both start with the sound of B. Say the two words together."
         },
         {
             "id": 3,
             "question": "What does Creation mean?",
-            "options": ["Everything God made", "A number", "A color", "A letter"],
+            "options": [
+                "Everything God made",
+                "A number",
+                "A color",
+                "A letter"
+            ],
             "correct": 0,
             "explanation": "Creation means everything God made — the sky, animals, trees, and people! C is for Creation (Genesis 1:1)."
         },
         {
             "id": 4,
-            "question": "Where was baby Moses found?",
-            "options": ["In a garden", "In a river basket", "In a cave", "In a house"],
+            "question": "Listen to Moses, map and milk. Which word belongs with them because of its first sound?",
+            "options": [
+                "Sun",
+                "Moon",
+                "Boat",
+                "Ark"
+            ],
             "correct": 1,
-            "explanation": "Baby Moses was found in a basket on the river! A princess took care of him. M is for Moses (Exodus 2:10)."
+            "explanation": "Say Moses and moon slowly. Both begin with the humming sound of M."
         },
         {
             "id": 5,
             "question": "Who is our Shepherd?",
-            "options": ["A farmer", "A teacher", "God", "A king"],
+            "options": [
+                "A farmer",
+                "A teacher",
+                "God",
+                "A king"
+            ],
             "correct": 2,
             "explanation": "God is our Shepherd! He takes care of us just like a shepherd takes care of sheep. S is for Shepherd (Psalm 23:1)."
         }

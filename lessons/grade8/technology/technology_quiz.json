@@ -54,15 +54,15 @@
         },
         {
             "id": 5,
-            "question": "What is a function in programming?",
+            "question": "A program adds the prices of items in a basket. Which pair of tests checks both a normal result and an empty basket?",
             "options": [
-                "A type of variable that stores numbers",
-                "An error message from the computer",
-                "A named block of code that performs a specific task",
-                "A command that stops a program"
+                "Two baskets each containing two items",
+                "The same one-item basket run twice",
+                "Two items totaling 7 and no items totaling 0",
+                "Two different colors for the display"
             ],
             "correct": 2,
-            "explanation": "A function is a named, reusable block of code that performs a specific task. Functions help organize code and prevent repetition."
+            "explanation": "An empty input checks how the total is initialized. A nonempty input checks that the program actually adds the prices."
         },
         {
             "id": 6,

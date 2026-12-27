@@ -7,8 +7,56 @@
         {
             "id": "unit1",
             "title": "Unit 1: Digital Foundations — Technology as a Tool for God's Kingdom",
-            "lessons": ["what_is_technology", "computer_basics", "internet_safety", "digital_citizenship", "tools_for_learning", "stewardship_of_technology"]
+            "lessons": [
+                "what_is_technology",
+                "computer_basics",
+                "internet_safety",
+                "digital_citizenship",
+                "tools_for_learning",
+                "stewardship_of_technology"
+            ]
         }
     ],
-    "quiz_id": "technology_quiz"
+    "quiz_id": "technology_quiz",
+    "assessment": {
+        "what_is_technology": {
+            "task": "Explain how two different tools meet the same human need.",
+            "questions": [
+                1
+            ],
+            "evidence": "Check for two tools with the same purpose, such as a pencil and a keyboard for recording words. Explain a difference in design."
+        },
+        "computer_basics": {
+            "task": "Sort examples into hardware and software.",
+            "questions": [
+                2
+            ]
+        },
+        "internet_safety": {
+            "task": "Recognize two warning signs in a fictional online message.",
+            "questions": [
+                3,
+                4
+            ]
+        },
+        "digital_citizenship": {
+            "task": "Rewrite a disrespectful post constructively.",
+            "questions": [
+                5,
+                8
+            ]
+        },
+        "tools_for_learning": {
+            "task": "Choose a learning tool and justify its use.",
+            "questions": [
+                6
+            ]
+        },
+        "stewardship_of_technology": {
+            "task": "Draft a balanced schedule for device use.",
+            "questions": [
+                7
+            ]
+        }
+    }
 }

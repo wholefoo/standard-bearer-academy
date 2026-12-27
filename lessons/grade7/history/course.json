@@ -10,5 +10,33 @@
             "lessons": ["fall_of_rome", "rise_of_christendom", "feudalism", "crusades", "medieval_church", "renaissance_dawn"]
         }
     ],
-    "quiz_id": "medieval_quiz"
+    "quiz_id": "medieval_quiz",
+    "assessment": {
+        "fall_of_rome": {
+            "task": "Rank two causes of Rome's decline using evidence.",
+            "questions": [1]
+        },
+        "rise_of_christendom": {
+            "task": "Explain how monasteries transmitted knowledge with a concrete example.",
+            "questions": [2],
+            "evidence": "Describe copying, storage or teaching and explain how it helped a particular text reach later readers."
+        },
+        "feudalism": {
+            "task": "Diagram reciprocal obligations in a feudal relationship.",
+            "questions": [3]
+        },
+        "crusades": {
+            "task": "Explain one stated motive and one consequence of the First Crusade.",
+            "questions": [4],
+            "evidence": "Separate a stated aim from an outcome. Identify the people affected and cite evidence for each claim."
+        },
+        "medieval_church": {
+            "task": "Compare faith and reason in Aquinas's argument.",
+            "questions": [5, 6]
+        },
+        "renaissance_dawn": {
+            "task": "Connect a printing innovation to the spread of ideas.",
+            "questions": [7, 8]
+        }
+    }
 }

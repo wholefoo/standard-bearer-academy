@@ -10,5 +10,31 @@
             "lessons": ["colonial_foundations", "revolution_independence", "constitution_republic", "civil_war_reconstruction", "industrialization_reform", "america_world_stage"]
         }
     ],
-    "quiz_id": "history_quiz"
+    "quiz_id": "history_quiz",
+    "assessment": {
+        "colonial_foundations": {
+            "task": "Interpret a colonial covenant using a clause as evidence.",
+            "questions": [1]
+        },
+        "revolution_independence": {
+            "task": "Connect the Declaration's claim about rights to a grievance.",
+            "questions": [2]
+        },
+        "constitution_republic": {
+            "task": "Analyze a constitutional safeguard using a founding-era argument.",
+            "questions": [3, 4, 10]
+        },
+        "civil_war_reconstruction": {
+            "task": "Compare the purposes and limits of three Reconstruction amendments.",
+            "questions": [5, 6, 7]
+        },
+        "industrialization_reform": {
+            "task": "Evaluate two approaches to a social problem during industrialization.",
+            "questions": [8]
+        },
+        "america_world_stage": {
+            "task": "Analyze a foreign-policy speech in historical context.",
+            "questions": [9]
+        }
+    }
 }

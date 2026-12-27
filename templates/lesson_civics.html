@@ -86,6 +86,7 @@
                     {% endif %}
                 </div>
 
+                {% include "_assessment.html" %}
                 {% if not static_export %}{% include '_completion.html' %}{% endif %}
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 24px;">
                     {% if prev_lesson %}

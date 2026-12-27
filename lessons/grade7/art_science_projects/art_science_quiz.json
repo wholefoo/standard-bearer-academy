@@ -65,15 +65,15 @@
         },
         {
             "id": 6,
-            "question": "According to Proverbs 24:3-4, what three things are needed to build a house?",
+            "question": "At a scale of 1 cm to 2 m, how long should a model wall be if the real wall is 8 m long?",
             "options": [
-                "Money, materials, and workers",
-                "Speed, strength, and skill",
-                "Wisdom, understanding, and knowledge",
-                "Plans, permits, and patience"
+                "2 cm",
+                "8 cm",
+                "4 cm",
+                "16 cm"
             ],
             "correct": 2,
-            "explanation": "Proverbs 24:3-4 teaches that 'by wisdom a house is built, and through understanding it is established; through knowledge its rooms are filled with rare and beautiful treasures.' These principles apply to all building and design."
+            "explanation": "Each centimeter stands for two meters. Four groups of two meters account for the entire wall."
         },
         {
             "id": 7,

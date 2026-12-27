@@ -10,5 +10,34 @@
             "lessons": ["place_value", "comparing_numbers", "addition_regrouping", "subtraction_regrouping", "measurement", "telling_time"]
         }
     ],
-    "quiz_id": "math_quiz"
+    "quiz_id": "math_quiz",
+    "assessment": {
+        "place_value": {
+            "task": "Write a three-digit number in expanded form.",
+            "questions": [1, 7]
+        },
+        "comparing_numbers": {
+            "task": "Compare two three-digit numbers by finding the first place that differs.",
+            "questions": [2],
+            "evidence": "For 245 and 254, the hundreds agree. Four tens is less than five tens, so 245 is smaller."
+        },
+        "addition_regrouping": {
+            "task": "Add 38 and 45 and show the trade for a ten.",
+            "questions": [3],
+            "evidence": "Eight ones plus five ones make a ten and three ones. Record the new ten before adding the tens to get 83."
+        },
+        "subtraction_regrouping": {
+            "task": "Subtract 38 from 72 and show the trade for ten ones.",
+            "questions": [4],
+            "evidence": "Trade one ten for ten ones. Twelve minus eight leaves four ones and six tens minus three tens leaves three tens."
+        },
+        "measurement": {
+            "task": "Measure an object in inches and compare it with a foot.",
+            "questions": [5]
+        },
+        "telling_time": {
+            "task": "Read an analog clock to the hour and half hour.",
+            "questions": [6, 8]
+        }
+    }
 }

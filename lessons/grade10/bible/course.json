@@ -7,8 +7,59 @@
         {
             "id": "unit1",
             "title": "Unit 1: Christian Apologetics — Defending the Faith",
-            "lessons": ["what_is_apologetics", "existence_of_god", "reliability_scripture", "problem_of_evil", "resurrection_evidence", "faith_and_reason"]
+            "lessons": [
+                "what_is_apologetics",
+                "existence_of_god",
+                "reliability_scripture",
+                "problem_of_evil",
+                "resurrection_evidence",
+                "faith_and_reason"
+            ]
         }
     ],
-    "quiz_id": "apologetics_quiz"
+    "quiz_id": "apologetics_quiz",
+    "assessment": {
+        "what_is_apologetics": {
+            "task": "Distinguish apologetics from evangelism in a sample dialogue.",
+            "questions": [
+                1,
+                2
+            ],
+            "evidence": "Ask for one line explaining a belief and another communicating the gospel. Identify the distinct purpose of each."
+        },
+        "existence_of_god": {
+            "task": "Outline an argument for God's existence and one objection.",
+            "questions": [
+                3,
+                4
+            ]
+        },
+        "reliability_scripture": {
+            "task": "Explain what two kinds of manuscript evidence can and cannot establish.",
+            "questions": [
+                5,
+                6
+            ],
+            "evidence": "Distinguish evidence about transmission of a text from a conclusion about the events it describes. State one limit for each source."
+        },
+        "problem_of_evil": {
+            "task": "Summarize an objection about evil and a Christian response.",
+            "questions": [
+                7
+            ]
+        },
+        "resurrection_evidence": {
+            "task": "Compare two explanations of a resurrection claim.",
+            "questions": [
+                8,
+                9
+            ]
+        },
+        "faith_and_reason": {
+            "task": "Evaluate a claim about faith using evidence and reasoning.",
+            "questions": [
+                10
+            ]
+        }
+    }
 }

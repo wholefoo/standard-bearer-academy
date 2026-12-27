@@ -6,56 +6,96 @@
         {
             "id": 1,
             "question": "Where was Jesus born?",
-            "options": ["Nazareth", "Jerusalem", "Bethlehem", "Egypt"],
+            "options": [
+                "Nazareth",
+                "Jerusalem",
+                "Bethlehem",
+                "Egypt"
+            ],
             "correct": 2,
             "explanation": "Jesus was born in Bethlehem, in a stable because there was no room at the inn (Luke 2:4-7)."
         },
         {
             "id": 2,
-            "question": "Where did Mary and Joseph find 12-year-old Jesus?",
-            "options": ["At the market", "In the Temple", "By the river", "At home"],
+            "question": "What was young Jesus doing among the teachers in the Temple?",
+            "options": [
+                "Fishing with Peter",
+                "Listening and asking questions",
+                "Collecting taxes",
+                "Handing out bread"
+            ],
             "correct": 1,
-            "explanation": "Mary and Joseph found Jesus in the Temple, talking with the teachers about God (Luke 2:46)."
+            "explanation": "Luke 2 describes Jesus listening and asking questions. These are two ways you can learn too."
         },
         {
             "id": 3,
             "question": "How many disciples did Jesus choose?",
-            "options": ["12", "7", "10", "5"],
+            "options": [
+                "12",
+                "7",
+                "10",
+                "5"
+            ],
             "correct": 0,
             "explanation": "Jesus chose 12 special helpers called disciples to follow Him and learn from Him."
         },
         {
             "id": 4,
             "question": "In the miracle of the feeding of the 5,000, what food did the boy have?",
-            "options": ["Bread and grapes", "Fish and rice", "Fruit and vegetables", "5 loaves and 2 fish"],
+            "options": [
+                "Bread and grapes",
+                "Fish and rice",
+                "Fruit and vegetables",
+                "5 loaves and 2 fish"
+            ],
             "correct": 3,
             "explanation": "A young boy had 5 loaves of bread and 2 fish, which Jesus used to feed 5,000 people (John 6:9)."
         },
         {
             "id": 5,
-            "question": "In the parable of the Good Samaritan, who helped the hurt man?",
-            "options": ["A Samaritan", "A Levite", "A priest", "A soldier"],
+            "question": "A traveler is hurt. Which action follows the Samaritan's example?",
+            "options": [
+                "Get help and stay nearby with a trusted adult",
+                "Walk past because you are busy",
+                "Watch from the road and forget about it",
+                "Tell others about it without seeking help"
+            ],
             "correct": 0,
-            "explanation": "The Samaritan stopped to help the hurt man, showing that we should love and help everyone (Luke 10:33-34)."
+            "explanation": "The Samaritan noticed the need and arranged care. Getting a trusted adult is one way a child can help."
         },
         {
             "id": 6,
             "question": "What did the angel say at the empty tomb?",
-            "options": ["Come back tomorrow", "Go home and wait", "He is not here; He has risen", "Do not enter"],
+            "options": [
+                "Come back tomorrow",
+                "Go home and wait",
+                "He is not here; He has risen",
+                "Do not enter"
+            ],
             "correct": 2,
             "explanation": "The angel told the women, 'He is not here; He has risen, just as He said' (Matthew 28:6)."
         },
         {
             "id": 7,
             "question": "What were Peter and Andrew doing when Jesus called them?",
-            "options": ["Building houses", "Cooking", "Farming", "Fishing"],
+            "options": [
+                "Building houses",
+                "Cooking",
+                "Farming",
+                "Fishing"
+            ],
             "correct": 3,
             "explanation": "Peter and Andrew were fishermen casting their nets when Jesus said, 'Follow me' (Matthew 4:18-19)."
         },
         {
             "id": 8,
             "question": "Why did Jesus perform miracles?",
-            "options": ["To entertain people", "To show He is the Son of God", "To make money", "To become famous"],
+            "options": [
+                "To entertain people",
+                "To show He is the Son of God",
+                "To make money",
+                "To become famous"
+            ],
             "correct": 1,
             "explanation": "Jesus performed miracles to show people that He is the Son of God and that He loves and cares for them."
         }

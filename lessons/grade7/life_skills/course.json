@@ -10,5 +10,32 @@
             "lessons": ["cooking_basics", "nutrition", "cleaning", "laundry", "basic_sewing", "meal_planning"]
         }
     ],
-    "quiz_id": "life_skills_quiz"
+    "quiz_id": "life_skills_quiz",
+    "assessment": {
+        "cooking_basics": {
+            "task": "Sequence a recipe and identify needed tools.",
+            "questions": [1]
+        },
+        "nutrition": {
+            "task": "Compare two sample menus by the variety of food groups.",
+            "questions": [2],
+            "evidence": "List the groups represented in each menu. Identify an addition that increases variety and explain why it counts."
+        },
+        "cleaning": {
+            "task": "Create a room checklist ordered by task.",
+            "questions": [6]
+        },
+        "laundry": {
+            "task": "Interpret two clothing care symbols.",
+            "questions": [3]
+        },
+        "basic_sewing": {
+            "task": "Diagram a running stitch and explain its use.",
+            "questions": [4, 8]
+        },
+        "meal_planning": {
+            "task": "Plan three meals that share ingredients.",
+            "questions": [5, 7]
+        }
+    }
 }

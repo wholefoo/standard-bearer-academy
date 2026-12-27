@@ -7,8 +7,56 @@
         {
             "id": "unit1",
             "title": "Unit 1: Ancient Civilizations and God's Providence",
-            "lessons": ["creation_early", "egypt", "israel", "greece", "rome", "fall_rome"]
+            "lessons": [
+                "creation_early",
+                "egypt",
+                "israel",
+                "greece",
+                "rome",
+                "fall_rome"
+            ]
         }
     ],
-    "quiz_id": "ancient_quiz"
+    "quiz_id": "ancient_quiz",
+    "assessment": {
+        "creation_early": {
+            "task": "Sequence three events from the Genesis account.",
+            "questions": [
+                1
+            ]
+        },
+        "egypt": {
+            "task": "Relate the Nile to two features of Egyptian life.",
+            "questions": [
+                2
+            ]
+        },
+        "israel": {
+            "task": "Trace the covenant theme through two events.",
+            "questions": [
+                3,
+                4
+            ]
+        },
+        "greece": {
+            "task": "Compare how Athens and Sparta prepared young people for life in each city-state.",
+            "questions": [
+                5
+            ]
+        },
+        "rome": {
+            "task": "Explain how Roman roads and government connected provinces.",
+            "questions": [
+                6
+            ],
+            "evidence": "Name two places connected by a route and describe how a traveler and a message could move between them."
+        },
+        "fall_rome": {
+            "task": "Distinguish two causes of the western empire's decline.",
+            "questions": [
+                7,
+                8
+            ]
+        }
+    }
 }

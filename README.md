@@ -46,7 +46,7 @@ Public enrollment remains closed pending #148 and #149.
 ## Curriculum
 
 The current units supplement instruction. Plan additional practice and assessment
-for a full year. See the [inventory](CURRICULUM_INVENTORY.md) and
+for a full year. See the [assessment review](ASSESSMENT_REVIEW.md), [inventory](CURRICULUM_INVENTORY.md) and
 [editorial guide](CURRICULUM_REVIEW.md). To refresh the report after a content
 change, run `uv run --locked python curriculum_audit.py --write` and review the diff.
 The source and report stay outside the release ZIP.
@@ -304,13 +304,13 @@ It checks the `.replit` deployment command, starts both workers on a temporary U
 
 Lessons are stored as JSON files in `lessons/<grade>/<subject>/`. Each course includes:
 
-- `course.json` — metadata, unit structure, quiz references
+- `course.json` — metadata, unit structure, quiz references and per-lesson assessment tasks
 - Individual lesson JSON files
 - Quiz JSON files with questions and explanations
 
 **Template routing:** lessons containing a `scripture_connection` field render with `lesson_civics.html` (middle/high school); all others use `lesson.html` (elementary).
 
-**Adding new courses:** create a directory under `lessons/`, add a `course.json` and lesson files — the app auto-discovers them. No code changes required, and they automatically appear in the sitemap and AI catalog files.
+**Adding new courses:** create a directory under `lessons/`, add a `course.json` and lesson files. Map each question to one lesson as described in CURRICULUM_REVIEW.md and update the planned subject ranges if needed. The app discovers the courses and includes them in the sitemap and AI catalog files.
 
 ---
 

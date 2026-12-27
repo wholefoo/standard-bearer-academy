@@ -606,6 +606,14 @@ nav a:hover, nav a.active {
     display: none;
 }
 
+.review-lesson {
+    display: none;
+    margin-top: 0.75rem;
+    overflow-wrap: anywhere;
+}
+.explanation.show + .review-lesson { display: block; }
+.review-lesson a { color: var(--primary); text-decoration: underline; }
+
 .explanation.show {
     display: block;
 }

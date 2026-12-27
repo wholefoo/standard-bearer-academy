@@ -10,5 +10,28 @@
             "lessons": ["parts_of_speech", "comprehension", "writing", "vocabulary", "book_report"]
         }
     ],
-    "quiz_id": "reading_quiz"
+    "quiz_id": "reading_quiz",
+    "assessment": {
+        "parts_of_speech": {
+            "task": "Identify a noun and verb in two sentences.",
+            "questions": [1, 2],
+            "evidence": "Have the learner point to the naming word and the action in each sentence, then substitute another noun."
+        },
+        "comprehension": {
+            "task": "Use two details to explain a picture in Psalm 23.",
+            "questions": [3]
+        },
+        "writing": {
+            "task": "Write two complete sentences with different end marks.",
+            "questions": [4, 5]
+        },
+        "vocabulary": {
+            "task": "Infer a new word's meaning and underline the clue.",
+            "questions": [6, 7]
+        },
+        "book_report": {
+            "task": "Present a book's setting, characters and main event.",
+            "questions": [8]
+        }
+    }
 }

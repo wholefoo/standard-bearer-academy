@@ -6,58 +6,98 @@
         {
             "id": 1,
             "question": "What is 3 + 4?",
-            "options": ["5", "7", "6", "8"],
+            "options": [
+                "5",
+                "7",
+                "6",
+                "8"
+            ],
             "correct": 1,
             "explanation": "3 + 4 = 7. When we put 3 and 4 together, we get 7."
         },
         {
             "id": 2,
             "question": "What is 9 - 3?",
-            "options": ["5", "12", "7", "6"],
+            "options": [
+                "5",
+                "12",
+                "7",
+                "6"
+            ],
             "correct": 3,
             "explanation": "9 - 3 = 6. When we take 3 away from 9, we have 6 left."
         },
         {
             "id": 3,
-            "question": "Noah brought animals in pairs (groups of 2). How many animals are in 4 pairs?",
-            "options": ["4", "6", "8", "10"],
+            "question": "You count 10 blocks and then 8 more. What number do you say on the last block?",
+            "options": [
+                "17",
+                "19",
+                "18",
+                "20"
+            ],
             "correct": 2,
-            "explanation": "4 pairs means 2 + 2 + 2 + 2 = 8 animals."
+            "explanation": "Start at ten and count on eight places. Ten and eight make eighteen."
         },
         {
             "id": 4,
             "question": "What is 8 + 7?",
-            "options": ["13", "15", "14", "16"],
+            "options": [
+                "13",
+                "15",
+                "14",
+                "16"
+            ],
             "correct": 1,
             "explanation": "8 + 7 = 15. Count up 7 from 8: 9, 10, 11, 12, 13, 14, 15."
         },
         {
             "id": 5,
             "question": "What is 14 - 6?",
-            "options": ["7", "10", "9", "8"],
+            "options": [
+                "7",
+                "10",
+                "9",
+                "8"
+            ],
             "correct": 3,
             "explanation": "14 - 6 = 8. Count back 6 from 14: 13, 12, 11, 10, 9, 8."
         },
         {
             "id": 6,
             "question": "What does the plus sign (+) mean?",
-            "options": ["Put together", "Take away", "Equal to", "Less than"],
+            "options": [
+                "Put together",
+                "Take away",
+                "Equal to",
+                "Less than"
+            ],
             "correct": 0,
             "explanation": "The plus sign (+) means to put groups together, or add."
         },
         {
             "id": 7,
-            "question": "Jesus had 12 disciples. If 5 went fishing, how many stayed with Jesus?",
-            "options": ["7", "6", "5", "8"],
+            "question": "Imagine twelve children at a picnic. Five go to play. How many stay at the table?",
+            "options": [
+                "7",
+                "5",
+                "8",
+                "17"
+            ],
             "correct": 0,
-            "explanation": "12 - 5 = 7. Seven disciples stayed with Jesus."
+            "explanation": "The group gets smaller, so take five away from twelve. Seven stay at the table."
         },
         {
             "id": 8,
-            "question": "David found 6 stones and then found 4 more. How many stones did he have in all?",
-            "options": ["8", "9", "10", "11"],
+            "question": "A child gathers six stones and then four more. Which equation tells how many stones there are now?",
+            "options": [
+                "6 − 4 = 2",
+                "10 − 4 = 6",
+                "6 + 4 = 10",
+                "6 + 6 = 12"
+            ],
             "correct": 2,
-            "explanation": "6 + 4 = 10. David had 10 stones in all."
+            "explanation": "The two groups join together. Six stones plus four stones make ten."
         }
     ]
 }

@@ -89,15 +89,15 @@
         },
         {
             "id": 8,
-            "question": "Which apostle wrote from prison, 'I have fought the good fight, I have finished the race, I have kept the faith' (2 Timothy 4:7)?",
+            "question": "Which example best connects Jesus' teaching about loving one's neighbor with an action in a Gospel account?",
             "options": [
-                "Peter",
-                "John",
-                "Paul",
-                "James"
+                "A traveler changes direction to pass by the injured man",
+                "A crowd gathers to hear a question",
+                "The Samaritan arranges care for an injured traveler",
+                "A listener asks which people count as neighbors"
             ],
             "correct": 2,
-            "explanation": "Paul wrote these words in 2 Timothy, his final letter, composed from a Roman prison shortly before his execution. They express his confidence that he had faithfully completed the mission God gave him."
+            "explanation": "In Luke 10 the Samaritan acts on the need he sees. The parable illustrates love through practical mercy."
         },
         {
             "id": 9,

@@ -10,5 +10,31 @@
             "lessons": ["literary_elements", "character_analysis", "expository_writing", "narrative_writing", "poetry", "research_skills"]
         }
     ],
-    "quiz_id": "literature_quiz"
+    "quiz_id": "literature_quiz",
+    "assessment": {
+        "literary_elements": {
+            "task": "Trace a conflict from introduction to resolution.",
+            "questions": [1, 7]
+        },
+        "character_analysis": {
+            "task": "Infer a motive and cite two supporting details.",
+            "questions": [2]
+        },
+        "expository_writing": {
+            "task": "Explain a process in ordered paragraphs.",
+            "questions": [3]
+        },
+        "narrative_writing": {
+            "task": "Write a scene with a clear turning point.",
+            "questions": [4]
+        },
+        "poetry": {
+            "task": "Identify a sound pattern and explain its effect.",
+            "questions": [5, 6]
+        },
+        "research_skills": {
+            "task": "Compare two sources and cite evidence for a claim.",
+            "questions": [8]
+        }
+    }
 }

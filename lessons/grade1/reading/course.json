@@ -7,8 +7,62 @@
         {
             "id": "phonics_comprehension",
             "title": "Phonics and Comprehension",
-            "lessons": ["short_vowels", "long_vowels", "consonant_blends", "sight_words", "comprehension", "reading_aloud"]
+            "lessons": [
+                "short_vowels",
+                "long_vowels",
+                "consonant_blends",
+                "sight_words",
+                "comprehension",
+                "reading_aloud"
+            ]
         }
     ],
-    "quiz_id": "reading_quiz"
+    "quiz_id": "reading_quiz",
+    "assessment": {
+        "short_vowels": {
+            "task": "Read five short-vowel words and name each middle sound.",
+            "questions": [
+                1,
+                3
+            ],
+            "evidence": "Use cat, bed, pig, log and bus. Accept local accents. Ask the child to match each middle sound to the printed vowel."
+        },
+        "long_vowels": {
+            "task": "Read three word pairs and show how a final silent e changes each vowel.",
+            "questions": [
+                2
+            ],
+            "evidence": "Try can and cane, pin and pine, tub and tube. Listen for the change while the final e stays silent."
+        },
+        "consonant_blends": {
+            "task": "Read four words and underline the letters in each beginning or ending blend.",
+            "questions": [
+                4
+            ],
+            "evidence": "Use frog, stop, lamp and gift. Both sounds in each marked blend should be heard."
+        },
+        "sight_words": {
+            "task": "Read five common sight words alone and in sentences.",
+            "questions": [
+                7
+            ],
+            "evidence": "Point to words in a different order. Check the same words again in a short sentence."
+        },
+        "comprehension": {
+            "task": "Name the main character and retell the problem and solution in order.",
+            "questions": [
+                5,
+                8
+            ],
+            "evidence": "Ask who faced the problem, what happened and how it ended. Let the child point to the sentence that supports the answer."
+        },
+        "reading_aloud": {
+            "task": "Read two sentences aloud with pauses and a voice that fits the punctuation.",
+            "questions": [
+                6
+            ],
+            "evidence": "Listen for a pause at the question mark and a change of expression. Read a model first if needed."
+        }
+    },
+    "readiness": "Listen for the first and last sounds in map. If needed, stretch the word slowly and tap once per sound before matching sounds to letters."
 }

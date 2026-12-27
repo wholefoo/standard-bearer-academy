@@ -10,5 +10,31 @@
             "lessons": ["matter_properties", "atoms_elements", "forces_motion", "energy_forms", "waves_sound", "light_optics"]
         }
     ],
-    "quiz_id": "physical_science_quiz"
+    "quiz_id": "physical_science_quiz",
+    "assessment": {
+        "matter_properties": {
+            "task": "Compare two materials by measurable properties.",
+            "questions": [1, 2]
+        },
+        "atoms_elements": {
+            "task": "Use an element symbol and atomic number to describe an atom.",
+            "questions": [3]
+        },
+        "forces_motion": {
+            "task": "Predict motion from a diagram of balanced forces.",
+            "questions": [4, 8]
+        },
+        "energy_forms": {
+            "task": "Trace an energy transfer through two forms.",
+            "questions": [5]
+        },
+        "waves_sound": {
+            "task": "Compare frequency and amplitude on a wave drawing.",
+            "questions": [6]
+        },
+        "light_optics": {
+            "task": "Trace a ray through reflection or refraction.",
+            "questions": [7]
+        }
+    }
 }

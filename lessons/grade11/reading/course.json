@@ -10,5 +10,31 @@
             "lessons": ["puritan", "revolutionary", "transcendentalism", "civil_war_lit", "renaissance", "modern"]
         }
     ],
-    "quiz_id": "literature_quiz"
+    "quiz_id": "literature_quiz",
+    "assessment": {
+        "puritan": {
+            "task": "Explain how a Puritan author frames a historical event.",
+            "questions": [1, 2]
+        },
+        "revolutionary": {
+            "task": "Analyze a persuasive appeal in a revolutionary text.",
+            "questions": [3, 4]
+        },
+        "transcendentalism": {
+            "task": "Compare a transcendentalist claim with a biblical account of authority.",
+            "questions": [5]
+        },
+        "civil_war_lit": {
+            "task": "Contrast two literary responses to slavery.",
+            "questions": [8]
+        },
+        "renaissance": {
+            "task": "Identify a recurring theme in two American Renaissance works.",
+            "questions": [6, 7]
+        },
+        "modern": {
+            "task": "Support an interpretation of a modern American work with textual evidence.",
+            "questions": [9, 10]
+        }
+    }
 }

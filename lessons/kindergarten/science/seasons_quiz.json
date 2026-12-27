@@ -6,37 +6,62 @@
         {
             "id": 1,
             "question": "What color do leaves turn in the fall?",
-            "options": ["Blue and purple", "Black and white", "Green and pink", "Red, orange, and yellow"],
+            "options": [
+                "Blue and purple",
+                "Black and white",
+                "Green and pink",
+                "Red, orange, and yellow"
+            ],
             "correct": 3,
             "explanation": "In fall, God paints the leaves beautiful colors — red, orange, yellow, and brown!"
         },
         {
             "id": 2,
             "question": "What does God send in the winter?",
-            "options": ["Flowers", "Snow", "Butterflies", "Baby birds"],
+            "options": [
+                "Flowers",
+                "Snow",
+                "Butterflies",
+                "Baby birds"
+            ],
             "correct": 1,
             "explanation": "God sends snow in winter! The Bible says 'He spreads the snow like wool' (Psalm 147:16)."
         },
         {
             "id": 3,
             "question": "What happens to flowers in the spring?",
-            "options": ["They bloom and grow", "They turn brown", "They fall asleep", "They fly away"],
+            "options": [
+                "They bloom and grow",
+                "They turn brown",
+                "They fall asleep",
+                "They fly away"
+            ],
             "correct": 0,
             "explanation": "In spring, flowers bloom and grow! God sends rain to water them and sunshine to help them grow."
         },
         {
             "id": 4,
             "question": "What makes summer warm?",
-            "options": ["The moon", "The wind", "The sun", "The clouds"],
+            "options": [
+                "The moon",
+                "The wind",
+                "The sun",
+                "The clouds"
+            ],
             "correct": 2,
             "explanation": "God made the sun to give us warmth and light, making summer the warmest season!"
         },
         {
             "id": 5,
-            "question": "What does God put in the sky after it rains?",
-            "options": ["A star", "A rainbow", "A moon", "A snowflake"],
+            "question": "What would you draw on a weather chart if a flag is blowing straight out?",
+            "options": [
+                "A snowfall",
+                "A windy day",
+                "A foggy morning",
+                "A still day"
+            ],
             "correct": 1,
-            "explanation": "God puts a rainbow in the sky after it rains as His special promise to us!"
+            "explanation": "Moving air pushes the flag outward. That is a clue that the wind is blowing."
         }
     ]
 }

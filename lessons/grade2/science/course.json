@@ -7,8 +7,55 @@
         {
             "id": "animals",
             "title": "God's Amazing Animals",
-            "lessons": ["mammals", "birds", "fish", "reptiles", "insects", "stewardship"]
+            "lessons": [
+                "mammals",
+                "birds",
+                "fish",
+                "reptiles",
+                "insects",
+                "stewardship"
+            ]
         }
     ],
-    "quiz_id": "animals_quiz"
+    "quiz_id": "animals_quiz",
+    "assessment": {
+        "mammals": {
+            "task": "Classify two mammals by shared traits.",
+            "questions": [
+                1,
+                8
+            ]
+        },
+        "birds": {
+            "task": "Label three adaptations of a bird.",
+            "questions": [
+                2
+            ]
+        },
+        "fish": {
+            "task": "Explain how fins and gills help a fish.",
+            "questions": [
+                3
+            ]
+        },
+        "reptiles": {
+            "task": "Compare a reptile's covering with a bird's.",
+            "questions": [
+                4
+            ]
+        },
+        "insects": {
+            "task": "Label six legs and three body regions on an insect.",
+            "questions": [
+                5,
+                6
+            ]
+        },
+        "stewardship": {
+            "task": "Give two examples of responsible animal care.",
+            "questions": [
+                7
+            ]
+        }
+    }
 }

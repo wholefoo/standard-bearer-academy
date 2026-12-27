@@ -5,15 +5,15 @@
     "questions": [
         {
             "id": 1,
-            "question": "What is the approximate percentage of energy transferred from one trophic level to the next in an ecosystem?",
+            "question": "In a simplified food chain, plants store 20,000 energy units. About 10% passes to each next level. How many units reach the secondary consumers?",
             "options": [
-                "1%",
-                "10%",
-                "50%",
-                "90%"
+                "2,000",
+                "200",
+                "20",
+                "18,000"
             ],
             "correct": 1,
-            "explanation": "The 10% rule states that approximately 10% of the energy at one trophic level is transferred to the next level, with the remaining 90% lost primarily as heat through metabolic processes."
+            "explanation": "Two transfers are required. Primary consumers receive about 2,000 units and secondary consumers receive about 200. Actual efficiencies vary."
         },
         {
             "id": 2,
@@ -101,15 +101,15 @@
         },
         {
             "id": 9,
-            "question": "How long can it take to form one inch of topsoil through natural processes?",
+            "question": "Two electricity plans have similar annual output. Which comparison considers both reliability and environmental impact?",
             "options": [
-                "500-1,000 years",
-                "10-50 years",
-                "100-200 years",
-                "1-5 years"
+                "Output during peak demand and habitat affected per unit of energy",
+                "Annual output and total yearly production",
+                "Plant name and date of construction",
+                "Number of employees and office locations"
             ],
             "correct": 0,
-            "explanation": "It can take 500 to 1,000 years to form just one inch of topsoil through natural weathering processes, underscoring the critical importance of soil conservation."
+            "explanation": "Annual totals can hide gaps during peak demand. Comparing habitat effects per unit of output adds an environmental measure on a common basis."
         },
         {
             "id": 10,

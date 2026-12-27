@@ -10,5 +10,32 @@
             "lessons": ["why_government", "constitution", "three_branches", "bill_of_rights", "state_local", "good_citizen"]
         }
     ],
-    "quiz_id": "government_quiz"
+    "quiz_id": "government_quiz",
+    "assessment": {
+        "why_government": {
+            "task": "Give two reasons communities need government.",
+            "questions": [1]
+        },
+        "constitution": {
+            "task": "Explain whom the Preamble names and why.",
+            "questions": [2]
+        },
+        "three_branches": {
+            "task": "Match each branch to a job.",
+            "questions": [3, 4]
+        },
+        "bill_of_rights": {
+            "task": "Connect a First Amendment freedom to a daily example.",
+            "questions": [5, 6]
+        },
+        "state_local": {
+            "task": "Compare a state job with a local job.",
+            "questions": [7]
+        },
+        "good_citizen": {
+            "task": "Apply one principle from Micah to a school disagreement.",
+            "questions": [8],
+            "evidence": "Have the learner give a possible action, name a principle from Micah 6:8 and explain the connection."
+        }
+    }
 }

@@ -7,8 +7,57 @@
         {
             "id": "unit1",
             "title": "Unit 1: Health and Wellness — Honoring God with Your Body",
-            "lessons": ["physical_fitness", "nutrition_planning", "mental_health", "first_aid", "healthy_relationships", "stress_management"]
+            "lessons": [
+                "physical_fitness",
+                "nutrition_planning",
+                "mental_health",
+                "first_aid",
+                "healthy_relationships",
+                "stress_management"
+            ]
         }
     ],
-    "quiz_id": "life_skills_quiz"
+    "quiz_id": "life_skills_quiz",
+    "assessment": {
+        "physical_fitness": {
+            "task": "Compare two fictional fitness goals for measurability.",
+            "questions": [
+                1,
+                10
+            ]
+        },
+        "nutrition_planning": {
+            "task": "Compare two sample menus using the lesson's criteria.",
+            "questions": [
+                2
+            ]
+        },
+        "mental_health": {
+            "task": "Identify two sources of support for a fictional student.",
+            "questions": [
+                3
+            ]
+        },
+        "first_aid": {
+            "task": "Distinguish an emergency requiring adult help from a routine concern.",
+            "questions": [
+                4,
+                5
+            ]
+        },
+        "healthy_relationships": {
+            "task": "Demonstrate a respectful boundary in a fictional conversation.",
+            "questions": [
+                6,
+                8
+            ]
+        },
+        "stress_management": {
+            "task": "Compare two coping strategies for a fictional deadline.",
+            "questions": [
+                7,
+                9
+            ]
+        }
+    }
 }

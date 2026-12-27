@@ -7,8 +7,55 @@
         {
             "id": "unit1",
             "title": "Unit 1: Poetry and Prose — The Beauty of Language",
-            "lessons": ["elements_poetry", "figurative_language", "prose_forms", "literary_analysis", "persuasive_writing", "creative_writing"]
+            "lessons": [
+                "elements_poetry",
+                "figurative_language",
+                "prose_forms",
+                "literary_analysis",
+                "persuasive_writing",
+                "creative_writing"
+            ]
         }
     ],
-    "quiz_id": "literature_quiz"
+    "quiz_id": "literature_quiz",
+    "assessment": {
+        "elements_poetry": {
+            "task": "Mark a poem's rhythm and rhyme.",
+            "questions": [
+                1,
+                8
+            ]
+        },
+        "figurative_language": {
+            "task": "Explain the effect of one metaphor.",
+            "questions": [
+                2
+            ]
+        },
+        "prose_forms": {
+            "task": "Distinguish two prose forms using textual details.",
+            "questions": [
+                3
+            ]
+        },
+        "literary_analysis": {
+            "task": "Support a theme with two quotations.",
+            "questions": [
+                4,
+                6
+            ]
+        },
+        "persuasive_writing": {
+            "task": "Write a claim and respond to an objection.",
+            "questions": [
+                5
+            ]
+        },
+        "creative_writing": {
+            "task": "Revise a scene to show emotion through action.",
+            "questions": [
+                7
+            ]
+        }
+    }
 }

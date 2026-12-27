@@ -42,6 +42,23 @@ class CurriculumIntegrityTest(unittest.TestCase):
         questions = [dict(question="How many pairs?", options=["One", "Two"], correct=1)]
         self.assertEqual(list(audit.alignment(lessons, questions)), ["two"])
 
+    def test_assessment_integrity(self):
+        questions = [dict(id=1), dict(id=2)]
+        item = dict(task="Draw and label two plant parts.", questions=[1, 2],
+                    evidence="Identify root and stem.")
+        course = dict(grade="grade1", units=[dict(lessons=["plants"])],
+                      readiness="Name a familiar plant.", assessment={"plants": item})
+        audit.validate_assessment(course, questions, "science")
+        for patch in [dict(task="Understand the main idea of plants."), dict(evidence=" "),
+                      dict(questions=[]), dict(questions=[1]), dict(questions=[True, 2]),
+                      dict(questions=[1, 1, 2]), dict(questions=[1, 3])]:
+            with self.subTest(patch=patch), self.assertRaises(ValueError):
+                audit.validate_assessment(dict(course, assessment={"plants": {**item, **patch}}),
+                                          questions, "science")
+        for patch in [dict(readiness=None), dict(assessment={"other": item})]:
+            with self.subTest(patch=patch), self.assertRaises(ValueError):
+                audit.validate_assessment({**course, **patch}, questions, "science")
+
     def test_lesson_fields(self):
         with self.assertRaisesRegex(ValueError, "activity"):
             audit.validate_lesson(dict(title="Plants", scripture="Genesis 1",

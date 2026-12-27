@@ -7,8 +7,56 @@
         {
             "id": "little_creators",
             "title": "Little Creators",
-            "lessons": ["finger_painting_creation", "nature_collage", "color_mixing", "playdough_animals", "weather_art", "sensory_exploration"]
+            "lessons": [
+                "finger_painting_creation",
+                "nature_collage",
+                "color_mixing",
+                "playdough_animals",
+                "weather_art",
+                "sensory_exploration"
+            ]
         }
     ],
-    "quiz_id": "art_science_quiz"
+    "quiz_id": "art_science_quiz",
+    "assessment": {
+        "finger_painting_creation": {
+            "task": "Paint a scene from Genesis and name two things in it.",
+            "questions": [
+                1
+            ]
+        },
+        "nature_collage": {
+            "task": "Sort leaves and twigs before making a collage.",
+            "questions": [
+                2
+            ]
+        },
+        "color_mixing": {
+            "task": "Mix two colors and name the new color.",
+            "questions": [
+                3
+            ]
+        },
+        "playdough_animals": {
+            "task": "Model an animal and show how it moves.",
+            "questions": [
+                4
+            ],
+            "evidence": "Look for two recognizable features and an action that matches the animal. A drawing works too."
+        },
+        "weather_art": {
+            "task": "Draw a rainy sky and a sunny sky and point to one difference.",
+            "questions": [
+                5
+            ],
+            "evidence": "A child points to one visible difference, such as drops falling from a cloud in just one drawing."
+        },
+        "sensory_exploration": {
+            "task": "Describe a familiar object using two senses.",
+            "questions": [
+                6
+            ],
+            "evidence": "Accept two observations such as a rough surface and a red color. Ask which sense provided each clue."
+        }
+    }
 }

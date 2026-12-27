@@ -10,5 +10,34 @@
             "lessons": ["variables_expressions", "solving_equations", "inequalities", "linear_functions", "systems_equations", "polynomials"]
         }
     ],
-    "quiz_id": "algebra_quiz"
+    "quiz_id": "algebra_quiz",
+    "assessment": {
+        "variables_expressions": {
+            "task": "Evaluate an expression and identify its variable and coefficient.",
+            "questions": [1],
+            "evidence": "For 3x + 7 at x = 5, identify x and its coefficient 3. Show 15 + 7 = 22."
+        },
+        "solving_equations": {
+            "task": "Solve a linear equation and substitute the result.",
+            "questions": [2],
+            "evidence": "Solving 2x − 8 = 14 gives 11. Check that doubling 11 and subtracting 8 returns 14."
+        },
+        "inequalities": {
+            "task": "Graph an inequality and explain when its sign reverses.",
+            "questions": [3]
+        },
+        "linear_functions": {
+            "task": "Find a line's slope and intercept.",
+            "questions": [4, 5]
+        },
+        "systems_equations": {
+            "task": "Solve a pair of equations and check the intersection in both.",
+            "questions": [6],
+            "evidence": "For x + y = 5 and x − y = 1, the point (3, 2) satisfies both. Explain why checking just one equation is insufficient."
+        },
+        "polynomials": {
+            "task": "Add two polynomials and identify the degree.",
+            "questions": [7, 8]
+        }
+    }
 }

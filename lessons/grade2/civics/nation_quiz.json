@@ -5,57 +5,97 @@
     "questions": [
         {
             "id": 1,
-            "question": "How many stars are on the American flag?",
-            "options": ["13", "25", "100", "50"],
+            "question": "A designer puts 50 stars on a U.S. flag. What does each star represent?",
+            "options": [
+                "One original colony",
+                "One president",
+                "One year of independence",
+                "One state"
+            ],
             "correct": 3,
-            "explanation": "There are 50 stars on the American flag, one for each of the 50 states in our country."
+            "explanation": "Each star stands for a state. The thirteen stripes recall the original colonies."
         },
         {
             "id": 2,
             "question": "What is America's national bird?",
-            "options": ["The robin", "The owl", "The bald eagle", "The parrot"],
+            "options": [
+                "The robin",
+                "The owl",
+                "The bald eagle",
+                "The parrot"
+            ],
             "correct": 2,
             "explanation": "The bald eagle is America's national bird. It was chosen because it is strong, brave, and free."
         },
         {
             "id": 3,
-            "question": "What Bible verse is written on the Liberty Bell?",
-            "options": ["John 3:16", "Psalm 23:1", "Genesis 1:1", "Leviticus 25:10 — 'Proclaim liberty throughout all the land'"],
+            "question": "Which idea do the words on the Liberty Bell ask people to proclaim?",
+            "options": [
+                "The number of states",
+                "The date of a battle",
+                "The names of the founders",
+                "Freedom throughout the land"
+            ],
             "correct": 3,
-            "explanation": "The Liberty Bell has 'Proclaim liberty throughout all the land' from Leviticus 25:10 written on it."
+            "explanation": "The inscription draws on Leviticus 25:10. To proclaim liberty means to announce freedom."
         },
         {
             "id": 4,
             "question": "What does 'one nation under God' in the Pledge of Allegiance mean?",
-            "options": ["America was founded on trust in God", "America is the biggest country", "God lives in America", "America is above the clouds"],
+            "options": [
+                "America was founded on trust in God",
+                "America is the biggest country",
+                "God lives in America",
+                "America is above the clouds"
+            ],
             "correct": 0,
             "explanation": "'One nation under God' means that America was founded on trust in God and that we look to Him for guidance."
         },
         {
             "id": 5,
             "question": "Why do we have laws?",
-            "options": ["To make life boring", "To punish children", "To keep us safe and treat everyone fairly", "To make the president happy"],
+            "options": [
+                "To make life boring",
+                "To punish children",
+                "To keep us safe and treat everyone fairly",
+                "To make the president happy"
+            ],
             "correct": 2,
             "explanation": "Laws help keep us safe and make sure everyone is treated fairly. Many of our laws are based on God's commandments."
         },
         {
             "id": 6,
             "question": "What is freedom of religion?",
-            "options": ["Everyone must go to the same church", "We can worship God however we choose", "Religion is not allowed", "Only adults can go to church"],
+            "options": [
+                "Everyone must go to the same church",
+                "We can worship God however we choose",
+                "Religion is not allowed",
+                "Only adults can go to church"
+            ],
             "correct": 1,
             "explanation": "Freedom of religion means we can worship God however we choose. No one can tell us we cannot pray or read our Bible."
         },
         {
             "id": 7,
             "question": "Where do our rights and freedoms come from, according to the Founders?",
-            "options": ["From the king", "From God", "From the government", "From other countries"],
+            "options": [
+                "From the king",
+                "From God",
+                "From the government",
+                "From other countries"
+            ],
             "correct": 1,
             "explanation": "Our Founding Fathers believed that our rights and freedoms come from God, not from any government or king."
         },
         {
             "id": 8,
             "question": "What does Micah 6:8 say the Lord requires of us?",
-            "options": ["To act justly, love mercy, and walk humbly with God", "To be rich and famous", "To never make mistakes", "To stay home all day"],
+            "options": [
+                "To act justly, love mercy, and walk humbly with God",
+                "To be rich and famous",
+                "To never make mistakes",
+                "To stay home all day"
+            ],
             "correct": 0,
             "explanation": "Micah 6:8 tells us to act justly, love mercy, and walk humbly with God — which is what good citizens do!"
         }

@@ -7,8 +7,57 @@
         {
             "id": "unit1",
             "title": "Statistics and Probability",
-            "lessons": ["data_collection", "descriptive_statistics", "probability_fundamentals", "distributions", "inferential_statistics", "regression_correlation"]
+            "lessons": [
+                "data_collection",
+                "descriptive_statistics",
+                "probability_fundamentals",
+                "distributions",
+                "inferential_statistics",
+                "regression_correlation"
+            ]
         }
     ],
-    "quiz_id": "statistics_quiz"
+    "quiz_id": "statistics_quiz",
+    "assessment": {
+        "data_collection": {
+            "task": "Distinguish a leading survey question from a neutral one.",
+            "questions": [
+                1,
+                10
+            ]
+        },
+        "descriptive_statistics": {
+            "task": "Compare measures of center and spread for two samples.",
+            "questions": [
+                2
+            ]
+        },
+        "probability_fundamentals": {
+            "task": "Use a sample space to calculate a probability.",
+            "questions": [
+                8
+            ]
+        },
+        "distributions": {
+            "task": "Interpret a standardized value in a distribution.",
+            "questions": [
+                3,
+                7
+            ]
+        },
+        "inferential_statistics": {
+            "task": "Explain the limits of an inference from a sample.",
+            "questions": [
+                4,
+                5
+            ]
+        },
+        "regression_correlation": {
+            "task": "Interpret a regression slope and distinguish association from causation.",
+            "questions": [
+                6,
+                9
+            ]
+        }
+    }
 }

@@ -65,27 +65,27 @@
         },
         {
             "id": 6,
-            "question": "What does 'show, don't tell' mean in writing?",
+            "question": "Which revision lets a reader infer that a narrator is anxious before speaking?",
             "options": [
-                "Use pictures instead of words",
-                "Create scenes and details that let readers experience and discover the point for themselves, rather than stating it directly",
-                "Always write in present tense",
-                "Never include dialogue in your stories"
+                "I was anxious about my speech.",
+                "I folded my notes into smaller and smaller squares as the room went quiet.",
+                "I felt more nervous than I had expected.",
+                "My anxiety grew as I waited to speak."
             ],
             "correct": 1,
-            "explanation": "'Show, don't tell' means using vivid scenes, sensory details, and specific actions to communicate ideas and emotions, rather than simply stating them as facts. It allows readers to experience the writing rather than just understand it."
+            "explanation": "Repeated folding is an observable action. It lets readers infer the feeling that the other versions name directly."
         },
         {
             "id": 7,
-            "question": "What is the Biblical basis for sharing your writing with others rather than keeping it private?",
+            "question": "A student journal asks for an anonymous story under 800 words. Which submission follows both rules?",
             "options": [
-                "Jesus taught that we should let our light shine before others, using our gifts to serve and glorify God",
-                "The Bible requires all Christians to be professional writers",
-                "Writing that is not published has no value",
-                "The Bible does not address the topic of sharing gifts with others"
+                "A 740-word story with no identifying information",
+                "A 740-word story with a signed title page",
+                "An unsigned 840-word story",
+                "An 800-word story with the author in the header"
             ],
             "correct": 0,
-            "explanation": "Jesus said, 'You are the light of the world... let your light shine before others' (Matthew 5:14-16). If God has given the gift of writing, that gift is meant to be shared for His glory and the benefit of others."
+            "explanation": "An editor can consider the first manuscript without knowing its author. It also falls below the word limit."
         },
         {
             "id": 8,

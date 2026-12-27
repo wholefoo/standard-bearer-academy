@@ -6,35 +6,60 @@
         {
             "id": 1,
             "question": "Why do we have rules?",
-            "options": ["To make us sad", "To be mean", "Rules are not important", "To keep us safe and happy"],
+            "options": [
+                "To make us sad",
+                "To be mean",
+                "Rules are not important",
+                "To keep us safe and happy"
+            ],
             "correct": 3,
             "explanation": "Rules keep us safe and happy! God gave us rules because He loves us (Colossians 3:20)."
         },
         {
             "id": 2,
-            "question": "What does it mean to be kind?",
-            "options": ["Being mean to others", "Ignoring people", "Being nice and loving to people", "Being loud"],
+            "question": "A child has no one to play with. What is one kind thing to say?",
+            "options": [
+                "You cannot play here.",
+                "Go find another place.",
+                "Would you like to play with us?",
+                "This game is only for me."
+            ],
             "correct": 2,
-            "explanation": "Being kind means being nice and loving to other people, just like Jesus! (Ephesians 4:32)."
+            "explanation": "An invitation helps a child feel welcome. You can show kindness with your words."
         },
         {
             "id": 3,
-            "question": "What did the little boy share with Jesus?",
-            "options": ["His toys", "His coat", "His fish and bread", "His shoes"],
+            "question": "You have four blocks and a friend has none. How can you each have the same number?",
+            "options": [
+                "Give your friend one block",
+                "Give your friend three blocks",
+                "Give your friend two blocks",
+                "Keep all four blocks"
+            ],
             "correct": 2,
-            "explanation": "The little boy shared his lunch of fish and bread, and Jesus used it to feed thousands of people!"
+            "explanation": "Give one block to each person and then do that again. Both of you have two."
         },
         {
             "id": 4,
             "question": "Does God want us to tell the truth?",
-            "options": ["Yes, always", "Only sometimes", "No", "Only when it is easy"],
+            "options": [
+                "Yes, always",
+                "Only sometimes",
+                "No",
+                "Only when it is easy"
+            ],
             "correct": 0,
             "explanation": "Yes! God wants us to always tell the truth. The Lord delights in truthful people (Proverbs 12:22)."
         },
         {
             "id": 5,
             "question": "How can we be helpers?",
-            "options": ["By making messes", "By picking up toys and being kind", "By not listening", "By hiding"],
+            "options": [
+                "By making messes",
+                "By picking up toys and being kind",
+                "By not listening",
+                "By hiding"
+            ],
             "correct": 1,
             "explanation": "We can be helpers by picking up toys, being kind, and helping others. When we help, we are being like Jesus! (Galatians 6:2)."
         }

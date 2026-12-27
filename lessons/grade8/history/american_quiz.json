@@ -17,15 +17,15 @@
         },
         {
             "id": 2,
-            "question": "What Biblical principle did the Founders apply when they separated the government into three branches?",
+            "question": "Which protest most directly expressed the objection to taxation without representation?",
             "options": [
-                "The Trinity — three persons in one God",
-                "The three patriarchs: Abraham, Isaac, and Jacob",
-                "Isaiah 33:22, which identifies God as judge, lawgiver, and king",
-                "The three days Jonah spent in the whale"
+                "Colonists asked Parliament to tax only imports",
+                "Colonists objected to the existence of local assemblies",
+                "Colonists challenged taxes imposed by a Parliament in which they elected no members",
+                "Colonists demanded that appointed governors choose all legislators"
             ],
             "correct": 2,
-            "explanation": "Isaiah 33:22 identifies God as judge, lawgiver, and king — three roles that the Founders separated into the judicial, legislative, and executive branches because they believed no fallen human being should hold all three powers."
+            "explanation": "The objection concerned who could give consent to a tax. Colonists distinguished their own assemblies from Parliament."
         },
         {
             "id": 3,

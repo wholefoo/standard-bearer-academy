@@ -6,44 +6,74 @@
         {
             "id": 1,
             "question": "Who is the greatest Creator of all?",
-            "options": ["Our teacher", "The wind", "The animals", "God"],
+            "options": [
+                "Our teacher",
+                "The wind",
+                "The animals",
+                "God"
+            ],
             "correct": 3,
             "explanation": "God is the greatest Creator! He made the heavens and the earth and everything in them (Genesis 1:1)."
         },
         {
             "id": 2,
             "question": "What can you find outside to make a nature collage?",
-            "options": ["Toys and blocks", "Books and crayons", "Leaves, sticks, and flowers", "Cups and plates"],
+            "options": [
+                "Toys and blocks",
+                "Books and crayons",
+                "Leaves, sticks, and flowers",
+                "Cups and plates"
+            ],
             "correct": 2,
             "explanation": "We can find leaves, sticks, flowers, and pebbles outside — all beautiful things God made for us to enjoy!"
         },
         {
             "id": 3,
             "question": "What new color do you get when you mix red and yellow?",
-            "options": ["Green", "Purple", "Orange", "Blue"],
+            "options": [
+                "Green",
+                "Purple",
+                "Orange",
+                "Blue"
+            ],
             "correct": 2,
             "explanation": "When you mix red and yellow together, you get orange! God filled His world with wonderful colors."
         },
         {
             "id": 4,
-            "question": "Who made all the animals?",
-            "options": ["The animals made themselves", "People made them", "Nobody made them", "God made them"],
+            "question": "What would you add to a ball of dough to make it look more like a bird than a fish?",
+            "options": [
+                "Fins and scales",
+                "A shell and claws",
+                "A mane and hooves",
+                "A beak and wings"
+            ],
             "correct": 3,
-            "explanation": "God made all the animals — big ones, tiny ones, and every kind in between (Genesis 1:25)!"
+            "explanation": "A beak and wings help us recognize a bird. Point to both on your model."
         },
         {
             "id": 5,
             "question": "What does God put in the sky after it rains?",
-            "options": ["A star", "A rainbow", "A moon", "A snowflake"],
+            "options": [
+                "A star",
+                "A rainbow",
+                "A moon",
+                "A snowflake"
+            ],
             "correct": 1,
             "explanation": "God put the rainbow in the sky as His special promise. It has many beautiful colors (Genesis 9:13)!"
         },
         {
             "id": 6,
-            "question": "How many senses did God give us?",
-            "options": ["Five", "Three", "Two", "Ten"],
+            "question": "Which sense helps you tell if a cloth is rough or soft without looking?",
+            "options": [
+                "Touch",
+                "Hearing",
+                "Sight",
+                "Smell"
+            ],
             "correct": 0,
-            "explanation": "God gave us five wonderful senses — sight, hearing, smell, taste, and touch — so we can enjoy His creation (Psalm 139:14)!"
+            "explanation": "Your skin feels the texture. A cloth can feel soft even when you close your eyes."
         }
     ]
 }

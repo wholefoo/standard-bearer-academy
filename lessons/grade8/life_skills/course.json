@@ -10,5 +10,33 @@
             "lessons": ["budgeting_basics", "power_of_saving", "tithing_generosity", "avoiding_debt", "understanding_banking", "wise_spending"]
         }
     ],
-    "quiz_id": "life_skills_quiz"
+    "quiz_id": "life_skills_quiz",
+    "assessment": {
+        "budgeting_basics": {
+            "task": "Balance a fictional budget and label fixed costs.",
+            "questions": [1, 8]
+        },
+        "power_of_saving": {
+            "task": "Compare savings over two time periods.",
+            "questions": [2]
+        },
+        "tithing_generosity": {
+            "task": "Plan giving within a fixed sample budget.",
+            "questions": [3]
+        },
+        "avoiding_debt": {
+            "task": "Compare total repayment with the original price in a fictional purchase.",
+            "questions": [4],
+            "evidence": "Multiply installment amount by number of payments, then subtract the cash price. Require a comparison using the same currency."
+        },
+        "understanding_banking": {
+            "task": "Reconcile a mock account statement with a transaction list.",
+            "questions": [5, 6],
+            "evidence": "Start with the opening balance and account for each credit and debit. Check a second example with a missing transaction."
+        },
+        "wise_spending": {
+            "task": "Justify a purchase choice using two criteria.",
+            "questions": [7]
+        }
+    }
 }

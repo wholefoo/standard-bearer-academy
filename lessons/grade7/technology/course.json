@@ -7,8 +7,55 @@
         {
             "id": "unit1",
             "title": "Unit 1: Web and Media Literacy — Navigating the Digital World Wisely",
-            "lessons": ["how_web_works", "evaluating_sources", "social_media_wisdom", "digital_footprint", "media_creation", "responsible_digital_life"]
+            "lessons": [
+                "how_web_works",
+                "evaluating_sources",
+                "social_media_wisdom",
+                "digital_footprint",
+                "media_creation",
+                "responsible_digital_life"
+            ]
         }
     ],
-    "quiz_id": "technology_quiz"
+    "quiz_id": "technology_quiz",
+    "assessment": {
+        "how_web_works": {
+            "task": "Trace a page request from browser to server.",
+            "questions": [
+                1
+            ]
+        },
+        "evaluating_sources": {
+            "task": "Compare the evidence behind two online claims.",
+            "questions": [
+                2,
+                6
+            ]
+        },
+        "social_media_wisdom": {
+            "task": "Evaluate a fictional post for audience and tone.",
+            "questions": [
+                3
+            ]
+        },
+        "digital_footprint": {
+            "task": "Predict how sharing a post could affect a fictional character.",
+            "questions": [
+                4
+            ]
+        },
+        "media_creation": {
+            "task": "Plan a three-frame message with attributed sources.",
+            "questions": [
+                5
+            ]
+        },
+        "responsible_digital_life": {
+            "task": "Justify two boundaries for a fictional online routine.",
+            "questions": [
+                7,
+                8
+            ]
+        }
+    }
 }

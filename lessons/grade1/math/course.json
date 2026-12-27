@@ -7,8 +7,62 @@
         {
             "id": "addition_subtraction",
             "title": "Addition and Subtraction",
-            "lessons": ["counting_review", "addition_basics", "addition_practice", "subtraction_basics", "subtraction_practice", "word_problems"]
+            "lessons": [
+                "counting_review",
+                "addition_basics",
+                "addition_practice",
+                "subtraction_basics",
+                "subtraction_practice",
+                "word_problems"
+            ]
         }
     ],
-    "quiz_id": "math_quiz"
+    "quiz_id": "math_quiz",
+    "assessment": {
+        "counting_review": {
+            "task": "Count twenty objects once each and build groups of five, ten and fifteen.",
+            "questions": [
+                3
+            ],
+            "evidence": "Move each object as it is counted. Rearrange the same objects and check that the total stays twenty."
+        },
+        "addition_basics": {
+            "task": "Model three plus four with objects and write the matching equation.",
+            "questions": [
+                1,
+                6
+            ],
+            "evidence": "Combine groups of three and four, then match the total to 3 + 4 = 7."
+        },
+        "addition_practice": {
+            "task": "Show two ways to make fifteen and explain how to make a group of ten.",
+            "questions": [
+                4
+            ],
+            "evidence": "Use 8 + 7 and 9 + 6. Ask the child to move two or one counters to make ten and explain why the total stays fifteen."
+        },
+        "subtraction_basics": {
+            "task": "Take three objects from nine and write the subtraction sentence.",
+            "questions": [
+                2
+            ],
+            "evidence": "Check that the child removes three, counts six left and writes 9 − 3 = 6."
+        },
+        "subtraction_practice": {
+            "task": "Model fourteen minus six and check the answer by adding back.",
+            "questions": [
+                5
+            ],
+            "evidence": "Look for eight left. Ask the learner to combine eight and six to get back to fourteen."
+        },
+        "word_problems": {
+            "task": "Choose addition or subtraction for two stories and explain each choice.",
+            "questions": [
+                7,
+                8
+            ],
+            "evidence": "Ask what joined or left each group before choosing the operation. Require an equation and a sentence naming the answer."
+        }
+    },
+    "readiness": "Ask the child to move ten counters while counting once per object. If a counter gets skipped, line them up and repeat before moving to twenty."
 }

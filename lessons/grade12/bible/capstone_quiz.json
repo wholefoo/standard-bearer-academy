@@ -77,15 +77,15 @@
         },
         {
             "id": 7,
-            "question": "What did Abraham Kuyper mean when he said there is 'not a square inch' over which Christ does not cry 'Mine'?",
+            "question": "Which decision applies Kuyper's view of Christ's lordship to an ordinary workplace?",
             "options": [
-                "That Christians should seek to take political control of every nation",
-                "That Christians should only associate with other Christians",
-                "That all land on earth belongs to the Church",
-                "That Christ's lordship extends over every area of life — art, science, politics, education, business — not just the Church"
+                "Reserve Christian ethics for church meetings",
+                "Treat business records as unrelated to personal convictions",
+                "Choose an action solely because competitors do it",
+                "Report a costly mistake honestly even when no one else has noticed"
             ],
             "correct": 3,
-            "explanation": "Kuyper's famous declaration affirms that Christ is sovereign over all of creation, not just the 'religious' sphere. This means Christians have a calling to bring a Biblical worldview into every area of human endeavor, serving faithfully in every sphere of life."
+            "explanation": "Kuyper's account extends Christian responsibility into ordinary vocations. Honest reporting is one way to put that principle into practice."
         },
         {
             "id": 8,

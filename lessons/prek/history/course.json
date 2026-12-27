@@ -10,5 +10,27 @@
             "lessons": ["noah", "abraham", "moses", "david", "daniel"]
         }
     ],
-    "quiz_id": "heroes_quiz"
+    "quiz_id": "heroes_quiz",
+    "assessment": {
+        "noah": {
+            "task": "Name two things Noah took into the ark.",
+            "questions": [1]
+        },
+        "abraham": {
+            "task": "Retell how Abraham responded when God called him.",
+            "questions": [2]
+        },
+        "moses": {
+            "task": "Use a picture to tell where the baby Moses was found.",
+            "questions": [3]
+        },
+        "david": {
+            "task": "Retell how David faced Goliath.",
+            "questions": [4]
+        },
+        "daniel": {
+            "task": "Tell what Daniel did when he was told to stop praying.",
+            "questions": [5]
+        }
+    }
 }

@@ -10,5 +10,31 @@
             "lessons": ["job_hunting", "resume_writing", "interviews", "work_ethic", "entrepreneurship", "vocational_discernment"]
         }
     ],
-    "quiz_id": "life_skills_quiz"
+    "quiz_id": "life_skills_quiz",
+    "assessment": {
+        "job_hunting": {
+            "task": "Compare qualifications in two sample job descriptions.",
+            "questions": [1]
+        },
+        "resume_writing": {
+            "task": "Draft a résumé for a fictional applicant using specific evidence.",
+            "questions": [2, 7]
+        },
+        "interviews": {
+            "task": "Answer a practice interview question with an example.",
+            "questions": [3, 8]
+        },
+        "work_ethic": {
+            "task": "Resolve a workplace dilemma using a stated principle.",
+            "questions": [4]
+        },
+        "entrepreneurship": {
+            "task": "Estimate costs and revenue for a sample enterprise.",
+            "questions": [5, 10]
+        },
+        "vocational_discernment": {
+            "task": "Match two fictional strengths to possible vocations.",
+            "questions": [6, 9]
+        }
+    }
 }

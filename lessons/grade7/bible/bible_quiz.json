@@ -41,15 +41,15 @@
         },
         {
             "id": 4,
-            "question": "Ephesians 2:8-9 teaches that salvation is:",
+            "question": "Two groups in a church refuse to work together. Which response illustrates the unity described in Ephesians 4?",
             "options": [
-                "Earned by faithful church attendance",
-                "Available only to those who were born into Christian families",
-                "By grace through faith, not by works, so that no one can boast",
-                "Guaranteed to everyone regardless of faith"
+                "Require everyone to have identical gifts",
+                "Value only the people who teach",
+                "Use different gifts to serve one body in humility",
+                "Separate permanently over every preference"
             ],
             "correct": 2,
-            "explanation": "Ephesians 2:8-9 is one of the clearest Gospel statements: 'For it is by grace you have been saved, through faith — and this is not from yourselves, it is the gift of God — not by works, so that no one can boast.'"
+            "explanation": "Paul connects unity with humility and describes different gifts building up one body. Unity does not require identical roles."
         },
         {
             "id": 5,

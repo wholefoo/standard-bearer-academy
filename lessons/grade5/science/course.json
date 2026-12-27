@@ -10,5 +10,32 @@
             "lessons": ["skeletal", "muscular", "digestive", "circulatory", "respiratory", "nervous"]
         }
     ],
-    "quiz_id": "body_quiz"
+    "quiz_id": "body_quiz",
+    "assessment": {
+        "skeletal": {
+            "task": "Label three bones and explain their functions.",
+            "questions": [1]
+        },
+        "muscular": {
+            "task": "Compare voluntary and involuntary muscle action.",
+            "questions": [2]
+        },
+        "digestive": {
+            "task": "Trace food through four digestive organs and explain what each does.",
+            "questions": [3],
+            "evidence": "Trace mouth, esophagus, stomach and small intestine in order. Require a function for each, such as chewing, transport, mixing and absorption."
+        },
+        "circulatory": {
+            "task": "Diagram the path of blood through the heart and lungs.",
+            "questions": [4, 7]
+        },
+        "respiratory": {
+            "task": "Explain gas exchange using a labeled drawing.",
+            "questions": [5]
+        },
+        "nervous": {
+            "task": "Trace a signal from a sense organ to a response.",
+            "questions": [6, 8]
+        }
+    }
 }

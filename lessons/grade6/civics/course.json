@@ -10,5 +10,32 @@
             "lessons": ["gods_design", "ancient_governments", "roman_law", "medieval_order", "reformation_liberty", "american_founding"]
         }
     ],
-    "quiz_id": "government_quiz"
+    "quiz_id": "government_quiz",
+    "assessment": {
+        "gods_design": {
+            "task": "Explain a biblical argument for civil authority.",
+            "questions": [1, 2]
+        },
+        "ancient_governments": {
+            "task": "Compare two ancient forms of rule.",
+            "questions": [3]
+        },
+        "roman_law": {
+            "task": "Explain how displaying written Roman laws affected citizens.",
+            "questions": [6],
+            "evidence": "Distinguish access to the rule from fairness of the rule. Explain how someone could challenge an official's inconsistent decision."
+        },
+        "medieval_order": {
+            "task": "Relate one medieval limit on rulers to the rule of law.",
+            "questions": [4]
+        },
+        "reformation_liberty": {
+            "task": "Explain a link between conscience and religious liberty.",
+            "questions": [5]
+        },
+        "american_founding": {
+            "task": "Compare the purposes of two founding documents.",
+            "questions": [7, 8]
+        }
+    }
 }

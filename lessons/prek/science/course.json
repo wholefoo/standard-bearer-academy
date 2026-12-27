@@ -10,5 +10,28 @@
             "lessons": ["animals", "plants", "sky", "water", "senses"]
         }
     ],
-    "quiz_id": "creation_quiz"
+    "quiz_id": "creation_quiz",
+    "assessment": {
+        "animals": {
+            "task": "Match two animals to places they live.",
+            "questions": [1]
+        },
+        "plants": {
+            "task": "Point to a plant and name two things it needs.",
+            "questions": [2]
+        },
+        "sky": {
+            "task": "Name two things you see in the daytime sky.",
+            "questions": [3]
+        },
+        "water": {
+            "task": "Show two ways a family uses water.",
+            "questions": [4],
+            "evidence": "A drawing or gesture shows two different uses such as drinking and washing."
+        },
+        "senses": {
+            "task": "Match each of five senses to a body part.",
+            "questions": [5]
+        }
+    }
 }

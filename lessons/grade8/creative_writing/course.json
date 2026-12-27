@@ -10,5 +10,32 @@
             "lessons": ["voice_and_style", "memoir_writing", "persuasive_narrative", "poetry_workshop", "peer_review", "publishing_your_work"]
         }
     ],
-    "quiz_id": "creative_writing_quiz"
+    "quiz_id": "creative_writing_quiz",
+    "assessment": {
+        "voice_and_style": {
+            "task": "Rewrite a passage in two voices.",
+            "questions": [1, 6]
+        },
+        "memoir_writing": {
+            "task": "Shape a memory or fictional event into a reflective scene.",
+            "questions": [2]
+        },
+        "persuasive_narrative": {
+            "task": "Use a story to support a claim.",
+            "questions": [3]
+        },
+        "poetry_workshop": {
+            "task": "Revise a poem for more precise images.",
+            "questions": [4]
+        },
+        "peer_review": {
+            "task": "Give two text-specific revision suggestions.",
+            "questions": [5, 8]
+        },
+        "publishing_your_work": {
+            "task": "Prepare a sample submission and justify the intended audience.",
+            "questions": [7],
+            "evidence": "Check a mock manuscript against length, audience and anonymity rules. Explain one revision made to meet a requirement."
+        }
+    }
 }

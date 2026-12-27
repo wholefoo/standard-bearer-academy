@@ -10,5 +10,27 @@
             "lessons": ["our_flag", "george_washington", "thanksgiving", "liberty_bell", "america_song"]
         }
     ],
-    "quiz_id": "history_quiz"
+    "quiz_id": "history_quiz",
+    "assessment": {
+        "our_flag": {
+            "task": "Identify the stars and stripes on a U.S. flag.",
+            "questions": [1]
+        },
+        "george_washington": {
+            "task": "Name the first U.S. president and describe one job he did.",
+            "questions": [2]
+        },
+        "thanksgiving": {
+            "task": "Draw one harvest food and say what you are thankful for.",
+            "questions": [3]
+        },
+        "liberty_bell": {
+            "task": "Find the Liberty Bell in a picture and tell what liberty means.",
+            "questions": [4]
+        },
+        "america_song": {
+            "task": "Draw a landscape described in the lesson and name two features.",
+            "questions": [5]
+        }
+    }
 }

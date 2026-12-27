@@ -5,38 +5,63 @@
     "questions": [
         {
             "id": 1,
-            "question": "Why do we have rules?",
-            "options": ["To keep us safe and help us get along", "To make us sad", "Rules are not important", "To be mean"],
+            "question": "Why do we take turns going down a slide?",
+            "options": [
+                "So the next child has room to land",
+                "So the slide gets taller",
+                "So everyone slides at once",
+                "So the last child cannot play"
+            ],
             "correct": 0,
-            "explanation": "Rules help keep us safe and help us get along with each other! God gave us rules because He loves us."
+            "explanation": "Waiting gives the child in front time to move away. That keeps both children safer."
         },
         {
             "id": 2,
             "question": "What is one way to be a helper at home?",
-            "options": ["Leave toys on the floor", "Pick up your toys", "Never listen", "Hide from chores"],
+            "options": [
+                "Leave toys on the floor",
+                "Pick up your toys",
+                "Never listen",
+                "Hide from chores"
+            ],
             "correct": 1,
             "explanation": "Picking up your toys is a great way to help at home! God is happy when we serve our family."
         },
         {
             "id": 3,
             "question": "Who are community helpers?",
-            "options": ["Nobody helps the community", "Only people who play games", "Firefighters, police, and doctors", "Only kids"],
+            "options": [
+                "Nobody helps the community",
+                "Only people who play games",
+                "Firefighters, police, and doctors",
+                "Only kids"
+            ],
             "correct": 2,
             "explanation": "Firefighters, police officers, and doctors are all community helpers! God gives them special gifts to serve others."
         },
         {
             "id": 4,
-            "question": "What is the Golden Rule?",
-            "options": ["Always go first", "Only help yourself", "Never share anything", "Treat others the way you want to be treated"],
+            "question": "A classmate drops a stack of books. Which choice follows the Golden Rule?",
+            "options": [
+                "Take the top book for yourself",
+                "Tell everyone to look at the mess",
+                "Walk away and leave the books in the aisle",
+                "Help gather the books as you would want someone to help you"
+            ],
             "correct": 3,
-            "explanation": "The Golden Rule says 'Do to others what you would have them do to you' (Matthew 7:12). Treat others the way you want to be treated!"
+            "explanation": "Think how you would feel if the books were yours. Helping shows the kindness you would hope to receive."
         },
         {
             "id": 5,
-            "question": "What makes God happy?",
-            "options": ["Being mean to others", "Being kind and helping others", "Never following rules", "Ignoring people"],
+            "question": "Who can help you find a storybook on the school library shelves?",
+            "options": [
+                "A crossing guard",
+                "A librarian",
+                "A bus driver",
+                "A cook"
+            ],
             "correct": 1,
-            "explanation": "God is happy when we are kind and help others! Being a good helper shows God's love to everyone around us."
+            "explanation": "A librarian knows where books are kept and helps readers choose them."
         }
     ]
 }

@@ -10,5 +10,28 @@
             "lessons": ["num1", "num2", "num3", "num4", "num5"]
         }
     ],
-    "quiz_id": "numbers_quiz"
+    "quiz_id": "numbers_quiz",
+    "assessment": {
+        "num1": {
+            "task": "Hold up one finger and tell what the lesson teaches about one God.",
+            "questions": [1],
+            "evidence": "Accept one raised finger together with a spoken or pointed response about one God."
+        },
+        "num2": {
+            "task": "Count the two tablets in the story of Moses.",
+            "questions": [2]
+        },
+        "num3": {
+            "task": "Count the days in the story of Jonah.",
+            "questions": [3]
+        },
+        "num4": {
+            "task": "Name the four Gospels with help from a picture chart.",
+            "questions": [4]
+        },
+        "num5": {
+            "task": "Count five loaves and tell how Jesus shared them.",
+            "questions": [5]
+        }
+    }
 }
