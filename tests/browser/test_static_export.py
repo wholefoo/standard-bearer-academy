@@ -1,4 +1,5 @@
 """Exercise a newly built archive with no Flask endpoints available."""
+from hashlib import sha256
 from pathlib import Path
 import shutil
 import subprocess
@@ -28,13 +29,21 @@ class StaticBrowserTest(unittest.TestCase):
         archive = ZipFile(next(Path(folder.name).glob("*.zip")))
         self.addCleanup(archive.close)
         unexpected = []
+        css = archive.read("static/css/style.css")
+        self.assertNotIn(b"\r", css)
+        css_query = b"v=" + sha256(css).hexdigest()[:10].encode()
+        stylesheet_requests = []
 
         @Request.application
         def serve(request):
             name = request.path.lstrip("/") or "index.html"
             if name not in archive.namelist():
                 name += ".html"
-            if request.method != "GET" or request.query_string or name not in archive.namelist():
+            is_css = name == "static/css/style.css"
+            if is_css:
+                stylesheet_requests.append(request.query_string)
+            if (request.method != "GET" or request.query_string != (css_query if is_css else b"")
+                    or name not in archive.namelist()):
                 unexpected.append((request.method, request.full_path))
                 return Response(status=404)
             mime = "text/css" if name.endswith(".css") else "text/html"
@@ -83,4 +92,5 @@ class StaticBrowserTest(unittest.TestCase):
                 self.assertTrue(driver.find_element("id", "reviewNavigation").is_displayed())
             self.assertEqual(driver.execute_script("return localStorage.length + sessionStorage.length"), 0)
             self.assertEqual(driver.get_cookies(), [])
+        self.assertIn(css_query, stylesheet_requests)
         self.assertEqual(unexpected, [])

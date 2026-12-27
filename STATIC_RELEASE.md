@@ -26,13 +26,19 @@ file. Keep them together outside the web root. Record the Git revision, date
 and archive hash with the release. Use the same source, dependencies, line
 endings and date for a repeat build. Compression versions can affect ZIP bytes.
 
+Cloudflare and browsers cache the stylesheet for seven days. The generator
+normalizes CSS line endings to LF and writes those bytes to the ZIP. Every
+page requests `/static/css/style.css?v=<code>`, where `<code>` is the first
+10 hexadecimal characters of the SHA-256 of those bytes. Validation rejects
+missing or incorrect codes and other URL queries.
+
 ## Independent verification
 
 Substitute the actual filename and original date. Verification regenerates the
 expected files and compares the archive contents and manifest without extracting.
 
 ```powershell
-uv run --locked python static_site.py --date 2026-12-26 --verify dist/standard-bearer-academy-static-2026-12-26-b102b0d30874.zip
+uv run --locked python static_site.py --date 2026-12-26 --verify dist/standard-bearer-academy-static-2026-12-26-415e4b955cc7.zip
 ```
 
 A nonzero exit blocks handoff. Fix the source and rebuild. Run the Python,
@@ -52,19 +58,25 @@ hosting practices with the owner. #148 and #149 remain open for public accounts.
 
 ## Owner handoff
 
-Only the verified ZIP contents belong in a static release. Give the owner the
-archive hash separately for transfer verification. The owner manages Hostinger
-and Nginx with Claude Code. Building, testing and pushing Git changes do not
-authorize deployment, DNS changes, migration or retirement of Replit.
+The public site is hosted on **AI OS Web Studio**. The Replit deployment is
+no longer running. Building, testing and pushing to GitHub do not publish.
 
-The expected web root contains `index.html`, extensionless routes backed by
-`<path>.html`, `static/`, `robots.txt`, `sitemap.xml`, `llms.txt` and
-`llms-full.txt`. For example, `/quiz/grade1/math` maps to
-`quiz/grade1/math.html`. Missing paths should return 404. A file viewer cannot
-resolve these URLs. The grading script and styles are inline. Check the host's
-content security policy and confirm no injected tracking or API requests.
+For an approved release, the owner follows these steps in AI OS Web Studio.
 
-For an approved release the owner should retain the previous verified archive,
-check a nested lesson, a quiz, feedback, privacy, stylesheet and sitemap, and
-restore the previous complete static release if checks fail. Keep the separate
-Flask database and its backups outside that process.
+1. Keep the previous verified ZIP and manifest for rollback.
+2. Select **Update from ZIP** and choose the new verified ZIP. Keep the
+   separate `.sha256` manifest locally.
+3. Press **Re-publish**.
+4. Check the homepage, a nested lesson, quiz feedback, privacy page and sitemap.
+   Confirm the versioned stylesheet loads and the updated styles appear.
+
+If rollback is needed, repeat **Update from ZIP** with the previous verified
+archive and press **Re-publish**. No Nginx edits or direct server file copies
+are part of this workflow.
+
+The ZIP contains `index.html`, extensionless routes backed by `<path>.html`,
+`static/`, `robots.txt`, `sitemap.xml`, `llms.txt` and `llms-full.txt`.
+For example, `/quiz/grade1/math` maps to `quiz/grade1/math.html`. Missing
+paths should return 404. A file viewer cannot resolve these URLs. The grading
+script and styles are inline. Check that the host allows them and confirm
+there are no injected trackers or API requests.

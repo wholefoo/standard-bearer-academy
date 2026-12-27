@@ -19,7 +19,8 @@ import content_loader as content
 
 ROOT = Path(__file__).resolve().parent
 ORIGIN = "https://standardbeareracademy.com"
-ASSETS = ("static/css/style.css", "static/images/social-share.png")
+STYLESHEET = "static/css/style.css"
+ASSETS = (STYLESHEET, "static/images/social-share.png")
 METADATA = ("robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt")
 FORBIDDEN = re.compile(
     r"googletagmanager|google-analytics|gtag\s*\(|\bfetch\s*\(|XMLHttpRequest|sendBeacon|"
@@ -87,11 +88,19 @@ def filename(route):
     return "index.html" if route == "/" else route[1:] + ".html"
 
 
+def load_stylesheet():
+    # Universal newlines make the cache key and archived bytes identical across checkouts.
+    css = (ROOT / STYLESHEET).read_text(encoding="utf-8").encode("utf-8")
+    return css, f"/{STYLESHEET}?v={sha256(css).hexdigest()[:10]}"
+
+
 class Page(HTMLParser):
-    def __init__(self, route, targets):
+    def __init__(self, route, targets, stylesheet_url):
         super().__init__()
         self.route = route
         self.targets = targets
+        self.stylesheet_url = stylesheet_url
+        self.stylesheets = 0
         self.canonicals = []
         self.links = set()
         self.questions = []
@@ -114,24 +123,31 @@ class Page(HTMLParser):
                     and not (tag == "script" and attr == "src"), f"{self.route}: unexpected {attr}")
             if attr not in {"href", "src", "poster"}:
                 continue
+            if tag == "link" and attr == "href" and data.get("rel") == "stylesheet":
+                require(value == self.stylesheet_url and "/" + STYLESHEET in self.targets,
+                        f"{self.route}: incorrect stylesheet URL {value}")
+                self.stylesheets += 1
+                continue
+            require("?" not in value.split("#", 1)[0], f"{self.route}: unexpected query {value}")
             if tag == "link" and value.startswith("data:image/svg+xml,"):
                 continue
             if tag == "a" and value.startswith("mailto:"):
                 continue
             target = urlsplit(urljoin(ORIGIN + self.route, value))
             require(target.scheme == "https" and target.netloc == urlsplit(ORIGIN).netloc
-                    and target.path in self.targets and not target.query,
+                    and target.path in self.targets and target.path != "/" + STYLESHEET,
                     f"{self.route}: external or missing target {value}")
             if tag == "a":
                 self.links.add(target.path)
 
 
-def validate_page(route, text, targets, answers=None):
+def validate_page(route, text, targets, answers=None, *, stylesheet_url=None):
     hit = FORBIDDEN.search(text)
     require(not hit, f"{route}: forbidden dependency {hit and hit.group()}")
-    page = Page(route, targets)
+    page = Page(route, targets, stylesheet_url or load_stylesheet()[1])
     page.feed(text)
     page.close()
+    require(page.stylesheets == 1, f"{route}: expected one stylesheet")
     require(page.canonicals == [ORIGIN + route], f"{route}: incorrect canonical URL")
     for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
         json.loads(block)
@@ -144,9 +160,10 @@ def validate_page(route, text, targets, answers=None):
     return page.links
 
 
-def render(app, route, release_date):
+def render(app, route, release_date, *, stylesheet_url=None):
     with app.test_request_context(route, base_url=ORIGIN):
         g.static_export = True
+        g.stylesheet_url = stylesheet_url or load_stylesheet()[1]
         g.release_date = release_date
         response = app.full_dispatch_request()
         require(response.status_code == 200 and "Set-Cookie" not in response.headers,
@@ -157,11 +174,14 @@ def render(app, route, release_date):
 def generate(app, release_date):
     routes, quizzes = catalog(app.config["ACADEMY_GRADES"])
     targets = routes | {"/" + f for f in ASSETS + METADATA}
-    output = {}
+    css, stylesheet_url = load_stylesheet()
+    require(not re.search(rb"@import|url\s*\(", css, re.I), "Unexpected CSS resource")
+    output = {STYLESHEET: css}
     graph = {}
     for route in sorted(routes):
-        data = render(app, route, release_date)
-        graph[route] = validate_page(route, data.decode(), targets, quizzes.get(route))
+        data = render(app, route, release_date, stylesheet_url=stylesheet_url)
+        graph[route] = validate_page(route, data.decode(), targets, quizzes.get(route),
+                                     stylesheet_url=stylesheet_url)
         output[filename(route)] = data
     seen = set()
     queue = ["/"]
@@ -172,16 +192,15 @@ def generate(app, release_date):
             queue.extend(graph.get(path, ()))
     require(routes <= seen, f"Unreachable pages: {sorted(routes - seen)[:5]}")
     for name in METADATA:
-        data = render(app, "/" + name, release_date)
+        data = render(app, "/" + name, release_date, stylesheet_url=stylesheet_url)
         require(not FORBIDDEN.search(data.decode()), f"Dynamic dependency in {name}")
         output[name] = data
     locs = [node.text for node in ET.fromstring(output["sitemap.xml"]).iterfind(".//{*}loc")]
     expected = {ORIGIN + path for path in routes | {"/llms.txt", "/llms-full.txt"}}
     require(len(locs) == len(expected) and set(locs) == expected, "Sitemap mismatch")
     for name in ASSETS:
-        output[name] = (ROOT / name).read_bytes()
-    css = output[ASSETS[0]].decode()
-    require(not re.search(r"@import|url\s*\(", css, re.I), "Unexpected CSS resource")
+        if name != STYLESHEET:
+            output[name] = (ROOT / name).read_bytes()
     print(f"{len(routes)} pages, {len(quizzes)} quizzes, {sum(map(len, quizzes.values()))} questions")
     return output
 

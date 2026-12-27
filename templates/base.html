@@ -32,7 +32,7 @@
     <meta name="twitter:url" content="{{ canonical_url }}">
     {% endblock %}
     <meta name="twitter:image" content="{{ social_image_url }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ g.stylesheet_url or url_for('static', filename='css/style.css') }}">
     {% block structured_data %}{% endblock %}
 </head>
 <body>

@@ -54,8 +54,11 @@ run on native Windows. Use WSL there.
 
 ## Publishing
 
-Follow STATIC_RELEASE.md for the local static build and verification. The owner
-uses Claude Code for Hostinger administration. Keep server access, uploads, DNS,
-migration, publishing and registration changes outside the build workflow.
-The separate Replit deployment still exists. Keep its .replit configuration.
-A GitHub push does not deploy the static ZIP. Keep #148 and #149 open.
+The public static site is hosted on AI OS Web Studio. Follow STATIC_RELEASE.md
+to build and verify the ZIP locally. The owner selects **Update from ZIP**,
+chooses the verified ZIP, then presses **Re-publish**. Releases require no
+Nginx edits or direct file copies to the server. A GitHub push does not publish.
+
+The Replit deployment is no longer running. Keep the historical .replit
+configuration for tests. Leave publishing, server access, DNS and migration
+to the owner. Keep public registration closed pending #148 and #149.

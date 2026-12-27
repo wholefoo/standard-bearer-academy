@@ -1,3 +1,4 @@
+from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -10,13 +11,39 @@ import static_site as site
 class StaticValidationTests(unittest.TestCase):
     def test_dependencies(self):
         head = f'<link rel="canonical" href="{site.ORIGIN}/">'
-        self.assertEqual(site.validate_page("/", head + '<a href="/">Home</a>', {"/"}), {"/"})
+        head += f'<link rel="stylesheet" href="{site.load_stylesheet()[1]}">'
+        targets = {"/", "/" + site.STYLESHEET}
+        self.assertEqual(site.validate_page("/", head + '<a href="/">Home</a>', targets), {"/"})
         for extra in ('<a href="/missing">', '<a href="/login">', '<form method="post">',
                       '<script>fetch("/")</script>', '<script>localStorage.clear()</script>',
                       '<img src="https://example.com/image">', '<script src="/"></script>',
                       '<script>gtag("event")</script>', '<iframe src="/">', head):
             with self.subTest(extra=extra), self.assertRaises(ValueError):
-                site.validate_page("/", head + extra, {"/"})
+                site.validate_page("/", head + extra, targets)
+
+    def test_stylesheet_version(self):
+        css = b"body {\n    color: blue;\n}\n"
+        version = sha256(css).hexdigest()[:10]
+        path = "/static/css/style.css"
+        url = f"{path}?v={version}"
+        with TemporaryDirectory() as tmp, patch.object(site, "ROOT", Path(tmp)):
+            source = Path(tmp) / site.STYLESHEET
+            source.parent.mkdir(parents=True)
+            for newline in (b"\r\n", b"\n"):
+                source.write_bytes(css.replace(b"\n", newline))
+                self.assertEqual(site.load_stylesheet(), (css, url))
+            head = f'<link rel="canonical" href="{site.ORIGIN}/">'
+            link = f'<link rel="stylesheet" href="{url}">'
+            targets = {"/", path}
+            site.validate_page("/", head + link, targets)
+            for bad in ("", link.replace(url, path), link.replace(version, "0000000000"),
+                        link.replace(url, url + "&extra=1"), link + link,
+                        link + f'<a href="/?v={version}">Home</a>'):
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    site.validate_page("/", head + bad, targets)
+            source.write_bytes(css + b"p {}\n")
+            with self.assertRaisesRegex(ValueError, "stylesheet"):
+                site.validate_page("/", head + link, targets)
 
     def test_archive(self):
         files = {"index.html": b"home", "about.html": b"about"}
