@@ -7,12 +7,12 @@
             "id": 1,
             "question": "What are the three components of the CIA triad in cybersecurity?",
             "options": [
-                "Computers, Internet, Applications",
                 "Confidentiality, Integrity, Availability",
+                "Computers, Internet, Applications",
                 "Classification, Investigation, Authorization",
                 "Communication, Integration, Authentication"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "The CIA triad — Confidentiality, Integrity, and Availability — forms the foundation of cybersecurity. Every security measure aims to protect one or more of these properties."
         },
         {
@@ -20,11 +20,11 @@
             "question": "What is the difference between symmetric and asymmetric encryption?",
             "options": [
                 "Symmetric encryption is stronger than asymmetric encryption",
-                "Symmetric uses the same key for encryption and decryption; asymmetric uses a pair of keys",
+                "Symmetric encryption requires no keys at all",
                 "Asymmetric encryption can only be used for email",
-                "Symmetric encryption requires no keys at all"
+                "Symmetric uses the same key for encryption and decryption; asymmetric uses a pair of keys"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Symmetric encryption uses one shared key for both encrypting and decrypting data, while asymmetric encryption uses a public key for encryption and a private key for decryption."
         },
         {
@@ -44,11 +44,11 @@
             "question": "What distinguishes ethical hacking from malicious hacking?",
             "options": [
                 "Ethical hackers use different tools",
-                "Ethical hackers have authorization and aim to improve security",
+                "There is no real difference between them",
                 "Ethical hackers only work on weekends",
-                "There is no real difference between them"
+                "Ethical hackers have authorization and aim to improve security"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Ethical hackers have explicit permission to test systems and work to identify vulnerabilities so they can be fixed, while malicious hackers act without authorization and seek to exploit vulnerabilities for personal gain."
         },
         {
@@ -56,11 +56,11 @@
             "question": "What is responsible disclosure in cybersecurity?",
             "options": [
                 "Publishing all security vulnerabilities immediately on social media",
-                "Never reporting vulnerabilities to anyone",
                 "Privately notifying the affected organization and allowing time for a fix before public disclosure",
+                "Never reporting vulnerabilities to anyone",
                 "Selling vulnerability information to the highest bidder"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Responsible disclosure involves privately notifying the affected organization about a vulnerability and giving them reasonable time to fix it before making the information public, protecting users from exploitation."
         },
         {
@@ -68,11 +68,11 @@
             "question": "What is the Computer Fraud and Abuse Act (CFAA)?",
             "options": [
                 "A law requiring all computers to have antivirus software",
-                "The primary U.S. federal law addressing computer crime and unauthorized access",
                 "A regulation governing social media companies",
+                "The primary U.S. federal law addressing computer crime and unauthorized access",
                 "An international treaty on cybersecurity"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "The Computer Fraud and Abuse Act (1986) is the primary federal law in the United States addressing computer crime, criminalizing unauthorized access to computer systems and related offenses."
         },
         {
@@ -80,23 +80,23 @@
             "question": "What is the difference between disinformation and misinformation?",
             "options": [
                 "They mean exactly the same thing",
-                "Disinformation is deliberately false; misinformation is unintentionally false",
                 "Misinformation is more harmful than disinformation",
+                "Disinformation is deliberately false; misinformation is unintentionally false",
                 "Disinformation only exists in print media"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "Disinformation is false information deliberately created and spread to deceive, while misinformation is false information spread without intent to deceive — often by well-meaning people who believe it to be true."
         },
         {
             "id": 8,
             "question": "What are deepfakes?",
             "options": [
-                "Extremely secure encryption methods",
                 "AI-generated realistic fake videos, audio, or images",
+                "Extremely secure encryption methods",
                 "Deep web websites that sell illegal goods",
                 "A type of computer virus that hides deep in system files"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Deepfakes are AI-generated synthetic media — highly realistic fake videos, audio recordings, or images that can make it appear that real people said or did things they never actually said or did."
         },
         {
@@ -115,12 +115,12 @@
             "id": 10,
             "question": "According to the lesson on guarding truth online, what model do the Bereans in Acts 17:11 provide for digital media consumption?",
             "options": [
-                "They accepted everything they were told without question",
-                "They refused to engage with any new information",
                 "They eagerly received messages but carefully examined them to verify their truth",
+                "They refused to engage with any new information",
+                "They accepted everything they were told without question",
                 "They only read religious texts and avoided all secular sources"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "The Bereans 'received the message with great eagerness and examined the Scriptures every day to see if what Paul said was true.' This models the combination of openness and careful verification that Christians should bring to digital information."
         }
     ]

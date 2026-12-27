@@ -473,6 +473,7 @@ function incompleteQuiz(t) {
         }};
     });
     const nodes = {
+        shuffleChoices: {addEventListener() {}},
         quizForm: {
             addEventListener(event, fn) { this[event] = fn; },
             querySelectorAll: selector => selector === '.question-card' ? cards : [],

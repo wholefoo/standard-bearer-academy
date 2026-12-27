@@ -7,12 +7,12 @@
             "id": 1,
             "question": "Which 17th-century poet wrote 'The Altar,' a poem shaped on the page like an altar offered to God?",
             "options": [
-                "John Milton",
-                "William Shakespeare",
                 "George Herbert",
+                "William Shakespeare",
+                "John Milton",
                 "John Donne"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "George Herbert, an Anglican priest and metaphysical poet, wrote 'The Altar' as a concrete poem shaped like an altar, with every word offered as a sacrifice to God."
         },
         {
@@ -32,11 +32,11 @@
             "question": "What is the 'volta' in a sonnet?",
             "options": [
                 "The first line of the poem",
-                "The rhyme scheme",
                 "The turn or shift in thought, usually occurring near the end",
+                "The rhyme scheme",
                 "The title of the poem"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "The volta is the 'turn' in a sonnet — the moment where the poem shifts direction, introduces a new perspective, or resolves the tension established in the earlier lines."
         },
         {
@@ -44,11 +44,11 @@
             "question": "According to T.S. Eliot, why is 'no verse free for the man who wants to do a good job'?",
             "options": [
                 "Because all poems must rhyme",
-                "Because free verse demands its own kind of rigor in line breaks, rhythm, and word choice",
+                "Because metered verse is always superior",
                 "Because poets must pay fees to publish",
-                "Because metered verse is always superior"
+                "Because free verse demands its own kind of rigor in line breaks, rhythm, and word choice"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Eliot meant that free verse is not an escape from craft but requires tremendous attention to line breaks, rhythm, imagery, and sound — its own demanding form of discipline."
         },
         {
@@ -79,12 +79,12 @@
             "id": 7,
             "question": "In poetry, what is the difference between a symbol and a simple image?",
             "options": [
-                "A symbol is always longer than an image",
                 "A symbol carries meaning beyond its literal sense, pointing to deeper truths",
+                "A symbol is always longer than an image",
                 "An image is visual while a symbol is auditory",
                 "There is no difference"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "While an image is a vivid sensory description, a symbol is an image that carries additional layers of meaning beyond the literal — water symbolizing both chaos and cleansing, light symbolizing truth and God's presence."
         },
         {
@@ -92,11 +92,11 @@
             "question": "What is a chapbook?",
             "options": [
                 "A full-length novel in verse",
-                "A small collection of poetry, typically 15-30 pages, unified by a theme",
+                "A chapter of a longer poem",
                 "A textbook about poetry",
-                "A chapter of a longer poem"
+                "A small collection of poetry, typically 15-30 pages, unified by a theme"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "A chapbook is a small, focused collection of poetry unified by a theme, style, or narrative arc, typically between 15 and 30 pages."
         },
         {
@@ -104,11 +104,11 @@
             "question": "Which type of psalm expresses sorrow and cries out to God in times of suffering?",
             "options": [
                 "Psalm of praise",
-                "Royal psalm",
+                "Psalm of lament",
                 "Wisdom psalm",
-                "Psalm of lament"
+                "Royal psalm"
             ],
-            "correct": 3,
+            "correct": 1,
             "explanation": "Psalms of lament, such as Psalm 13 and Psalm 22, cry out to God in times of suffering, expressing pain, anger, and confusion — modeling radical honesty in prayer."
         },
         {

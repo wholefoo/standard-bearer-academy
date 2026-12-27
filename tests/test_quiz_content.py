@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch
 
 import content_loader
+from curriculum_audit import validate_question
 from content_loader import get_available_courses, load_course, load_quiz
 
 
@@ -93,6 +94,7 @@ class QuizContentTest(unittest.TestCase):
                         self.assertIs(type(question_id), int, f"Invalid ID: {question_id!r}")
                         self.assertEqual(question_id, position)
 
+                        validate_question(question, f"{grade}/{subject}/{quiz_id}.json Q{position}")
                         options = question.get("options")
                         self.assertIsInstance(options, list)
                         self.assertTrue(options, "No answer options")

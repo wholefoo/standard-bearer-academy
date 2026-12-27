@@ -6,22 +6,22 @@
         {
             "id": 1,
             "question": "What Bible word starts with the letter A?",
-            "options": ["Bible", "Ark", "Moses", "Shepherd"],
-            "correct": 1,
+            "options": ["Ark", "Bible", "Moses", "Shepherd"],
+            "correct": 0,
             "explanation": "A is for Ark! God told Noah to build a big Ark to keep the animals safe (Genesis 6:14)."
         },
         {
             "id": 2,
             "question": "What is the Bible?",
-            "options": ["A toy", "A game", "God's special book", "A snack"],
-            "correct": 2,
+            "options": ["A toy", "A game", "A snack", "God's special book"],
+            "correct": 3,
             "explanation": "The Bible is God's special book! It tells us about God and how much He loves us. B is for Bible!"
         },
         {
             "id": 3,
             "question": "What does Creation mean?",
-            "options": ["A color", "A number", "Everything God made", "A letter"],
-            "correct": 2,
+            "options": ["Everything God made", "A number", "A color", "A letter"],
+            "correct": 0,
             "explanation": "Creation means everything God made — the sky, animals, trees, and people! C is for Creation (Genesis 1:1)."
         },
         {

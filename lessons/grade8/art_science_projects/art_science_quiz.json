@@ -20,11 +20,11 @@
             "question": "In oil painting, what is the purpose of working in layers from thin to thick?",
             "options": [
                 "It saves paint and reduces cost",
-                "It allows you to establish the overall composition first and add detail gradually",
+                "It makes the painting dry faster",
                 "Thick paint must always go on the bottom layer",
-                "It makes the painting dry faster"
+                "It allows you to establish the overall composition first and add detail gradually"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Working from thin to thick (called 'fat over lean') allows you to establish the overall composition with thin washes first, then build up detail, texture, and richness with thicker layers. This approach provides flexibility for corrections and creates depth in the finished painting."
         },
         {
@@ -43,12 +43,12 @@
             "id": 4,
             "question": "According to Genesis 2:15, what responsibility did God give humanity regarding creation?",
             "options": [
-                "To use all resources as quickly as possible",
                 "To work the earth and take care of it",
+                "To use all resources as quickly as possible",
                 "To build cities and eliminate wilderness",
                 "To avoid touching anything in nature"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Genesis 2:15 tells us that God placed humanity in the garden 'to work it and take care of it.' This establishes our role as stewards — using creation's resources responsibly while also protecting and nurturing the environment."
         },
         {
@@ -56,23 +56,23 @@
             "question": "What is visual hierarchy in graphic design?",
             "options": [
                 "Arranging images from smallest to largest",
-                "Using size, weight, color, and placement to guide the viewer's attention from most to least important information",
+                "Using only one font size throughout the design",
                 "Putting the most colorful elements at the top of the page",
-                "Using only one font size throughout the design"
+                "Using size, weight, color, and placement to guide the viewer's attention from most to least important information"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Visual hierarchy uses design elements like size, font weight, color, contrast, and placement to guide the viewer's eye through information in order of importance. It ensures that the most critical message is seen first and supporting details follow naturally."
         },
         {
             "id": 6,
             "question": "Why are fingerprints useful in forensic science?",
             "options": [
-                "Because everyone's fingerprints look exactly the same",
-                "Because fingerprints change every day, providing a timeline",
                 "Because every person has unique fingerprint patterns that remain unchanged throughout life",
+                "Because fingerprints change every day, providing a timeline",
+                "Because everyone's fingerprints look exactly the same",
                 "Because fingerprints can only be found at crime scenes"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Every person has unique fingerprint patterns — loops, whorls, and arches — that remain unchanged throughout their entire life. This uniqueness makes fingerprints a reliable way to identify individuals, and they have been used in forensic investigation for over a century."
         },
         {

@@ -33,10 +33,10 @@
             "options": [
                 "The number of electrons",
                 "The number of neutrons",
-                "The number of protons",
-                "The size of the atom"
+                "The size of the atom",
+                "The number of protons"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "The atomic number — the number of protons in the nucleus — determines the identity of an element. Every atom with 6 protons is carbon, every atom with 79 protons is gold, etc."
         },
         {
@@ -44,35 +44,35 @@
             "question": "Newton's First Law of Motion describes the concept of:",
             "options": [
                 "Gravity",
-                "Inertia",
                 "Energy conservation",
+                "Inertia",
                 "Wave frequency"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "Newton's First Law describes inertia — the tendency of an object at rest to stay at rest, and an object in motion to stay in motion, unless acted upon by an unbalanced force."
         },
         {
             "id": 5,
             "question": "The Law of Conservation of Energy states that energy:",
             "options": [
-                "Can be created but not destroyed",
-                "Is always increasing in the universe",
                 "Cannot be created or destroyed, only transformed",
+                "Is always increasing in the universe",
+                "Can be created but not destroyed",
                 "Only exists in the form of heat"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "The Law of Conservation of Energy states that energy cannot be created or destroyed by natural processes — it can only change from one form to another."
         },
         {
             "id": 6,
             "question": "Sound waves are what type of wave?",
             "options": [
-                "Transverse waves",
-                "Electromagnetic waves",
                 "Longitudinal waves",
+                "Electromagnetic waves",
+                "Transverse waves",
                 "Surface waves"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Sound waves are longitudinal waves — the air particles compress and expand in the same direction that the sound travels."
         },
         {
@@ -93,10 +93,10 @@
             "options": [
                 "Force equals mass divided by acceleration",
                 "More massive objects always move faster",
-                "Force equals mass times acceleration",
-                "Acceleration is independent of force"
+                "Acceleration is independent of force",
+                "Force equals mass times acceleration"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "F = ma means that force equals mass times acceleration. A greater force produces greater acceleration, and a more massive object requires more force to achieve the same acceleration."
         }
     ]

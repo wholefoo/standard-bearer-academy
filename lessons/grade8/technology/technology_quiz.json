@@ -8,12 +8,12 @@
             "id": 1,
             "question": "What is sequential execution in programming?",
             "options": [
-                "Running multiple instructions at the same time",
                 "Processing instructions one at a time from top to bottom",
+                "Running multiple instructions at the same time",
                 "Skipping instructions that are not needed",
                 "Running instructions in random order"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Sequential execution means the computer processes instructions one at a time, in order from top to bottom. Each instruction is completed before the next one begins."
         },
         {
@@ -21,11 +21,11 @@
             "question": "What is a variable in programming?",
             "options": [
                 "A type of loop that repeats code",
-                "A named container that stores a piece of information",
                 "A command that displays text on screen",
+                "A named container that stores a piece of information",
                 "A type of error in code"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "A variable is a named container that stores data in the computer's memory. It has a name (like a label) and a value (the stored information)."
         },
         {
@@ -34,10 +34,10 @@
             "options": [
                 "A decimal number",
                 "A long text string",
-                "A value that is either true or false",
-                "A variable that cannot be changed"
+                "A variable that cannot be changed",
+                "A value that is either true or false"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "A Boolean value can only be one of two things: true or false. Boolean logic is the foundation of all computer decision-making."
         },
         {
@@ -81,23 +81,23 @@
             "question": "What does 'decomposition' mean in computational thinking?",
             "options": [
                 "Deleting old code that is no longer needed",
-                "Breaking a large problem into smaller, manageable parts",
+                "Finding and fixing bugs in a program",
                 "Converting code from one language to another",
-                "Finding and fixing bugs in a program"
+                "Breaking a large problem into smaller, manageable parts"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Decomposition means breaking a complex problem into smaller, more manageable parts. Each smaller part can then be solved individually."
         },
         {
             "id": 8,
             "question": "Why is it wrong to copy someone else's code without giving credit?",
             "options": [
-                "Because the code will not work if copied",
                 "Because it violates copyright and is a form of intellectual theft",
+                "Because the code will not work if copied",
                 "Because copied code always contains viruses",
                 "Because computers can detect copied code"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Copying code without credit violates intellectual property rights and is a form of theft. The Bible commands us not to steal (Exodus 20:15), and this principle applies to ideas and creative works as well as physical property."
         }
     ]

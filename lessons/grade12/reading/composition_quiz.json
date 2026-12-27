@@ -20,23 +20,23 @@
             "question": "According to 2 Timothy 2:15, what attitude should a Christian writer bring to academic work?",
             "options": [
                 "Casual indifference, since secular learning doesn't matter",
-                "Diligent study and careful handling of truth, presenting oneself as an approved worker",
                 "Avoidance of all non-Biblical sources",
+                "Diligent study and careful handling of truth, presenting oneself as an approved worker",
                 "Writing only about explicitly religious topics"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "Paul instructs Timothy to 'do your best to present yourself to God as one approved, a worker who does not need to be ashamed and who correctly handles the word of truth.' This calls for diligent, careful, honest scholarship in all areas of study."
         },
         {
             "id": 3,
             "question": "What is the difference between a primary source and a secondary source?",
             "options": [
-                "Primary sources are always more reliable than secondary sources",
                 "Primary sources are original documents from the period being studied; secondary sources analyze and interpret primary sources",
+                "Primary sources are always more reliable than secondary sources",
                 "Secondary sources are always written by professors; primary sources are written by students",
                 "There is no meaningful difference between the two"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Primary sources are original documents, artifacts, or data created during the period or event being studied. Secondary sources are works that analyze, interpret, or evaluate primary sources. A strong thesis uses both types."
         },
         {
@@ -57,10 +57,10 @@
             "options": [
                 "Introduction, body, and conclusion",
                 "Primary, secondary, and tertiary sources",
-                "Logos (logical appeal), ethos (ethical appeal), and pathos (emotional appeal)",
-                "Thesis, antithesis, and synthesis"
+                "Thesis, antithesis, and synthesis",
+                "Logos (logical appeal), ethos (ethical appeal), and pathos (emotional appeal)"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "Aristotle identified logos (logical reasoning and evidence), ethos (the speaker's credibility and character), and pathos (emotional connection with the audience) as the three fundamental modes of persuasion. The strongest arguments balance all three."
         },
         {
@@ -68,11 +68,11 @@
             "question": "What logical fallacy involves attacking the person making an argument rather than addressing the argument itself?",
             "options": [
                 "Straw Man",
-                "Ad Hominem",
+                "Slippery Slope",
                 "False Dilemma",
-                "Slippery Slope"
+                "Ad Hominem"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "An Ad Hominem fallacy attacks the character or motives of the person making an argument rather than engaging with the argument's logic and evidence. This is a common but intellectually dishonest rhetorical tactic."
         },
         {
@@ -80,23 +80,23 @@
             "question": "According to George Orwell in 'Politics and the English Language,' what is the relationship between language and thought?",
             "options": [
                 "Language has no effect on thinking",
-                "Only poetry affects thought; prose does not",
                 "Corrupt language can corrupt thought, and vague language can conceal dishonest reasoning",
+                "Only poetry affects thought; prose does not",
                 "All political language is equally valid and honest"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Orwell argued that imprecise, euphemistic, and deliberately vague language not only reflects but actively promotes confused and dishonest thinking. Clear language is essential for clear thought, and corrupt language serves to obscure truth."
         },
         {
             "id": 8,
             "question": "What three transcendent categories does a Christian approach to literary criticism use to evaluate literature?",
             "options": [
-                "Length, popularity, and entertainment value",
                 "Truth, beauty, and goodness",
+                "Length, popularity, and entertainment value",
                 "Difficulty, age, and genre",
                 "Author's fame, publisher's reputation, and sales figures"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "A Christian approach evaluates literature according to Truth (Does it accurately portray reality?), Beauty (Does it exhibit artistic excellence?), and Goodness (Does it promote virtue and human flourishing?). These categories reflect the attributes of God Himself."
         },
         {
@@ -104,23 +104,23 @@
             "question": "Why is addressing counterarguments considered a strength rather than a weakness in a thesis?",
             "options": [
                 "It makes the paper longer and therefore more impressive",
-                "It shows you couldn't make up your mind about your position",
                 "It demonstrates intellectual honesty and makes your thesis more convincing by showing it can withstand the strongest objections",
+                "It shows you couldn't make up your mind about your position",
                 "It is required by citation rules but serves no argumentative purpose"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Engaging honestly with the best opposing arguments demonstrates intellectual integrity and actually strengthens your position by showing it can withstand rigorous scrutiny. Following Proverbs 18:17, hearing 'both sides' produces stronger, more credible arguments."
         },
         {
             "id": 10,
             "question": "What does Ecclesiastes 12:12-13 teach about the ultimate purpose of scholarship and learning?",
             "options": [
-                "That education is pointless and should be avoided",
-                "That academic achievement is the highest goal in life",
                 "That all knowledge and study must ultimately point to fearing God and keeping His commandments",
+                "That academic achievement is the highest goal in life",
+                "That education is pointless and should be avoided",
                 "That Christians should only study the Bible and ignore other subjects"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Solomon concludes that while there is 'no end' to the making of books and study, the ultimate purpose of all human knowledge is to fear God and keep His commandments. Scholarship is valuable, but it must be kept in its proper perspective under God's authority."
         }
     ]

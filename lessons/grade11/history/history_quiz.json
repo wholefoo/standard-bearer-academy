@@ -12,106 +12,116 @@
                 "It created the first American constitution",
                 "It abolished the monarchy in the colonies"
             ],
-            "correct": 1
+            "correct": 1,
+            "explanation": "The signers agreed to form a political community and follow laws made for the common good. Their agreement illustrates government by covenant."
         },
         {
             "id": 2,
             "question": "According to the Declaration of Independence, where do human rights come from?",
             "options": [
-                "From the government",
-                "From the Constitution",
                 "From the Creator",
+                "From the Constitution",
+                "From the government",
                 "From the consent of the majority"
             ],
-            "correct": 2
+            "correct": 0,
+            "explanation": "The Declaration describes rights as gifts of the Creator and governments as institutions formed to secure them. That distinction places rights before government."
         },
         {
             "id": 3,
-            "question": "Which Biblical verse is often cited as the basis for the separation of powers in the U.S. Constitution?",
+            "question": "Which passage does this course use to illustrate the three functions of government?",
             "options": [
                 "Genesis 1:1",
-                "Isaiah 33:22",
                 "John 3:16",
+                "Isaiah 33:22",
                 "Romans 8:28"
             ],
-            "correct": 1
+            "correct": 2,
+            "explanation": "The verse names judge, lawgiver and king. The lesson draws a parallel with three governmental functions without claiming that the verse documents the Constitution's drafting."
         },
         {
             "id": 4,
             "question": "James Madison argued in Federalist No. 51 that 'ambition must be made to counteract ambition.' This reflects which Biblical doctrine?",
             "options": [
                 "The sovereignty of God",
-                "The goodness of creation",
                 "The sinfulness of human nature",
+                "The goodness of creation",
                 "The priesthood of all believers"
             ],
-            "correct": 2
+            "correct": 1,
+            "explanation": "Madison expected officials to pursue their own interests. The course connects this distrust of unchecked power to the doctrine of human sinfulness."
         },
         {
             "id": 5,
-            "question": "What was the primary driving force behind the abolitionist movement?",
+            "question": "Which conviction motivated many Christian abolitionists?",
             "options": [
                 "Economic self-interest of Northern industrialists",
                 "Christian conviction that slavery violated human dignity",
                 "Political rivalry between North and South",
                 "European pressure on American policy"
             ],
-            "correct": 1
+            "correct": 1,
+            "explanation": "Many Christian abolitionists argued that people made in God's image could not rightly be owned. Formerly enslaved activists also challenged slavery through testimony and organizing."
         },
         {
             "id": 6,
-            "question": "In his Second Inaugural Address, how did Abraham Lincoln interpret the Civil War?",
+            "question": "What possible meaning did Lincoln consider for the suffering of the Civil War in his Second Inaugural Address?",
             "options": [
                 "As a political dispute over states' rights",
                 "As an economic conflict over tariffs",
                 "As God's judgment on the national sin of slavery",
                 "As an unavoidable consequence of population growth"
             ],
-            "correct": 2
+            "correct": 2,
+            "explanation": "Lincoln considered whether the suffering of both sides might be divine judgment for slavery. He called for humility, avoiding a claim that either side fully knew God's purposes."
         },
         {
             "id": 7,
             "question": "Which constitutional amendments were passed during Reconstruction to secure the rights of freed slaves?",
             "options": [
                 "1st, 2nd, and 3rd Amendments",
-                "13th, 14th, and 15th Amendments",
+                "4th, 5th, and 6th Amendments",
                 "19th, 20th, and 21st Amendments",
-                "4th, 5th, and 6th Amendments"
+                "13th, 14th, and 15th Amendments"
             ],
-            "correct": 1
+            "correct": 3,
+            "explanation": "The Thirteenth abolished slavery except as punishment for crime, the Fourteenth addressed citizenship and equal protection, and the Fifteenth barred race-based voting restrictions."
         },
         {
             "id": 8,
-            "question": "What was the main theological weakness of the Social Gospel movement?",
+            "question": "According to the critique in this course, what was a theological weakness of the Social Gospel movement?",
             "options": [
                 "It ignored the Old Testament",
-                "It focused on social transformation at the expense of personal salvation",
                 "It rejected all government involvement in society",
+                "It focused on social transformation at the expense of personal salvation",
                 "It supported slavery"
             ],
-            "correct": 1
+            "correct": 2,
+            "explanation": "The course's critique distinguishes reforming unjust institutions from personal reconciliation with God. It asks what a message focused on reform alone leaves out."
         },
         {
             "id": 9,
-            "question": "Why did President Reagan call the Soviet Union an 'evil empire'?",
+            "question": "In his 1983 speech, why did Reagan describe the Soviet Union as an evil empire?",
             "options": [
                 "Because it was a military threat to the United States",
-                "Because it was an atheistic system that denied God, suppressed freedom, and enslaved nations",
+                "Because it had a larger army",
                 "Because it competed with America economically",
-                "Because it had a larger army"
+                "Because it was an atheistic system that denied God, suppressed freedom, and enslaved nations"
             ],
-            "correct": 1
+            "correct": 3,
+            "explanation": "Reagan framed the Cold War as a moral conflict. In his 1983 speech he contrasted Soviet state atheism and repression with religious and political liberty."
         },
         {
             "id": 10,
             "question": "John Adams said the Constitution was 'made only for a moral and religious people.' What did he mean?",
             "options": [
-                "Only church members should be allowed to vote",
-                "The Constitution requires a state religion to function",
                 "Free government depends on the virtue and self-discipline that come from faith",
+                "The Constitution requires a state religion to function",
+                "Only church members should be allowed to vote",
                 "The Constitution is a religious document"
             ],
-            "correct": 2
+            "correct": 0,
+            "explanation": "Adams argued that constitutional restraints alone could not govern people unwilling to restrain themselves. He linked the durability of liberty to moral habits."
         }
     ]
 }

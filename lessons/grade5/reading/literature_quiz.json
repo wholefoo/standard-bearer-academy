@@ -6,43 +6,43 @@
         {
             "id": 1,
             "question": "Which literary element describes WHERE and WHEN a story takes place?",
-            "options": ["Plot", "Theme", "Setting", "Conflict"],
-            "correct": 2,
+            "options": ["Setting", "Theme", "Plot", "Conflict"],
+            "correct": 0,
             "explanation": "The setting is where and when the story takes place — the time and location of the events."
         },
         {
             "id": 2,
             "question": "A character who changes during a story is called a:",
-            "options": ["Static character", "Dynamic character", "Flat character", "Minor character"],
-            "correct": 1,
+            "options": ["Static character", "Minor character", "Flat character", "Dynamic character"],
+            "correct": 3,
             "explanation": "A dynamic character is one who changes or grows during the story, like Saul becoming Paul."
         },
         {
             "id": 3,
             "question": "What are the three parts of an expository paragraph?",
-            "options": ["Beginning, middle, end", "Topic sentence, supporting sentences, concluding sentence", "Title, body, bibliography", "Introduction, climax, resolution"],
-            "correct": 1,
+            "options": ["Beginning, middle, end", "Title, body, bibliography", "Topic sentence, supporting sentences, concluding sentence", "Introduction, climax, resolution"],
+            "correct": 2,
             "explanation": "An expository paragraph has a topic sentence (main idea), supporting sentences (details), and a concluding sentence."
         },
         {
             "id": 4,
             "question": "Which type of writing tells a story?",
-            "options": ["Expository", "Persuasive", "Narrative", "Technical"],
-            "correct": 2,
+            "options": ["Expository", "Narrative", "Persuasive", "Technical"],
+            "correct": 1,
             "explanation": "Narrative writing tells a story, whether true (personal narrative) or fictional."
         },
         {
             "id": 5,
             "question": "'God is my rock' is an example of which poetic device?",
-            "options": ["Simile", "Metaphor", "Personification", "Alliteration"],
-            "correct": 1,
+            "options": ["Simile", "Personification", "Metaphor", "Alliteration"],
+            "correct": 2,
             "explanation": "A metaphor says one thing IS another. 'God is my rock' compares God to a rock without using 'like' or 'as.'"
         },
         {
             "id": 6,
             "question": "How many syllables does a haiku have in its three lines?",
-            "options": ["3, 5, 3", "5, 7, 5", "7, 5, 7", "4, 6, 4"],
-            "correct": 1,
+            "options": ["3, 5, 3", "4, 6, 4", "7, 5, 7", "5, 7, 5"],
+            "correct": 3,
             "explanation": "A haiku has three lines with 5 syllables, 7 syllables, and 5 syllables."
         },
         {
@@ -55,8 +55,8 @@
         {
             "id": 8,
             "question": "When doing research, why should you write notes in your own words?",
-            "options": ["To make your handwriting look nice", "To avoid copying and to show you understand the material", "Because note cards are too small for full sentences", "To make the report shorter"],
-            "correct": 1,
+            "options": ["To avoid copying and to show you understand the material", "To make your handwriting look nice", "Because note cards are too small for full sentences", "To make the report shorter"],
+            "correct": 0,
             "explanation": "Writing notes in your own words helps you understand the material and avoids copying someone else's work."
         }
     ]

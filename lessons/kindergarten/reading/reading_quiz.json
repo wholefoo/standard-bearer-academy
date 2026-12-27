@@ -13,8 +13,8 @@
         {
             "id": 2,
             "question": "What sound does the letter B make?",
-            "options": ["sss", "mmm", "buh", "tuh"],
-            "correct": 2,
+            "options": ["sss", "mmm", "tuh", "buh"],
+            "correct": 3,
             "explanation": "B says 'buh' like in Bible and boy!"
         },
         {
@@ -27,15 +27,15 @@
         {
             "id": 4,
             "question": "Which of these is a sight word?",
-            "options": ["Elephant", "The", "Dinosaur", "Butterfly"],
-            "correct": 1,
+            "options": ["The", "Elephant", "Dinosaur", "Butterfly"],
+            "correct": 0,
             "explanation": "'The' is one of the most common sight words! We see it in almost every sentence."
         },
         {
             "id": 5,
             "question": "What does the Bible sentence 'God is love' teach us?",
-            "options": ["God is far away", "God does not care", "God loves us very much", "God is sleeping"],
-            "correct": 2,
+            "options": ["God loves us very much", "God does not care", "God is far away", "God is sleeping"],
+            "correct": 0,
             "explanation": "The Bible tells us 'God is love' in 1 John 4:8. God loves us very, very much!"
         }
     ]

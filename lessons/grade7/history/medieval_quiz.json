@@ -6,50 +6,58 @@
         {
             "id": 1,
             "question": "What year is traditionally given for the fall of the Western Roman Empire?",
-            "options": ["300 AD", "476 AD", "800 AD", "1066 AD"],
-            "correct": 1
+            "options": ["300 AD", "800 AD", "476 AD", "1066 AD"],
+            "correct": 2,
+            "explanation": "In 476, Odoacer deposed the western emperor Romulus Augustulus. The eastern Roman Empire continued, so this date marks a change in the West."
         },
         {
             "id": 2,
             "question": "What institution preserved ancient manuscripts and learning after the fall of Rome?",
-            "options": ["The Roman Senate", "Monasteries", "Barbarian tribal councils", "Greek academies"],
-            "correct": 1
+            "options": ["Monasteries", "The Roman Senate", "Barbarian tribal councils", "Greek academies"],
+            "correct": 0,
+            "explanation": "Monks copied books by hand in rooms called scriptoria. Making new copies helped texts survive as older manuscripts wore out."
         },
         {
             "id": 3,
             "question": "What was the feudal system based on?",
             "options": ["Democratic elections", "Mutual obligations between lords and vassals", "Free market trade", "A written constitution"],
-            "correct": 1
+            "correct": 1,
+            "explanation": "A lord might grant land or protection in return for a vassal's loyalty and service. Both parties had duties in this relationship."
         },
         {
             "id": 4,
             "question": "Who called for the First Crusade in 1095?",
             "options": ["King Richard", "Charlemagne", "Pope Urban II", "Thomas Aquinas"],
-            "correct": 2
+            "correct": 2,
+            "explanation": "At the Council of Clermont in 1095, Urban II urged Western Christians to join a military expedition to the East."
         },
         {
             "id": 5,
             "question": "Which scholastic philosopher argued that faith and reason are partners, not enemies?",
             "options": ["Saint Patrick", "Thomas Aquinas", "Martin Luther", "Aristotle"],
-            "correct": 1
+            "correct": 1,
+            "explanation": "Aquinas argued that reason can help people understand truths about creation, while revelation teaches truths beyond reason alone."
         },
         {
             "id": 6,
-            "question": "What were the first European universities created from?",
-            "options": ["Roman government buildings", "Cathedral schools and monastic learning centers", "Greek temples", "Private merchants' guilds"],
-            "correct": 1
+            "question": "Which centers of learning helped prepare the way for medieval European universities?",
+            "options": ["Cathedral schools and monastic learning centers", "Roman government buildings", "Greek temples", "Private merchants' guilds"],
+            "correct": 0,
+            "explanation": "Schools connected to churches preserved traditions of study. In some cities, teachers and students formed associations that grew into universities."
         },
         {
             "id": 7,
             "question": "What does the word 'Renaissance' mean?",
-            "options": ["Revolution", "Reformation", "Rebirth", "Republic"],
-            "correct": 2
+            "options": ["Revolution", "Reformation", "Republic", "Rebirth"],
+            "correct": 3,
+            "explanation": "The word points to renewed interest in the art, literature and learning of ancient Greece and Rome."
         },
         {
             "id": 8,
-            "question": "Who invented the printing press around 1440?",
-            "options": ["Leonardo da Vinci", "Michelangelo", "Johannes Gutenberg", "Erasmus"],
-            "correct": 2
+            "question": "Who developed a system of printing with movable metal type in fifteenth-century Europe?",
+            "options": ["Leonardo da Vinci", "Michelangelo", "Erasmus", "Johannes Gutenberg"],
+            "correct": 3,
+            "explanation": "Gutenberg combined reusable metal type with a press in fifteenth-century Europe. Movable type had already been used in Asia."
         }
     ]
 }

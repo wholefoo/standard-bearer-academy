@@ -8,11 +8,11 @@
             "question": "What is a writer's 'voice'?",
             "options": [
                 "The volume at which you read your work aloud",
-                "A distinctive way of putting words together that reflects the writer's personality and perspective",
+                "The number of pages in your finished work",
                 "The topic you choose to write about",
-                "The number of pages in your finished work"
+                "A distinctive way of putting words together that reflects the writer's personality and perspective"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "A writer's voice is their unique combination of word choices, sentence rhythms, perspective, and personality — the quality that makes their writing recognizably theirs."
         },
         {
@@ -20,11 +20,11 @@
             "question": "How does a memoir differ from an autobiography?",
             "options": [
                 "A memoir is fiction while an autobiography is nonfiction",
-                "A memoir focuses on a specific experience or theme, while an autobiography covers an entire life",
+                "There is no difference between the two",
                 "An autobiography is shorter than a memoir",
-                "There is no difference between the two"
+                "A memoir focuses on a specific experience or theme, while an autobiography covers an entire life"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "A memoir focuses on a particular slice of life — a specific experience, period, or theme — and explores it in depth, while an autobiography attempts to tell the story of a whole life."
         },
         {
@@ -43,12 +43,12 @@
             "id": 4,
             "question": "What is imagery in poetry?",
             "options": [
-                "Illustrations drawn in the margins of a poem",
                 "Language that creates pictures in the reader's mind by appealing to the five senses",
+                "Illustrations drawn in the margins of a poem",
                 "The title and subtitle of a poem",
                 "A type of poem that does not rhyme"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Imagery is language that appeals to sight, sound, smell, touch, or taste, creating vivid sensory experiences in the reader's mind. It is the most essential tool in a poet's toolbox."
         },
         {
@@ -79,12 +79,12 @@
             "id": 7,
             "question": "What is the Biblical basis for sharing your writing with others rather than keeping it private?",
             "options": [
-                "The Bible requires all Christians to be professional writers",
                 "Jesus taught that we should let our light shine before others, using our gifts to serve and glorify God",
+                "The Bible requires all Christians to be professional writers",
                 "Writing that is not published has no value",
                 "The Bible does not address the topic of sharing gifts with others"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Jesus said, 'You are the light of the world... let your light shine before others' (Matthew 5:14-16). If God has given the gift of writing, that gift is meant to be shared for His glory and the benefit of others."
         },
         {

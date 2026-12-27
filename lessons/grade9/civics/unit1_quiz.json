@@ -31,12 +31,12 @@
             "id": 3,
             "question": "According to the Declaration of Independence, what is the PURPOSE of government?",
             "options": [
-                "To redistribute wealth equally",
                 "To secure the God-given rights of the people",
+                "To redistribute wealth equally",
                 "To establish a state religion",
                 "To ensure that everyone has the same outcome in life"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "The Declaration states that governments are instituted 'to secure these rights' — the unalienable rights endowed by the Creator, including Life, Liberty, and the Pursuit of Happiness."
         },
         {
@@ -44,11 +44,11 @@
             "question": "What does 'unalienable rights' mean?",
             "options": [
                 "Rights that the government can take away if necessary",
-                "Rights that only apply to American citizens",
                 "Rights that cannot be rightfully taken away because they come from God",
+                "Rights that only apply to American citizens",
                 "Rights that are guaranteed by the United Nations"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Unalienable rights are rights endowed by the Creator that cannot be legitimately taken away by any human authority. They belong to every person by virtue of being made in God's image."
         },
         {
@@ -67,12 +67,12 @@
             "id": 6,
             "question": "What system did Jethro advise Moses to establish in Exodus 18?",
             "options": [
-                "A monarchy with absolute power",
-                "A direct democracy where everyone votes on everything",
                 "A system of delegated judges over thousands, hundreds, fifties, and tens",
+                "A direct democracy where everyone votes on everything",
+                "A monarchy with absolute power",
                 "A military dictatorship to control the Israelites"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Jethro advised Moses to delegate authority by appointing capable, God-fearing leaders over groups of thousands, hundreds, fifties, and tens — a precursor to representative, federalist governance."
         },
         {
@@ -80,11 +80,11 @@
             "question": "According to Deuteronomy 17:18-20, what was the king of Israel required to do?",
             "options": [
                 "Rule however he saw fit, since he was chosen by God",
-                "Write a personal copy of God's law, read it daily, and obey it",
+                "Create new laws to replace God's commandments",
                 "Ignore the law if it conflicted with his authority",
-                "Create new laws to replace God's commandments"
+                "Write a personal copy of God's law, read it daily, and obey it"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Even the king of Israel was under God's law. He had to copy it personally, study it daily, and obey it — establishing the principle that rulers are bound by a higher law."
         },
         {
@@ -92,11 +92,11 @@
             "question": "In 1 Samuel 8, when Israel demanded a king, what did God warn them would happen?",
             "options": [
                 "The king would bring them prosperity and peace",
-                "The king would take their sons, daughters, property, and liberty",
                 "The king would eliminate all other forms of government",
+                "The king would take their sons, daughters, property, and liberty",
                 "Nothing bad would happen because God would control the king"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "God warned through Samuel that a king would take their sons for his army, daughters for his service, property for his use, and a portion of their produce — a description of government overreach that remains relevant today."
         },
         {
@@ -104,11 +104,11 @@
             "question": "What is the doctrine of the Imago Dei, and why is it important for human rights?",
             "options": [
                 "It teaches that some people are more valuable than others based on ability",
-                "It teaches that every person is made in God's image and therefore has inherent dignity and rights",
+                "It teaches that only religious people have rights",
                 "It teaches that rights come from the government, not from God",
-                "It teaches that only religious people have rights"
+                "It teaches that every person is made in God's image and therefore has inherent dignity and rights"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "The Imago Dei (image of God) doctrine teaches that every human being is made in God's image (Genesis 1:27), which is the foundation of inherent human dignity and God-given rights."
         },
         {

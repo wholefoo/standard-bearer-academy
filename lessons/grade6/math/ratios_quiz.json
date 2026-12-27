@@ -20,11 +20,11 @@
             "question": "Which of the following ratios is equivalent to 3:5?",
             "options": [
                 "6:15",
-                "9:15",
+                "3:10",
                 "5:3",
-                "3:10"
+                "9:15"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Multiply both parts of 3:5 by 3 to get 9:15. You can verify: 9 ÷ 3 = 3 and 15 ÷ 3 = 5, confirming the ratios are equivalent."
         },
         {
@@ -32,23 +32,23 @@
             "question": "A car travels 240 miles in 4 hours. What is the unit rate?",
             "options": [
                 "240 miles per hour",
-                "4 miles per hour",
                 "60 miles per hour",
+                "4 miles per hour",
                 "40 miles per hour"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "To find the unit rate, divide distance by time: 240 miles ÷ 4 hours = 60 miles per hour."
         },
         {
             "id": 4,
             "question": "Solve the proportion: 4/6 = x/15",
             "options": [
-                "x = 8",
-                "x = 12",
                 "x = 10",
+                "x = 12",
+                "x = 8",
                 "x = 9"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Cross-multiply: 4 × 15 = 6 × x, so 60 = 6x, and x = 10."
         },
         {
@@ -56,11 +56,11 @@
             "question": "What is 25% of 160?",
             "options": [
                 "25",
-                "40",
+                "32",
                 "45",
-                "32"
+                "40"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Convert 25% to a decimal (0.25) and multiply: 0.25 × 160 = 40."
         },
         {
@@ -80,23 +80,23 @@
             "question": "A map has a scale of 1 cm = 50 km. If two cities are 4.5 cm apart on the map, what is the actual distance?",
             "options": [
                 "200 km",
-                "225 km",
                 "250 km",
+                "225 km",
                 "180 km"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "Set up the proportion: 1/50 = 4.5/x. Cross-multiply: x = 50 × 4.5 = 225 km."
         },
         {
             "id": 8,
             "question": "A shirt originally costs $40 and is on sale for $30. What is the percent decrease?",
             "options": [
-                "10%",
-                "30%",
                 "25%",
+                "30%",
+                "10%",
                 "20%"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Percent decrease = (Original - New) / Original × 100 = (40 - 30) / 40 × 100 = 10/40 × 100 = 25%."
         }
     ]

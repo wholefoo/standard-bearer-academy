@@ -6,22 +6,22 @@
         {
             "id": 1,
             "question": "What three things does every simple circuit need?",
-            "options": ["A magnet, a bulb, and tape", "A power source, a path, and a device", "A switch, a motor, and a battery", "A wire, a fan, and a plug"],
-            "correct": 1,
+            "options": ["A magnet, a bulb, and tape", "A wire, a fan, and a plug", "A switch, a motor, and a battery", "A power source, a path, and a device"],
+            "correct": 3,
             "explanation": "Every simple circuit needs a power source like a battery, a path for electricity like a wire, and a device that uses the electricity like a light bulb."
         },
         {
             "id": 2,
             "question": "What is the strongest shape used in building bridges?",
-            "options": ["Circle", "Square", "Triangle", "Rectangle"],
-            "correct": 2,
+            "options": ["Circle", "Triangle", "Square", "Rectangle"],
+            "correct": 1,
             "explanation": "Triangles are the strongest shape in building because they do not collapse under pressure like squares and rectangles can."
         },
         {
             "id": 3,
             "question": "In a water filter, what material traps the smallest particles?",
-            "options": ["Gravel", "Cotton balls", "Sand", "Rocks"],
-            "correct": 2,
+            "options": ["Gravel", "Cotton balls", "Rocks", "Sand"],
+            "correct": 3,
             "explanation": "Sand traps smaller particles in a water filter, while gravel catches larger debris and charcoal absorbs chemicals."
         },
         {
@@ -41,22 +41,22 @@
         {
             "id": 6,
             "question": "What is a mold fossil?",
-            "options": ["A fossil made of gold", "An impression or shape left in rock", "A living animal", "A type of plant"],
-            "correct": 1,
+            "options": ["A fossil made of gold", "A living animal", "An impression or shape left in rock", "A type of plant"],
+            "correct": 2,
             "explanation": "A mold fossil is an impression left in rock, like a footprint in mud that hardened over time."
         },
         {
             "id": 7,
             "question": "What happens when a circuit is open or broken?",
-            "options": ["The light gets brighter", "Electricity flows faster", "Electricity stops flowing", "The battery recharges"],
-            "correct": 2,
+            "options": ["Electricity stops flowing", "Electricity flows faster", "The light gets brighter", "The battery recharges"],
+            "correct": 0,
             "explanation": "When a circuit is open or broken, electricity cannot flow through the complete path, so the device stops working."
         },
         {
             "id": 8,
             "question": "Why is solar energy called a renewable resource?",
-            "options": ["Because it is very expensive", "Because it will never run out", "Because it only works at night", "Because it uses batteries"],
-            "correct": 1,
+            "options": ["Because it will never run out", "Because it is very expensive", "Because it only works at night", "Because it uses batteries"],
+            "correct": 0,
             "explanation": "Solar energy is renewable because the sun will keep shining and providing energy — it will never run out."
         }
     ]

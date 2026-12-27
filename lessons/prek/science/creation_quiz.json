@@ -6,8 +6,8 @@
         {
             "id": 1,
             "question": "Who made all the animals?",
-            "options": ["The animals made themselves", "God made them", "Nobody made them", "They just appeared"],
-            "correct": 1,
+            "options": ["The animals made themselves", "They just appeared", "Nobody made them", "God made them"],
+            "correct": 3,
             "explanation": "God made all the animals! He made big ones and tiny ones, and each one is special (Genesis 1:25)."
         },
         {
@@ -20,22 +20,22 @@
         {
             "id": 3,
             "question": "What did God put in the sky to give us light during the day?",
-            "options": ["The moon", "The stars", "The sun", "A lamp"],
-            "correct": 2,
+            "options": ["The moon", "The sun", "The stars", "A lamp"],
+            "correct": 1,
             "explanation": "God made the sun to give us light during the day and keep us warm (Genesis 1:16)."
         },
         {
             "id": 4,
             "question": "Why is water important?",
-            "options": ["It is not important", "We need it to drink and plants need it to grow", "Only fish need water", "Water is just for fun"],
-            "correct": 1,
+            "options": ["It is not important", "Only fish need water", "We need it to drink and plants need it to grow", "Water is just for fun"],
+            "correct": 2,
             "explanation": "Water is very important! We drink water, animals drink water, and plants need water to grow. God gives us water because He loves us."
         },
         {
             "id": 5,
             "question": "How many senses did God give us?",
-            "options": ["Two", "Three", "Five", "Ten"],
-            "correct": 2,
+            "options": ["Five", "Three", "Two", "Ten"],
+            "correct": 0,
             "explanation": "God gave us five senses: sight, hearing, smell, taste, and touch! We are wonderfully made (Psalm 139:14)."
         }
     ]

@@ -7,24 +7,24 @@
             "id": 1,
             "question": "According to widely accepted financial guidelines, what percentage of your gross monthly income should housing costs not exceed?",
             "options": [
-                "10-15%",
                 "25-30%",
+                "10-15%",
                 "40-50%",
                 "60-70%"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Financial experts recommend that housing costs — including rent, utilities, and insurance — should not exceed 25-30% of your gross monthly income. This leaves adequate room for saving, tithing, and covering other expenses, reflecting wise stewardship of God's provision."
         },
         {
             "id": 2,
             "question": "What does Proverbs 24:27 teach about preparing for major commitments like purchasing a home?",
             "options": [
-                "Buy a home as quickly as possible to build equity",
-                "Never buy a home — renting is always more Biblical",
                 "Prepare your work and finances first, then make the commitment",
+                "Never buy a home — renting is always more Biblical",
+                "Buy a home as quickly as possible to build equity",
                 "Trust God to provide a home without any planning on your part"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Proverbs 24:27 says, 'Put your outdoor work in order and get your fields ready; after that, build your house.' This teaches the wisdom of establishing your income and savings before taking on the major commitment of homeownership — preparation before building."
         },
         {
@@ -32,11 +32,11 @@
             "question": "Why is regular car maintenance an act of Biblical stewardship?",
             "options": [
                 "Because the Bible specifically commands car care",
-                "Because it impresses other people and builds your reputation",
                 "Because caring for what God has entrusted to you reflects faithfulness with His resources",
+                "Because it impresses other people and builds your reputation",
                 "Because it is only important for expensive vehicles"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Luke 16:10 teaches that faithfulness in small things demonstrates trustworthiness with greater things. Regular car maintenance — oil changes, tire care, fluid checks — reflects responsible stewardship of a significant resource God has provided, preventing waste through neglect."
         },
         {
@@ -44,11 +44,11 @@
             "question": "What is a contract, and why should Christians take contract-signing seriously?",
             "options": [
                 "A suggestion that can be ignored if inconvenient; Christians are only bound by God's law",
-                "A legally binding agreement; signing is making a commitment that reflects your integrity",
                 "A document that only benefits the company; Christians should avoid all contracts",
+                "A legally binding agreement; signing is making a commitment that reflects your integrity",
                 "A formality that has no spiritual significance"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "A contract is a legally binding agreement between parties. Jesus taught that our word should be completely trustworthy (Matthew 5:37). Signing a contract is making a commitment, and honoring that commitment reflects Christian integrity and honesty."
         },
         {
@@ -56,11 +56,11 @@
             "question": "According to William Blackstone's 'Commentaries on the Laws of England,' what is the foundation of law?",
             "options": [
                 "The will of the majority",
-                "Military power and enforcement",
                 "God's moral order",
+                "Military power and enforcement",
                 "Economic efficiency"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "William Blackstone argued that human law derives its authority from God's moral law. This understanding, which deeply influenced America's founders, means that law is not merely about human convention but reflects a higher moral order established by the Creator."
         },
         {
@@ -91,12 +91,12 @@
             "id": 8,
             "question": "What did Dietrich Bonhoeffer mean when he wrote that 'it is not your love that sustains the marriage, but the marriage that sustains your love'?",
             "options": [
-                "Love is unimportant in marriage",
-                "Marriage is only about legal obligations, not feelings",
                 "The covenant commitment of marriage provides the security and faithfulness that deepens love over time",
+                "Marriage is only about legal obligations, not feelings",
+                "Love is unimportant in marriage",
                 "Couples should not expect to feel love for each other"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Bonhoeffer taught that marriage is a divine institution — a covenant commitment that sustains and deepens love through faithfulness, not a feeling-based relationship that lasts only as long as romantic emotions persist. The covenant provides the stable foundation within which love grows and matures."
         },
         {
@@ -105,10 +105,10 @@
             "options": [
                 "As necessary evils that distract from spiritual activities",
                 "As tasks to be done as quickly as possible with minimal effort",
-                "As acts done in the name of the Lord Jesus, giving thanks to God",
-                "As responsibilities that have no spiritual significance"
+                "As responsibilities that have no spiritual significance",
+                "As acts done in the name of the Lord Jesus, giving thanks to God"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "Colossians 3:17 teaches that 'whatever you do, whether in word or deed, do it all in the name of the Lord Jesus.' There is no division between sacred and secular in the Christian life — every daily task, done with gratitude and faithfulness, is an act of worship."
         },
         {
@@ -116,11 +116,11 @@
             "question": "What is the key difference between merely surviving as an independent adult and thriving with purpose?",
             "options": [
                 "Earning a higher salary than your peers",
-                "Living with intentional choices guided by your identity as God's child and your calling to glorify Him",
+                "Avoiding all risk and staying comfortable",
                 "Having more possessions and a bigger home",
-                "Avoiding all risk and staying comfortable"
+                "Living with intentional choices guided by your identity as God's child and your calling to glorify Him"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Thriving as an independent adult comes from living with purpose — making intentional choices about time, energy, money, and relationships that are guided by your identity as a child of God. Ecclesiastes 12:1 urges remembering your Creator in your youth, establishing the priorities and disciplines that shape a meaningful life."
         }
     ]

@@ -8,11 +8,11 @@
             "question": "What was the Great Awakening?",
             "options": [
                 "A political movement to overthrow British rule",
-                "A series of spiritual revivals that swept the American colonies in the 1730s-1740s",
+                "A trade agreement between the colonies and France",
                 "A scientific movement promoting new agricultural techniques",
-                "A trade agreement between the colonies and France"
+                "A series of spiritual revivals that swept the American colonies in the 1730s-1740s"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "The Great Awakening was a powerful series of spiritual revivals led by preachers like Jonathan Edwards and George Whitefield that swept through the colonies, calling people to repentance and personal faith in Christ."
         },
         {
@@ -20,11 +20,11 @@
             "question": "What Biblical principle did the Founders apply when they separated the government into three branches?",
             "options": [
                 "The Trinity — three persons in one God",
-                "Isaiah 33:22, which identifies God as judge, lawgiver, and king",
                 "The three patriarchs: Abraham, Isaac, and Jacob",
+                "Isaiah 33:22, which identifies God as judge, lawgiver, and king",
                 "The three days Jonah spent in the whale"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "Isaiah 33:22 identifies God as judge, lawgiver, and king — three roles that the Founders separated into the judicial, legislative, and executive branches because they believed no fallen human being should hold all three powers."
         },
         {
@@ -45,22 +45,22 @@
             "options": [
                 "It declared independence from Britain",
                 "It established the Constitution",
-                "It declared that enslaved people in Confederate states were forever free",
-                "It ended the War of 1812"
+                "It ended the War of 1812",
+                "It declared that enslaved people in Confederate states were forever free"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "The Emancipation Proclamation (January 1, 1863) declared that all enslaved people in Confederate states 'shall be then, thenceforward, and forever free,' transforming the Civil War into an explicit fight for human freedom."
         },
         {
             "id": 5,
             "question": "In his Second Inaugural Address, what did Abraham Lincoln suggest the Civil War represented?",
             "options": [
-                "A simple disagreement over states' rights",
                 "God's judgment upon the entire nation for the sin of slavery",
+                "A simple disagreement over states' rights",
                 "Punishment of the South alone for rebellion",
                 "A test of America's military strength"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Lincoln suggested that the Civil War was God's judgment upon the entire nation — North and South — for the sin of slavery, reflecting the Biblical principle that God judges nations for their sins (Proverbs 14:34)."
         },
         {

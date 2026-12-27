@@ -9,10 +9,10 @@
             "options": [
                 "By keeping the Ten Commandments perfectly",
                 "By being baptized and attending church",
-                "Freely by God's grace through the redemption in Christ Jesus",
-                "By doing more good deeds than bad deeds"
+                "By doing more good deeds than bad deeds",
+                "Freely by God's grace through the redemption in Christ Jesus"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "Romans 3:24 states that sinners are 'justified freely by his grace through the redemption that came by Christ Jesus.' Justification is a free gift of grace, not earned by human works."
         },
         {
@@ -31,12 +31,12 @@
             "id": 3,
             "question": "What is the main message of Galatians?",
             "options": [
-                "Christians must follow all Jewish ceremonial laws",
                 "Salvation is by grace through faith, not by works of the law",
+                "Christians must follow all Jewish ceremonial laws",
                 "Only apostles can interpret Scripture correctly",
                 "Spiritual gifts are more important than love"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Galatians defends the Gospel of grace: salvation is by faith in Christ alone, not by adding works of the law. Paul calls any addition to the Gospel 'a different gospel — which is really no gospel at all' (1:6-7)."
         },
         {
@@ -55,12 +55,12 @@
             "id": 5,
             "question": "Paul wrote Philippians from:",
             "options": [
-                "A vacation retreat in Greece",
-                "The temple in Jerusalem",
                 "A Roman prison",
+                "The temple in Jerusalem",
+                "A vacation retreat in Greece",
                 "His home in Tarsus"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Paul wrote Philippians while imprisoned in Rome (around AD 61-62). Despite being in chains, the letter overflows with joy — demonstrating that true joy depends on Christ, not circumstances."
         },
         {
@@ -81,10 +81,10 @@
             "options": [
                 "Love and joy",
                 "Patience and kindness",
-                "Wealth and popularity",
-                "Faithfulness and self-control"
+                "Faithfulness and self-control",
+                "Wealth and popularity"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "The fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, and self-control. Wealth and popularity are not spiritual fruit — they are worldly measures of success."
         },
         {
@@ -92,11 +92,11 @@
             "question": "Philippians 4:13 ('I can do all things through him who gives me strength') is about:",
             "options": [
                 "Winning every competition or achieving personal goals",
-                "Being content in every circumstance — whether in plenty or in need",
                 "Having supernatural physical power",
+                "Being content in every circumstance — whether in plenty or in need",
                 "Being able to avoid all suffering"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "In context (Philippians 4:11-13), Paul is describing his ability to be content in any situation — abundance or hunger, plenty or want. Christ gives him strength to be at peace regardless of circumstances."
         }
     ]

@@ -7,12 +7,12 @@
             "id": 1,
             "question": "What is the first step of the design thinking process?",
             "options": [
-                "Build a prototype immediately",
                 "Empathize — understand the problem and the people affected",
+                "Build a prototype immediately",
                 "Test your solution on others",
                 "Choose the most expensive materials"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "The design thinking process begins with empathy — deeply understanding the problem and the people who experience it. This ensures that solutions are meaningful and address real needs."
         },
         {
@@ -20,11 +20,11 @@
             "question": "In the scientific method, what is the purpose of a control group?",
             "options": [
                 "To make the experiment more complicated",
-                "To provide a baseline for comparison so you can see the effect of your variable",
                 "To control the temperature of the experiment",
+                "To provide a baseline for comparison so you can see the effect of your variable",
                 "To prove that your hypothesis is correct"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "A control group provides a baseline — a version of the experiment where the independent variable is not changed. This allows you to compare results and determine whether your variable actually caused the observed effect."
         },
         {
@@ -33,22 +33,22 @@
             "options": [
                 "It uses less wire",
                 "It is easier to build",
-                "If one component fails, the others continue to work",
-                "It produces brighter light with fewer batteries"
+                "It produces brighter light with fewer batteries",
+                "If one component fails, the others continue to work"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "In a parallel circuit, each component has its own path back to the power source. If one component fails, the current continues through the other paths, so the remaining components keep working."
         },
         {
             "id": 4,
             "question": "What does the 'rule of thirds' help you do in photography?",
             "options": [
-                "Take exactly three photos of each subject",
-                "Divide your budget into three equal parts for equipment",
                 "Create more dynamic and visually pleasing compositions by placing subjects along grid lines",
+                "Divide your budget into three equal parts for equipment",
+                "Take exactly three photos of each subject",
                 "Use three different light sources for each photo"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "The rule of thirds divides your image into a 3x3 grid. Placing your subject along the grid lines or at their intersections creates a more dynamic and visually interesting composition than simply centering the subject."
         },
         {
@@ -68,11 +68,11 @@
             "question": "According to Proverbs 24:3-4, what three things are needed to build a house?",
             "options": [
                 "Money, materials, and workers",
-                "Wisdom, understanding, and knowledge",
                 "Speed, strength, and skill",
+                "Wisdom, understanding, and knowledge",
                 "Plans, permits, and patience"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "Proverbs 24:3-4 teaches that 'by wisdom a house is built, and through understanding it is established; through knowledge its rooms are filled with rare and beautiful treasures.' These principles apply to all building and design."
         },
         {
@@ -93,10 +93,10 @@
             "options": [
                 "Capturing memories — because photos preserve moments in time",
                 "Drawing with pencils — because photographers must sketch first",
-                "Writing with light — because light is the essential element that creates every photograph",
-                "Painting with colors — because photography is about color balance"
+                "Painting with colors — because photography is about color balance",
+                "Writing with light — because light is the essential element that creates every photograph"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "Photography literally means 'writing with light.' Light is the essential element in every photograph — its quality, direction, and color determine the mood, clarity, and beauty of the image."
         }
     ]

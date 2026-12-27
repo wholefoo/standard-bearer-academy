@@ -8,11 +8,11 @@
             "question": "Which ancient epic contains a flood narrative that parallels the account in Genesis 6-9?",
             "options": [
                 "Homer's Iliad",
-                "The Epic of Gilgamesh",
                 "Virgil's Aeneid",
+                "The Epic of Gilgamesh",
                 "Beowulf"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "The Epic of Gilgamesh from ancient Mesopotamia contains a flood narrative in Tablet XI that closely parallels the Biblical account, with a great flood, survival in a boat, and the sending of birds to find dry land."
         },
         {
@@ -20,11 +20,11 @@
             "question": "In Sophocles' Antigone, what principle does the heroine defend when she defies King Creon?",
             "options": [
                 "The right of women to rule",
-                "The superiority of democratic government",
                 "Divine law is higher than human law",
+                "The superiority of democratic government",
                 "Military power should override civil law"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Antigone defies Creon because she believes divine law — the requirement to bury the dead — is higher than any human decree. This reflects the Biblical principle that God's law is supreme over human authority."
         },
         {
@@ -33,22 +33,22 @@
             "options": [
                 "Faith",
                 "Grace",
-                "Sin",
-                "Wisdom"
+                "Wisdom",
+                "Sin"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "Hamartia is the word used in Romans 3:23 ('all have sinned') and throughout the New Testament for sin. While the Greeks understood it as a tragic error, the Bible reveals it as willful rebellion against God."
         },
         {
             "id": 4,
             "question": "What are the three classical appeals of rhetoric identified by Aristotle?",
             "options": [
-                "Truth, beauty, and goodness",
                 "Ethos, pathos, and logos",
+                "Truth, beauty, and goodness",
                 "Beginning, middle, and end",
                 "Tragedy, comedy, and epic"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "The three appeals are ethos (character/credibility), pathos (emotion), and logos (logic/evidence). Effective communication uses all three in balance."
         },
         {
@@ -56,23 +56,23 @@
             "question": "In Dante's Divine Comedy, why can Virgil guide Dante through Hell and Purgatory but not into Paradise?",
             "options": [
                 "Because Virgil was too old",
-                "Because Virgil represents human reason, which cannot achieve salvation — only divine grace (Beatrice) can",
+                "Because Dante no longer needed a guide",
                 "Because Virgil was afraid of Heaven",
-                "Because Dante no longer needed a guide"
+                "Because Virgil represents human reason, which cannot achieve salvation — only divine grace (Beatrice) can"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Virgil represents the highest achievements of human reason and natural wisdom. But reason alone cannot bring a soul to God — only divine grace, represented by Beatrice, can accomplish what human effort cannot."
         },
         {
             "id": 6,
             "question": "What is the central theme of Milton's Paradise Lost?",
             "options": [
-                "The history of England",
                 "The fall of Satan, the creation of the world, and the Fall of man — justifying God's ways to humanity",
+                "The history of England",
                 "A love story set in ancient Rome",
                 "The life of Jesus Christ"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Milton stated that his purpose was to 'justify the ways of God to men.' Paradise Lost retells the Biblical story of Satan's rebellion, creation, and the Fall of Adam and Eve."
         },
         {
@@ -92,11 +92,11 @@
             "question": "Ivan Karamazov's claim that 'if God does not exist, everything is permitted' argues that without God, what is impossible?",
             "options": [
                 "Scientific progress",
-                "Political freedom",
                 "Objective morality",
+                "Political freedom",
                 "Artistic creativity"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Dostoevsky, through Ivan, argues that without God there is no foundation for objective moral standards. If there is no transcendent moral lawgiver, moral claims become merely subjective preferences."
         },
         {
@@ -116,11 +116,11 @@
             "question": "What does the doctrine of 'common grace' teach about literature written by non-Christians?",
             "options": [
                 "Non-Christian literature has no value and should never be read",
-                "Non-Christian literature is equal to Scripture in authority",
                 "God gives artistic gifts to all people, so non-Christian literature can contain truth and beauty, though mixed with error",
+                "Non-Christian literature is equal to Scripture in authority",
                 "Only literature written after 1500 AD has any value"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Common grace teaches that God gives gifts — including artistic and intellectual gifts — to all people, not only believers. Non-Christian literature can contain genuine truth and beauty because its authors are made in God's image, though their work must be evaluated against Scripture."
         }
     ]

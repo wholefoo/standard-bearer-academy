@@ -6,22 +6,22 @@
         {
             "id": 1,
             "question": "What is a variable in mathematics?",
-            "options": ["A number that never changes", "A letter that represents an unknown number", "A type of equation", "A math operation"],
-            "correct": 1,
+            "options": ["A letter that represents an unknown number", "A number that never changes", "A type of equation", "A math operation"],
+            "correct": 0,
             "explanation": "A variable is a letter (like x or n) that stands for a number we don't know yet."
         },
         {
             "id": 2,
             "question": "If n = 4, what is the value of 3n + 5?",
-            "options": ["12", "17", "35", "20"],
-            "correct": 1,
+            "options": ["12", "20", "35", "17"],
+            "correct": 3,
             "explanation": "Substitute 4 for n: 3(4) + 5 = 12 + 5 = 17."
         },
         {
             "id": 3,
             "question": "Solve for x: x + 7 = 15",
-            "options": ["x = 22", "x = 7", "x = 8", "x = 9"],
-            "correct": 2,
+            "options": ["x = 22", "x = 7", "x = 9", "x = 8"],
+            "correct": 3,
             "explanation": "Subtract 7 from both sides: x = 15 - 7 = 8."
         },
         {
@@ -48,15 +48,15 @@
         {
             "id": 7,
             "question": "What is the point where the x-axis and y-axis cross called?",
-            "options": ["The center", "The origin", "The vertex", "The endpoint"],
-            "correct": 1,
+            "options": ["The center", "The vertex", "The origin", "The endpoint"],
+            "correct": 2,
             "explanation": "The point where the two axes cross is called the origin, and its coordinates are (0, 0)."
         },
         {
             "id": 8,
             "question": "What ordered pair describes a point 4 units right and 3 units up from the origin?",
-            "options": ["(3, 4)", "(4, 3)", "(4, -3)", "(-4, 3)"],
-            "correct": 1,
+            "options": ["(4, 3)", "(3, 4)", "(4, -3)", "(-4, 3)"],
+            "correct": 0,
             "explanation": "Move 4 units right (x = 4) and 3 units up (y = 3), giving the ordered pair (4, 3)."
         }
     ]

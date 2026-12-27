@@ -5,51 +5,59 @@
     "questions": [
         {
             "id": 1,
-            "question": "Which Bible verse describes the three functions of government (judge, lawgiver, king) that inspired the separation of powers?",
-            "options": ["Genesis 1:1", "Isaiah 33:22", "Romans 13:1", "Psalm 119:105"],
-            "correct": 1
+            "question": "Which verse does this lesson compare with the three functions of government?",
+            "options": ["Genesis 1:1", "Romans 13:1", "Isaiah 33:22", "Psalm 119:105"],
+            "correct": 2,
+            "explanation": "Isaiah describes God as judge, lawgiver and king. The lesson uses those roles to illustrate the three functions that our Constitution divides among branches."
         },
         {
             "id": 2,
             "question": "How many members does the United States Senate have?",
-            "options": ["50", "100", "435", "535"],
-            "correct": 1
+            "options": ["100", "50", "435", "535"],
+            "correct": 0,
+            "explanation": "Each state sends two senators regardless of population. Fifty states with two seats each account for one hundred seats."
         },
         {
             "id": 3,
             "question": "What is the primary duty of the President according to the Constitution?",
-            "options": ["To make laws", "To interpret laws", "To faithfully execute the laws", "To declare war"],
-            "correct": 2
+            "options": ["To make laws", "To faithfully execute the laws", "To interpret laws", "To declare war"],
+            "correct": 1,
+            "explanation": "Article II directs the president to see that the laws are faithfully executed. Congress writes laws and the executive branch carries them out."
         },
         {
             "id": 4,
             "question": "What landmark case established the power of judicial review?",
-            "options": ["Brown v. Board of Education", "Marbury v. Madison", "Dred Scott v. Sandford", "McCulloch v. Maryland"],
-            "correct": 1
+            "options": ["Brown v. Board of Education", "Dred Scott v. Sandford", "Marbury v. Madison", "McCulloch v. Maryland"],
+            "correct": 2,
+            "explanation": "In 1803 the Supreme Court declined to apply part of a federal law that conflicted with the Constitution. That is judicial review in action."
         },
         {
             "id": 5,
             "question": "What does the Tenth Amendment protect?",
-            "options": ["Freedom of speech", "The right to bear arms", "Powers reserved to the states and the people", "The right to a fair trial"],
-            "correct": 2
+            "options": ["Freedom of speech", "The right to bear arms", "The right to a fair trial", "Powers reserved to the states and the people"],
+            "correct": 3,
+            "explanation": "Powers the Constitution neither gives the United States nor forbids the states remain with the states or the people. This limits federal authority."
         },
         {
             "id": 6,
             "question": "Which Founder warned that the Constitution was made only for a 'moral and religious people'?",
-            "options": ["Thomas Jefferson", "Benjamin Franklin", "James Madison", "John Adams"],
-            "correct": 3
+            "options": ["John Adams", "Benjamin Franklin", "James Madison", "Thomas Jefferson"],
+            "correct": 0,
+            "explanation": "In his 1798 address to the Massachusetts militia, Adams argued that self-government depends on people exercising moral restraint."
         },
         {
             "id": 7,
             "question": "What is federalism?",
             "options": ["Rule by a king", "The division of power between national and state governments", "Government by judges", "Direct democracy"],
-            "correct": 1
+            "correct": 1,
+            "explanation": "Federalism divides authority between levels of government. Separation of powers divides duties among branches within a government."
         },
         {
             "id": 8,
             "question": "Which president set the precedent of voluntarily leaving office after two terms?",
             "options": ["John Adams", "Thomas Jefferson", "Abraham Lincoln", "George Washington"],
-            "correct": 3
+            "correct": 3,
+            "explanation": "Washington chose to retire after his second term. His example became a tradition long before the Twenty-Second Amendment limited presidential terms."
         }
     ]
 }

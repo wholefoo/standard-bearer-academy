@@ -16,23 +16,23 @@
             "question": "What does 'irreducible complexity' mean in the context of cell biology?",
             "options": [
                 "A system that is too complex for scientists to understand",
-                "A system that requires all its parts to be present simultaneously to function",
+                "A system that can be reduced to simpler components and still work",
                 "A system that becomes more complex over time through mutation",
-                "A system that can be reduced to simpler components and still work"
+                "A system that requires all its parts to be present simultaneously to function"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Irreducible complexity describes systems where removing any single component causes the entire system to cease functioning — evidence that the system could not have evolved gradually."
         },
         {
             "id": 3,
             "question": "What is the role of ATP in the cell?",
             "options": [
-                "It stores genetic information",
                 "It serves as the cell's primary energy currency",
+                "It stores genetic information",
                 "It forms the structural framework of the cell membrane",
                 "It carries oxygen through the bloodstream"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "ATP (adenosine triphosphate) is the primary energy currency of the cell, produced mainly through cellular respiration in the mitochondria."
         },
         {
@@ -40,35 +40,35 @@
             "question": "According to Mendel's Law of Segregation, what happens to alleles during gamete formation?",
             "options": [
                 "Both alleles are passed to every gamete",
-                "Alleles blend together to form a new allele",
                 "The two alleles for each trait separate so each gamete carries only one",
+                "Alleles blend together to form a new allele",
                 "Alleles are randomly mutated before being passed on"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Mendel's Law of Segregation states that the two alleles for each trait separate during gamete formation, so each gamete receives only one allele."
         },
         {
             "id": 5,
             "question": "What are the four nitrogenous bases found in DNA?",
             "options": [
-                "Alanine, Thymine, Cysteine, Glycine",
                 "Adenine, Thymine, Cytosine, Guanine",
+                "Alanine, Thymine, Cysteine, Glycine",
                 "Adenine, Uracil, Cytosine, Guanine",
                 "Arginine, Tryptophan, Cysteine, Glutamine"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "The four bases in DNA are Adenine (A), Thymine (T), Cytosine (C), and Guanine (G). Adenine pairs with Thymine, and Cytosine pairs with Guanine."
         },
         {
             "id": 6,
             "question": "What is the correct sequence of information flow in the Central Dogma of molecular biology?",
             "options": [
-                "Protein → RNA → DNA",
-                "RNA → DNA → Protein",
                 "DNA → RNA → Protein",
+                "RNA → DNA → Protein",
+                "Protein → RNA → DNA",
                 "DNA → Protein → RNA"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "The Central Dogma states that information flows from DNA to RNA (transcription) to protein (translation)."
         },
         {
@@ -77,17 +77,17 @@
             "options": [
                 "The skeletal system",
                 "The integumentary system",
-                "The endocrine system",
-                "The lymphatic system"
+                "The lymphatic system",
+                "The endocrine system"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "The endocrine system produces hormones that regulate many body functions, playing a central role in maintaining homeostasis."
         },
         {
             "id": 8,
             "question": "What is the approximate percentage of energy transferred from one trophic level to the next in an ecosystem?",
-            "options": ["1%", "10%", "50%", "90%"],
-            "correct": 1,
+            "options": ["1%", "50%", "10%", "90%"],
+            "correct": 2,
             "explanation": "Approximately 10% of energy is transferred from one trophic level to the next. The remaining 90% is lost primarily as heat."
         },
         {
@@ -95,11 +95,11 @@
             "question": "According to Genesis 1:24, God created living creatures 'according to their kinds.' How does modern genetics support this concept?",
             "options": [
                 "DNA evidence shows all organisms evolved from a single ancestor",
-                "Genetic variation occurs within kinds, but organisms reproduce after their own kind",
                 "Mutations regularly produce new kinds of organisms",
+                "Genetic variation occurs within kinds, but organisms reproduce after their own kind",
                 "Genetics has disproven the concept of created kinds"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "Genetics shows abundant variation within kinds (such as dog breeds) but organisms consistently reproduce after their own kind, consistent with the Biblical account."
         },
         {
@@ -108,10 +108,10 @@
             "options": [
                 "Humans should avoid using any natural resources",
                 "Humans should exploit the earth for maximum profit",
-                "Humans should exercise responsible dominion over creation as God's stewards",
-                "Humans have no special role in caring for the environment"
+                "Humans have no special role in caring for the environment",
+                "Humans should exercise responsible dominion over creation as God's stewards"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "Biblical stewardship means exercising responsible authority over creation — using resources wisely while caring for and preserving God's creation."
         }
     ]

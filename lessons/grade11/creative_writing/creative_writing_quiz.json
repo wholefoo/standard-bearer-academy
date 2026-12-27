@@ -8,11 +8,11 @@
             "question": "What did J.R.R. Tolkien call the sudden turn from apparent defeat to unexpected victory in a story?",
             "options": [
                 "Deus ex machina",
-                "Eucatastrophe",
+                "Peripeteia",
                 "Denouement",
-                "Peripeteia"
+                "Eucatastrophe"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Tolkien coined the term 'eucatastrophe' to describe the sudden, joyous turn from defeat to victory — a pattern he saw as reflecting the ultimate eucatastrophe of Christ's Resurrection."
         },
         {
@@ -21,10 +21,10 @@
             "options": [
                 "An angel",
                 "A human convert",
-                "A senior demon writing to a junior tempter",
-                "God observing humanity"
+                "God observing humanity",
+                "A senior demon writing to a junior tempter"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "Lewis wrote 'The Screwtape Letters' from the perspective of Screwtape, a senior demon advising his nephew Wormwood on how to tempt a human — inverting the usual perspective to reveal spiritual truths in fresh ways."
         },
         {
@@ -43,24 +43,24 @@
             "id": 4,
             "question": "Which Christian author wrote 'The Pilgrim's Progress,' the most famous allegory in English literature?",
             "options": [
-                "John Milton",
                 "John Bunyan",
+                "John Milton",
                 "George Herbert",
                 "William Blake"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "John Bunyan wrote 'The Pilgrim's Progress' (1678), an allegory of the Christian journey from the City of Destruction to the Celestial City, featuring characters like Christian, Faithful, and Hopeful."
         },
         {
             "id": 5,
             "question": "What warning did Flannery O'Connor give about much Christian fiction?",
             "options": [
-                "It should contain more explicit theology",
                 "It tends toward sentimentality — sanitizing sin and cheapening grace",
+                "It should contain more explicit theology",
                 "It should avoid all depictions of suffering",
                 "It should only be written by clergy"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "O'Connor warned against sentimentality in Christian fiction — the tendency to avoid honest depictions of sin and suffering, which ultimately cheapens grace by making it unnecessary."
         },
         {
@@ -91,12 +91,12 @@
             "id": 8,
             "question": "What is the three-act structure in novel writing?",
             "options": [
-                "Three chapters of equal length",
-                "Three different narrators telling the same story",
                 "Setup, Confrontation, and Resolution",
+                "Three different narrators telling the same story",
+                "Three chapters of equal length",
                 "Introduction, Body, and Conclusion"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "The three-act structure divides a story into Setup (world and characters established, inciting incident), Confrontation (escalating obstacles and character transformation), and Resolution (crisis reaches its peak and is resolved)."
         },
         {
@@ -117,10 +117,10 @@
             "options": [
                 "Have a character deliver a sermon about forgiveness",
                 "Include a Bible verse about forgiveness at the beginning of each chapter",
-                "Create a situation where forgiveness is needed and show characters choosing to forgive at great personal cost",
-                "Write an essay about forgiveness in the novel's preface"
+                "Write an essay about forgiveness in the novel's preface",
+                "Create a situation where forgiveness is needed and show characters choosing to forgive at great personal cost"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "The 'show, don't tell' principle means communicating theme through characters' actions and choices within the story, not through direct statements or sermons. Showing forgiveness in action is more powerful than explaining it."
         }
     ]

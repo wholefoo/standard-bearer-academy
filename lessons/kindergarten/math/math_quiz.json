@@ -6,15 +6,15 @@
         {
             "id": 1,
             "question": "What number comes after 10?",
-            "options": ["9", "11", "20", "15"],
-            "correct": 1,
+            "options": ["11", "9", "20", "15"],
+            "correct": 0,
             "explanation": "11 comes right after 10! It is ten and one more."
         },
         {
             "id": 2,
             "question": "What shape is the sun?",
-            "options": ["Square", "Triangle", "Circle", "Rectangle"],
-            "correct": 2,
+            "options": ["Circle", "Triangle", "Square", "Rectangle"],
+            "correct": 0,
             "explanation": "The sun is shaped like a circle! Circles are round with no corners."
         },
         {
@@ -27,15 +27,15 @@
         {
             "id": 4,
             "question": "What colors are in God's rainbow?",
-            "options": ["Only blue", "Black and white", "Red, orange, yellow, green, blue, and purple", "Only red"],
-            "correct": 2,
+            "options": ["Only blue", "Red, orange, yellow, green, blue, and purple", "Black and white", "Only red"],
+            "correct": 1,
             "explanation": "God's rainbow has many beautiful colors: red, orange, yellow, green, blue, and purple!"
         },
         {
             "id": 5,
             "question": "What does sorting mean?",
-            "options": ["Mixing everything up", "Putting things in groups", "Throwing things away", "Counting to 10"],
-            "correct": 1,
+            "options": ["Mixing everything up", "Counting to 10", "Throwing things away", "Putting things in groups"],
+            "correct": 3,
             "explanation": "Sorting means putting things in groups — by color, size, or shape. God is a God of order!"
         }
     ]

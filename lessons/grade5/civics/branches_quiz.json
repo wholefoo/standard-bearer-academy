@@ -5,51 +5,59 @@
     "questions": [
         {
             "id": 1,
-            "question": "Which Bible verse inspired the Founders' idea of three branches of government?",
-            "options": ["Genesis 1:1", "Isaiah 33:22", "John 3:16", "Psalm 23:1"],
-            "correct": 1
+            "question": "Which verse names God as judge, lawgiver and king?",
+            "options": ["Genesis 1:1", "Psalm 23:1", "John 3:16", "Isaiah 33:22"],
+            "correct": 3,
+            "explanation": "Isaiah calls the Lord our judge, lawgiver and king. The lesson compares these roles with judging, making laws and carrying them out."
         },
         {
             "id": 2,
             "question": "Which branch of government is responsible for making the laws?",
-            "options": ["Executive Branch", "Judicial Branch", "Legislative Branch", "Military Branch"],
-            "correct": 2
+            "options": ["Legislative Branch", "Judicial Branch", "Executive Branch", "Military Branch"],
+            "correct": 0,
+            "explanation": "Congress makes federal laws. Its two chambers must agree on a bill before sending it to the president."
         },
         {
             "id": 3,
-            "question": "How many justices serve on the Supreme Court?",
-            "options": ["5", "7", "9", "12"],
-            "correct": 2
+            "question": "How many seats are on the U.S. Supreme Court today?",
+            "options": ["5", "9", "7", "12"],
+            "correct": 1,
+            "explanation": "One chief justice and eight associate justices make nine seats. Congress sets the number by law."
         },
         {
             "id": 4,
             "question": "What is the President's main job?",
-            "options": ["To make laws", "To interpret laws", "To enforce laws", "To write the Constitution"],
-            "correct": 2
+            "options": ["To make laws", "To interpret laws", "To write the Constitution", "To enforce laws"],
+            "correct": 3,
+            "explanation": "The president leads the executive branch. Federal departments help carry out the laws passed by Congress."
         },
         {
             "id": 5,
             "question": "What are the two parts of Congress?",
-            "options": ["The Supreme Court and the Cabinet", "The Senate and the House of Representatives", "The President and the Vice President", "The Army and the Navy"],
-            "correct": 1
+            "options": ["The Supreme Court and the Cabinet", "The President and the Vice President", "The Senate and the House of Representatives", "The Army and the Navy"],
+            "correct": 2,
+            "explanation": "The Senate gives each state two seats. Seats in the House are divided among states according to population."
         },
         {
             "id": 6,
             "question": "What is the system called that prevents any branch from having too much power?",
             "options": ["Separation of church and state", "Checks and balances", "The Bill of Rights", "Federalism"],
-            "correct": 1
+            "correct": 1,
+            "explanation": "A president can veto a bill, and Congress can override that veto with enough votes. Each can check the other."
         },
         {
             "id": 7,
             "question": "What are the first three words of the Constitution?",
-            "options": ["In God's name", "We the People", "Congress shall make", "The President shall"],
-            "correct": 1
+            "options": ["We the People", "In God's name", "Congress shall make", "The President shall"],
+            "correct": 0,
+            "explanation": "The opening words of the Preamble tell us that the people are the source of the government's authority."
         },
         {
             "id": 8,
             "question": "Why did the Founders divide power among three branches?",
             "options": ["Because they liked the number three", "Because the Bible has three testaments", "Because they believed no one person should have too much power", "Because England had three kings"],
-            "correct": 2
+            "correct": 2,
+            "explanation": "Dividing the work makes it harder for one person or group to make, enforce and judge laws alone."
         }
     ]
 }

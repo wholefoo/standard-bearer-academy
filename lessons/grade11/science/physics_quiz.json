@@ -9,24 +9,24 @@
             "id": 1,
             "question": "Newton's First Law of Motion states that an object at rest stays at rest, and an object in motion stays in motion with constant velocity, unless acted upon by what?",
             "options": [
-                "An internal force",
                 "An unbalanced external force",
+                "An internal force",
                 "Gravity only",
                 "Friction only"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Newton's First Law (the Law of Inertia) states that an object's state of motion changes only when an unbalanced external force acts upon it."
         },
         {
             "id": 2,
             "question": "According to Newton's Second Law, if you double the net force on an object while keeping its mass constant, what happens to its acceleration?",
             "options": [
-                "It stays the same",
-                "It is halved",
                 "It doubles",
+                "It is halved",
+                "It stays the same",
                 "It quadruples"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "F = ma shows that acceleration is directly proportional to force. Doubling the force doubles the acceleration when mass remains constant."
         },
         {
@@ -59,10 +59,10 @@
             "options": [
                 "Isaac Newton",
                 "Albert Einstein",
-                "Michael Faraday",
-                "Galileo Galilei"
+                "Galileo Galilei",
+                "Michael Faraday"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "Michael Faraday discovered electromagnetic induction — that a changing magnetic field produces a voltage and current in a conductor. This principle underlies electric generators and transformers."
         },
         {
@@ -70,11 +70,11 @@
             "question": "According to Ohm's Law, if a circuit has a voltage of 12V and a resistance of 4Ω, what is the current?",
             "options": [
                 "48 A",
-                "3 A",
+                "16 A",
                 "0.33 A",
-                "16 A"
+                "3 A"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Ohm's Law states V = IR. Solving for I: I = V/R = 12V / 4Ω = 3 A."
         },
         {
@@ -106,11 +106,11 @@
             "question": "Kinetic energy is calculated using the formula KE = ½mv². If you double the velocity of an object, its kinetic energy:",
             "options": [
                 "Doubles",
-                "Triples",
                 "Quadruples",
+                "Triples",
                 "Stays the same"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Because kinetic energy depends on the square of velocity (v²), doubling the velocity quadruples the kinetic energy: ½m(2v)² = ½m(4v²) = 4(½mv²)."
         },
         {
@@ -118,11 +118,11 @@
             "question": "Which of the following best explains why many early physicists like Newton, Faraday, and Joule saw no conflict between their faith and their science?",
             "options": [
                 "They kept their faith and science completely separate",
-                "They believed that studying nature's laws was a way to understand the mind of the Creator",
+                "Science had not yet advanced enough to challenge faith",
                 "They did not take their faith seriously",
-                "Science had not yet advanced enough to challenge faith"
+                "They believed that studying nature's laws was a way to understand the mind of the Creator"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Scientists like Newton, Faraday, and Joule believed that a rational God created a rational universe with discoverable laws. They saw scientific investigation as a form of worship — thinking God's thoughts after Him."
         }
     ]

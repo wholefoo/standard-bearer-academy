@@ -4,6 +4,11 @@ Flask app serving a K-12 Christian homeschool curriculum. Read `replit.md` for t
 architecture, content format and worldview guidelines for lessons, and `README.md`
 for more detail on tests. Unfinished work is listed in `BACKLOG.md`.
 
+For curriculum changes, read CURRICULUM_REVIEW.md, update the inventory with
+`uv run --locked python curriculum_audit.py --write` and inspect changes to
+coverage and correct choices. Preserve the source revision with historical
+reports. Answer indices describe the quiz version used for that attempt.
+
 ## Setup
 
 Needs Git, Python 3.11 or newer, [uv](https://docs.astral.sh/uv/) and PostgreSQL.

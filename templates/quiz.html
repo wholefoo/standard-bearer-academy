@@ -55,6 +55,8 @@
             {% endif %}
 {% endblock %}
         </div>
+        <button type="button" id="shuffleChoices" class="btn btn-primary btn-sm" style="margin-bottom: 1rem;">Shuffle choices before starting</button>
+        <span id="shuffleStatus" role="status"></span>
         <form id="quizForm">
             {% for q in questions %}
             <div class="question-card" data-question-id="{{ q.id }}">
@@ -126,6 +128,20 @@ const gradingTimeoutMs = 15000;
 
 {% endblock %}
 const gapNavigation = document.getElementById('gapNavigation');
+const shuffle = document.getElementById('shuffleChoices');
+shuffle.addEventListener('click', () => {
+    // Move whole labels. Radio values keep their source indices for grading and retries.
+    for (const card of questionCards) {
+        const group = card.querySelector('.options');
+        const labels = Array.from(group.querySelectorAll('.option-label'));
+        for (let i = labels.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [labels[i], labels[j]] = [labels[j], labels[i]];
+        }
+        group.append(...labels);
+    }
+    document.getElementById('shuffleStatus').textContent = 'Choices shuffled.';
+});
 
 function showRemaining(missing, target) {
     for (const card of questionCards) {
@@ -166,6 +182,7 @@ document.getElementById('nextUnanswered').addEventListener('click', function() {
 });
 
 quizForm.addEventListener('change', function(event) {
+    shuffle.disabled = true;
     if (gapNavigation.hidden) return;
     updateGaps(event.target.closest('.question-card'), false);
 });
@@ -319,6 +336,7 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
     if (!attempts.has(answerKey)) attempts.set(answerKey, crypto.randomUUID());
 {% endblock %}
     const choices = quizForm.querySelectorAll('input[type="radio"]');
+    shuffle.disabled = true;
     for (const choice of choices) choice.disabled = true;
     this.disabled = true;
     this.textContent = 'Submitting…';
@@ -343,7 +361,8 @@ document.getElementById('submitQuiz').addEventListener('click', function() {
             const card = cardsById.get(String(r.id));
             const options = card.querySelectorAll('.option-label');
 
-            options.forEach((opt, idx) => {
+            options.forEach(opt => {
+                const idx = Number(opt.querySelector('input').value);
                 if (idx === r.correct_answer) {
                     opt.classList.add('correct');
                 } else if (idx === r.user_answer && !r.correct) {

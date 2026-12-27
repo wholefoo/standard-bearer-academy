@@ -8,23 +8,23 @@
             "question": "According to the Bible, why did God confuse the languages at the Tower of Babel?",
             "options": [
                 "Because the people were building a tower to honor God",
-                "Because the people were rebelling against God's command to fill the earth and were trying to make a name for themselves",
                 "Because the people spoke too many languages already",
+                "Because the people were rebelling against God's command to fill the earth and were trying to make a name for themselves",
                 "Because God wanted to destroy the tower for safety reasons"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "In Genesis 11:4, the people wanted to make a name for themselves and avoid being scattered — directly disobeying God's command to fill the earth. God confused their languages to scatter them and accomplish His purpose."
         },
         {
             "id": 2,
             "question": "What was God's purpose in sending the ten plagues upon Egypt?",
             "options": [
-                "To punish the Egyptian people for being wealthy",
                 "To demonstrate His power over the false gods of Egypt and deliver His people from slavery",
+                "To punish the Egyptian people for being wealthy",
                 "To destroy Egypt permanently",
                 "To teach Moses how to perform magic"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Each plague targeted a specific Egyptian god, demonstrating that the God of Israel is the one true God. God told Pharaoh, 'I have raised you up for this very purpose, that I might show you my power' (Exodus 9:16)."
         },
         {
@@ -33,10 +33,10 @@
             "options": [
                 "That Abraham would become the king of Egypt",
                 "That Abraham would live forever on earth",
-                "That Abraham would become a great nation and that all peoples on earth would be blessed through him",
-                "That Abraham would conquer the Roman Empire"
+                "That Abraham would conquer the Roman Empire",
+                "That Abraham would become a great nation and that all peoples on earth would be blessed through him"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "God promised Abraham a land, numerous descendants, and that through his offspring all nations would be blessed — a promise ultimately fulfilled through Jesus Christ."
         },
         {
@@ -56,11 +56,11 @@
             "question": "How did Alexander the Great's conquests providentially prepare the world for the spread of the Gospel?",
             "options": [
                 "He converted to Christianity and made it the official religion",
-                "He spread Greek language and culture throughout the known world, creating conditions for the Gospel to spread easily",
+                "He built churches throughout his empire",
                 "He translated the Bible into Greek himself",
-                "He built churches throughout his empire"
+                "He spread Greek language and culture throughout the known world, creating conditions for the Gospel to spread easily"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Alexander spread the Greek language throughout the Mediterranean world and Near East. This common language later allowed the New Testament to be written in Greek and understood by people across the Roman Empire."
         },
         {
@@ -91,12 +91,12 @@
             "id": 8,
             "question": "After the fall of Rome, who preserved literacy, learning, and civilization in Europe?",
             "options": [
-                "The Roman Senate, which continued to meet in secret",
-                "The barbarian tribes who conquered Rome",
                 "The Christian Church, especially monks in monasteries who copied texts and established schools",
+                "The barbarian tribes who conquered Rome",
+                "The Roman Senate, which continued to meet in secret",
                 "Greek philosophers who rebuilt their academies"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "After Rome fell, the Christian Church preserved learning by copying manuscripts, establishing schools and hospitals, providing leadership in communities, and sending missionaries to spread both the Gospel and civilization throughout Europe."
         }
     ]

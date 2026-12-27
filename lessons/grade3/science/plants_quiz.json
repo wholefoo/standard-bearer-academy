@@ -13,29 +13,29 @@
         {
             "id": 2,
             "question": "What is the main job of a plant's roots?",
-            "options": ["To make flowers", "To absorb water and hold the plant in the soil", "To catch sunlight", "To make seeds"],
-            "correct": 1,
+            "options": ["To absorb water and hold the plant in the soil", "To make flowers", "To catch sunlight", "To make seeds"],
+            "correct": 0,
             "explanation": "Roots absorb water and nutrients from the soil and anchor the plant firmly in the ground."
         },
         {
             "id": 3,
             "question": "What three things does a plant need for photosynthesis?",
-            "options": ["Soil, darkness, and wind", "Sunlight, water, and carbon dioxide", "Rain, snow, and ice", "Rocks, sand, and mud"],
-            "correct": 1,
+            "options": ["Sunlight, water, and carbon dioxide", "Soil, darkness, and wind", "Rain, snow, and ice", "Rocks, sand, and mud"],
+            "correct": 0,
             "explanation": "Plants use sunlight, water, and carbon dioxide to make sugar (food) through photosynthesis."
         },
         {
             "id": 4,
             "question": "What gas do plants produce during photosynthesis that we need to breathe?",
-            "options": ["Carbon dioxide", "Nitrogen", "Oxygen", "Helium"],
-            "correct": 2,
+            "options": ["Carbon dioxide", "Nitrogen", "Helium", "Oxygen"],
+            "correct": 3,
             "explanation": "Plants produce oxygen as a bonus during photosynthesis — the very air we need to breathe!"
         },
         {
             "id": 5,
             "question": "What is a habitat?",
-            "options": ["A type of plant", "A place where plants and animals live", "A kind of food chain", "A part of a flower"],
-            "correct": 1,
+            "options": ["A type of plant", "A kind of food chain", "A place where plants and animals live", "A part of a flower"],
+            "correct": 2,
             "explanation": "A habitat is a place where plants and animals live that provides them with food, water, and shelter."
         },
         {
@@ -48,8 +48,8 @@
         {
             "id": 7,
             "question": "What do decomposers do in a food chain?",
-            "options": ["They eat only plants", "They hunt other animals", "They break down dead things and return nutrients to the soil", "They make food from sunlight"],
-            "correct": 2,
+            "options": ["They eat only plants", "They hunt other animals", "They make food from sunlight", "They break down dead things and return nutrients to the soil"],
+            "correct": 3,
             "explanation": "Decomposers like mushrooms and worms break down dead plants and animals, returning nutrients to the soil so new plants can grow."
         },
         {

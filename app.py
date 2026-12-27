@@ -512,7 +512,7 @@ def llms_txt():
     content = f"""# Standard Bearer Academy
 
 ## About
-Standard Bearer Academy is a comprehensive K-12 homeschool learning management system (LMS) offering {stats['course_count']} courses across {len(SUBJECTS)} subjects, all from a conservative, Judeo-Evangelical Christian, Creation-based (Young Earth/Biblical) worldview.
+Standard Bearer Academy is a Christian homeschool resource offering {stats['course_count']} courses across {len(SUBJECTS)} subjects, all from a conservative, Judeo-Evangelical Christian, Creation-based (Young Earth/Biblical) worldview.
 
 ## Contact
 - Email: boundlessvolumes@gmail.com

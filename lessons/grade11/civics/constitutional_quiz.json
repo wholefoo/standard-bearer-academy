@@ -7,56 +7,61 @@
             "id": 1,
             "question": "What is originalism in constitutional interpretation?",
             "options": [
-                "The belief that the Constitution should evolve with changing social values",
                 "The approach that interprets the Constitution according to the original meaning understood by those who wrote and ratified it",
+                "The belief that the Constitution should evolve with changing social values",
                 "The idea that only the original thirteen states have constitutional rights",
                 "The theory that the Constitution is outdated and should be replaced"
             ],
-            "correct": 1
+            "correct": 0,
+            "explanation": "An originalist asks what the constitutional text meant when adopted. Evidence can include contemporary usage and ratification debates rather than a present-day policy preference."
         },
         {
             "id": 2,
-            "question": "What does the First Amendment's Establishment Clause originally prohibit?",
+            "question": "Which federal action does this lesson identify as a concern behind the Establishment Clause?",
             "options": [
                 "Any mention of God in public life",
                 "Prayer in any government building",
                 "The federal government from establishing a national church or preferring one denomination over another",
                 "Religious organizations from participating in politics"
             ],
-            "correct": 2
+            "correct": 2,
+            "explanation": "The clause addresses laws of Congress respecting religious establishment. The lesson emphasizes the danger of a federally favored church, distinct from an individual's free exercise."
         },
         {
             "id": 3,
             "question": "In District of Columbia v. Heller (2008), the Supreme Court held that the Second Amendment protects:",
             "options": [
                 "Only the right of state militias to bear arms",
-                "An individual right to possess firearms unconnected with militia service",
+                "Only the right to own hunting weapons",
                 "The right to bear arms only during wartime",
-                "Only the right to own hunting weapons"
+                "An individual right to possess firearms unconnected with militia service"
             ],
-            "correct": 1
+            "correct": 3,
+            "explanation": "The Court distinguished an individual right from a requirement to serve in a militia. The case concerned possession of a handgun for self-defense in the home."
         },
         {
             "id": 4,
-            "question": "Which Bible verse is often cited as the inspiration for the separation of powers in the U.S. Constitution?",
+            "question": "Which verse describes the Lord as judge, lawgiver and king?",
             "options": [
                 "Genesis 1:1",
-                "John 3:16",
                 "Isaiah 33:22",
+                "John 3:16",
                 "Romans 8:28"
             ],
-            "correct": 2
+            "correct": 1,
+            "explanation": "Isaiah describes the Lord as judge, lawgiver and king. This is a biblical analogy for governmental functions, not documentary proof of the Framers' sources."
         },
         {
             "id": 5,
-            "question": "The Tenth Amendment reserves powers not delegated to the federal government to:",
+            "question": "Where does the Tenth Amendment reserve powers neither delegated to the United States nor prohibited to the states?",
             "options": [
                 "The President",
                 "The Supreme Court",
                 "The States respectively, or to the people",
                 "Federal agencies"
             ],
-            "correct": 2
+            "correct": 2,
+            "explanation": "The reservation also excludes powers that the Constitution prohibits the states from exercising. Read both conditions before assigning a power to a state."
         },
         {
             "id": 6,
@@ -64,32 +69,35 @@
             "options": [
                 "The President can veto Supreme Court decisions",
                 "Congress has unlimited legislative power",
-                "The courts have the power of judicial review — to declare laws unconstitutional",
-                "States can nullify federal laws"
+                "States can nullify federal laws",
+                "The courts have the power of judicial review — to declare laws unconstitutional"
             ],
-            "correct": 2
+            "correct": 3,
+            "explanation": "The Court reasoned that the Constitution takes priority over a conflicting statute. Deciding which rule controls a case is the core of judicial review."
         },
         {
             "id": 7,
             "question": "Madison wrote in Federalist No. 51 that 'ambition must be made to counteract ambition.' This reflects the Framers' belief in:",
             "options": [
-                "The essential goodness of human nature",
                 "The sinfulness of human nature and the need to check power with power",
+                "The essential goodness of human nature",
                 "The superiority of monarchy over democracy",
                 "The importance of political parties"
             ],
-            "correct": 1
+            "correct": 0,
+            "explanation": "Madison proposed giving each department the means and incentives to resist encroachment. The course connects that institutional safeguard to a biblical view of human fallibility."
         },
         {
             "id": 8,
-            "question": "What is the 'administrative state' and why is it considered a constitutional problem?",
+            "question": "What combination of powers concerns critics of the administrative state?",
             "options": [
-                "The state governments that administer local laws — it's not a problem",
                 "The network of federal agencies that combine legislative, executive, and judicial powers in unelected bodies",
+                "The state governments that administer local laws — it's not a problem",
                 "The administrative offices within Congress — it's an efficient system",
                 "The President's cabinet — it's authorized by Article II"
             ],
-            "correct": 1
+            "correct": 0,
+            "explanation": "Critics argue that writing rules, enforcing them and deciding disputes within one agency can weaken checks among branches. The issue is the concentration of functions."
         },
         {
             "id": 9,
@@ -100,7 +108,8 @@
                 "Religion and morality",
                 "Foreign alliances and trade agreements"
             ],
-            "correct": 2
+            "correct": 2,
+            "explanation": "Washington linked private moral habits to public trust. His example of oaths in court illustrates how the reliability of witnesses affects civil society."
         },
         {
             "id": 10,
@@ -111,7 +120,8 @@
                 "To reduce paperwork for judges",
                 "To allow searches only during business hours"
             ],
-            "correct": 1
+            "correct": 1,
+            "explanation": "The Fourth Amendment requires warrants to identify the place and the people or things sought. Particularity limits the discretion of officials conducting the search."
         }
     ]
 }

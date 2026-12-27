@@ -6,15 +6,15 @@
         {
             "id": 1,
             "question": "A is for ___. Who was the first man God made?",
-            "options": ["David", "Adam", "Eden", "Bethlehem"],
-            "correct": 1,
+            "options": ["David", "Eden", "Adam", "Bethlehem"],
+            "correct": 2,
             "explanation": "A is for Adam! God made Adam, the very first man, from the dust of the ground (Genesis 2:7)."
         },
         {
             "id": 2,
             "question": "B is for ___. Where was baby Jesus born?",
-            "options": ["Eden", "Creation", "Bethlehem", "Adam"],
-            "correct": 2,
+            "options": ["Eden", "Bethlehem", "Creation", "Adam"],
+            "correct": 1,
             "explanation": "B is for Bethlehem! Baby Jesus was born in the town of Bethlehem (Matthew 2:1)."
         },
         {
@@ -34,8 +34,8 @@
         {
             "id": 5,
             "question": "E is for ___. What was the name of God's beautiful garden?",
-            "options": ["Bethlehem", "Adam", "Eden", "Creation"],
-            "correct": 2,
+            "options": ["Bethlehem", "Eden", "Adam", "Creation"],
+            "correct": 1,
             "explanation": "E is for Eden! The Garden of Eden was the beautiful garden God made for Adam and Eve (Genesis 2:8)."
         }
     ]

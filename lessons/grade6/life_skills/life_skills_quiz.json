@@ -8,11 +8,11 @@
             "question": "According to Galatians 6:5, what does God expect from each person?",
             "options": [
                 "That others will carry your burdens for you",
-                "That each person should carry their own load",
+                "That responsibility is optional for believers",
                 "That only adults need to be responsible",
-                "That responsibility is optional for believers"
+                "That each person should carry their own load"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Galatians 6:5 teaches that each person should carry their own load, meaning God calls everyone to take personal responsibility for their actions and duties."
         },
         {
@@ -45,22 +45,22 @@
             "options": [
                 "As quickly as possible",
                 "However you feel like doing them",
-                "In a fitting and orderly way",
-                "Only when you are told to"
+                "Only when you are told to",
+                "In a fitting and orderly way"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "1 Corinthians 14:40 teaches that everything should be done in a fitting and orderly way. God is a God of order, and organizing our lives reflects His character."
         },
         {
             "id": 5,
             "question": "What is the foundation of good manners according to Luke 6:31?",
             "options": [
-                "Following a long list of rules",
                 "Doing to others as you would have them do to you",
+                "Following a long list of rules",
                 "Always agreeing with everyone",
                 "Being quiet and staying out of the way"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "The Golden Rule — treating others as you want to be treated — is the foundation of all good manners. Courtesy flows naturally from a heart that values others."
         },
         {
@@ -68,11 +68,11 @@
             "question": "What does SMART stand for in goal setting?",
             "options": [
                 "Simple, Meaningful, Active, Reasonable, Temporary",
-                "Specific, Measurable, Achievable, Relevant, Time-bound",
                 "Strong, Motivated, Ambitious, Reliable, Tough",
+                "Specific, Measurable, Achievable, Relevant, Time-bound",
                 "Spiritual, Moral, Attentive, Respectful, Thankful"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "SMART goals are Specific, Measurable, Achievable, Relevant, and Time-bound. This framework helps turn vague wishes into clear, actionable plans."
         },
         {
@@ -91,12 +91,12 @@
             "id": 8,
             "question": "According to Proverbs 16:3, what should we do with our plans and goals?",
             "options": [
-                "Keep them secret from everyone",
-                "Only set goals that are easy to achieve",
                 "Commit them to the Lord and trust Him to establish them",
+                "Only set goals that are easy to achieve",
+                "Keep them secret from everyone",
                 "Abandon all planning and just see what happens"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Proverbs 16:3 tells us to commit our plans to the Lord and trust Him to establish them. Goal setting is important, but we should always invite God into the process and trust His guidance."
         }
     ]

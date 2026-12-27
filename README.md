@@ -1,12 +1,16 @@
 # Standard Bearer Academy
 
-A comprehensive K-12 Homeschool Learning Management System (LMS) built with Python/Flask, featuring **115 courses** and **675 lessons and 115 course quizzes** across **10 subjects**, all rooted in a conservative, Judeo-Evangelical Christian, Creation-based (Young Earth/Biblical) worldview.
+A collection of short Christian homeschool units built with Python/Flask, featuring **115 courses**, **675 lessons** and **115 practice quizzes** across **10 subjects**, all rooted in a conservative, Judeo-Evangelical Christian, Creation-based (Young Earth/Biblical) worldview.
 
 For the static curriculum ZIP, see [Build and verify a static release](STATIC_RELEASE.md). The instructions below also cover the separate Flask application.
 
 > *"Train up a child in the way he should go; even when he is old he will not depart from it."* — Proverbs 22:6
 
-The platform is currently in **public beta** — the entire curriculum is freely accessible for review, with no login required.
+The free static site is hosted on **AI OS Web Studio**. The owner uses
+**Update from ZIP** and **Re-publish**. The Replit deployment has ended.
+Public practice runs in the browser without accounts or saved progress.
+The optional family features below belong to the separate Flask application.
+Public enrollment remains closed pending #148 and #149.
 
 ---
 
@@ -30,7 +34,7 @@ The platform is currently in **public beta** — the entire curriculum is freely
 - **115 courses** spanning PreK through 12th Grade across 10 subjects
 - **905 JSON files for courses, lessons and quizzes** with automatic course discovery
 - **Interactive quizzes** with instant scoring, detailed explanations, and unlimited retakes
-- **Student profiles** with separate PostgreSQL quiz histories
+- **Local Flask application only** — student profiles and PostgreSQL quiz histories
 - **Responsive design** that works on desktop, laptop, tablet, and mobile
 - **25-question FAQ** organized into 6 categories with accordion behavior
 - **Full SEO/AEO/GEO/SMO optimization** — structured data, sitemap, social cards, and AI crawler support
@@ -41,7 +45,13 @@ The platform is currently in **public beta** — the entire curriculum is freely
 
 ## Curriculum
 
-### Grade Levels (15 total)
+The current units supplement instruction. Plan additional practice and assessment
+for a full year. See the [inventory](CURRICULUM_INVENTORY.md) and
+[editorial guide](CURRICULUM_REVIEW.md). To refresh the report after a content
+change, run `uv run --locked python curriculum_audit.py --write` and review the diff.
+The source and report stay outside the release ZIP.
+
+### Grade Levels (14 total)
 PreK, Kindergarten, and 1st through 12th Grade.
 
 ### Subjects (10 total)
@@ -98,7 +108,8 @@ templates/
   course.html               # Course page listing lessons
   lesson.html               # Lesson detail (elementary format)
   lesson_civics.html        # Lesson detail (middle/high school format)
-  quiz.html                 # Interactive quiz with scoring
+  quiz.html                 # Interactive quiz with optional shuffling
+  static_quiz.html          # Browser-only grading
   about.html                # About Us page
   privacy.html              # Privacy Policy page
   terms.html                # Terms of Use page
@@ -257,7 +268,7 @@ python -m unittest discover -s tests/browser -v
 
 The browser test starts its own temporary Flask server and blocks score submissions.
 
-### Replit application smoke test
+### Local Gunicorn smoke test using the historical Replit command
 
 Run the Gunicorn smoke test separately from the syntax-only `npm run build`:
 
@@ -308,7 +319,7 @@ Lessons are stored as JSON files in `lessons/<grade>/<subject>/`. Each course in
 - **Meta tags** — unique title, description, keywords, canonical URL on every page
 - **Structured data (JSON-LD)** — EducationalOrganization, WebSite (with SearchAction), FAQPage, Course, LearningResource, Quiz, CollectionPage, BreadcrumbList
 - **Open Graph & Twitter cards** — including a custom 1200×630 branded social share image
-- **Dynamic XML sitemap** — `/sitemap.xml` with 5,500+ URLs, auto-generated from content
+- **Dynamic XML sitemap** — `/sitemap.xml` generated from the catalog and public pages
 - **AI crawler support** — `/robots.txt` permits 14 AI bots; `/llms.txt` and `/llms-full.txt` provide structured summaries and the full course catalog for AI systems
 
 ---

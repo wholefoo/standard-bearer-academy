@@ -8,23 +8,23 @@
             "question": "According to Flannery O'Connor, what is the writer's primary business?",
             "options": [
                 "To entertain as many readers as possible",
-                "To contemplate experience, not to be merged in it",
+                "To imitate the style of famous authors",
                 "To write as quickly as possible without revision",
-                "To imitate the style of famous authors"
+                "To contemplate experience, not to be merged in it"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "O'Connor emphasized that the writer's task is to contemplate experience — to step back from life and observe it with attentiveness and craft, rather than being swept along by it unreflectively. This contemplative posture is essential for producing meaningful, insightful writing."
         },
         {
             "id": 2,
             "question": "What is the difference between macro-revision and micro-revision?",
             "options": [
-                "Macro-revision fixes spelling; micro-revision fixes plot",
                 "Macro-revision addresses structure and meaning; micro-revision addresses sentences and word choice",
+                "Macro-revision fixes spelling; micro-revision fixes plot",
                 "Macro-revision is done by editors; micro-revision is done by writers",
                 "There is no meaningful difference between them"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Macro-revision addresses big-picture elements — plot structure, thesis clarity, character consistency, logical flow, and overall purpose. Micro-revision focuses on the craft of individual sentences, word choices, grammar, and style. Effective revision works from macro to micro."
         },
         {
@@ -44,11 +44,11 @@
             "question": "What makes a personal statement effective?",
             "options": [
                 "Listing every accomplishment and award chronologically",
-                "Using as many impressive vocabulary words as possible",
                 "Focusing on one or two key experiences told with authenticity and specific detail",
+                "Using as many impressive vocabulary words as possible",
                 "Avoiding any mention of personal challenges or struggles"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Strong personal statements focus on specific experiences told with authenticity and vivid detail. They use narrative techniques — scenes, dialogue, sensory detail — to show rather than tell. They reveal character through story rather than through lists of accomplishments."
         },
         {
@@ -67,12 +67,12 @@
             "id": 6,
             "question": "How did Annie Dillard's Pilgrim at Tinker Creek model the Christian approach to creative nonfiction?",
             "options": [
-                "By ignoring the natural world to focus on theology",
                 "By finding God's presence and theological meaning through close observation of the natural world",
+                "By ignoring the natural world to focus on theology",
                 "By writing fiction disguised as nonfiction",
                 "By arguing that nature is meaningless without human interpretation"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Dillard's Pilgrim at Tinker Creek demonstrates how careful observation of the natural world — creek water, insects, seasonal changes — can reveal God's presence and theological truth. She models the creative nonfiction writer's ability to find the sacred in the ordinary through attentive, faithful observation."
         },
         {
@@ -80,11 +80,11 @@
             "question": "According to the parable of the talents (Matthew 25:14-30), what is the spiritual danger of refusing to share your writing gifts?",
             "options": [
                 "There is no spiritual dimension to sharing creative work",
-                "Burying your talent out of fear is a failure of stewardship that displeases God",
+                "God is pleased when we protect our gifts by keeping them hidden",
                 "Only professional writers have an obligation to share their work",
-                "God is pleased when we protect our gifts by keeping them hidden"
+                "Burying your talent out of fear is a failure of stewardship that displeases God"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "In the parable, the servant who buried his talent out of fear was condemned as 'wicked and lazy.' This teaches that God expects faithful stewardship of the gifts He gives — including creative talent. Hiding your writing gifts out of fear or perfectionism is a failure to steward what God has entrusted to you."
         },
         {
@@ -104,23 +104,23 @@
             "question": "What did Dorothy Sayers argue about human creativity in The Mind of the Maker?",
             "options": [
                 "That creativity is only for artists and not relevant to ordinary people",
-                "That human creativity is a meaningless evolutionary byproduct",
                 "That the creative impulse reflects God's own nature — we create because we are made in the image of a Creator",
+                "That human creativity is a meaningless evolutionary byproduct",
                 "That human creativity is superior to God's creative work"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Sayers argued that creativity is a fundamental reflection of the imago Dei — the image of God in humanity. Since the first thing Scripture reveals about God is that He is a Creator (Genesis 1:1), the human desire and ability to create is not accidental but a participation in God's own creative nature."
         },
         {
             "id": 10,
             "question": "What is the most important quality for sustaining a lifelong writing practice?",
             "options": [
-                "Natural talent that requires no effort or discipline",
-                "Fame and publication success to stay motivated",
                 "Faithful perseverance — maintaining the discipline of writing through every season of life",
+                "Fame and publication success to stay motivated",
+                "Natural talent that requires no effort or discipline",
                 "Waiting for inspiration to strike before writing anything"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "The writers who leave the greatest legacy are those who persevere — writing through busy seasons and quiet ones, through success and rejection. Faithful perseverance, rooted in the understanding that writing is a calling from God, sustains the writing life far more effectively than talent, fame, or sporadic inspiration."
         }
     ]

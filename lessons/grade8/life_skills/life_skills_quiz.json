@@ -9,11 +9,11 @@
             "question": "What is the most important rule of budgeting?",
             "options": [
                 "Always buy the cheapest option",
-                "Do not spend more than you earn",
+                "Only use cash, never cards",
                 "Save all your money and never spend it",
-                "Only use cash, never cards"
+                "Do not spend more than you earn"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "The fundamental rule of budgeting is to spend less than you earn. When expenses exceed income, debt is the inevitable result."
         },
         {
@@ -45,11 +45,11 @@
             "question": "According to Proverbs 22:7, what is the relationship between a borrower and a lender?",
             "options": [
                 "They are equal partners",
-                "The borrower is slave to the lender",
                 "The lender serves the borrower",
+                "The borrower is slave to the lender",
                 "They have no relationship after the loan"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "Proverbs 22:7 states that 'the borrower is slave to the lender,' meaning debt creates an obligation that limits your freedom and puts you under another person's authority."
         },
         {
@@ -58,34 +58,34 @@
             "options": [
                 "Because the servant spent the money on himself",
                 "Because the servant gave the money away",
-                "Because the servant failed to put the money to productive use",
-                "Because the servant lost the money"
+                "Because the servant lost the money",
+                "Because the servant failed to put the money to productive use"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "The master was displeased because the servant did nothing productive with the resources entrusted to him. God expects us to actively manage and grow what He gives us, not hide it away out of fear."
         },
         {
             "id": 6,
             "question": "What is compound interest?",
             "options": [
-                "Interest charged only on the original amount",
                 "Interest earned on both the original amount and previously earned interest",
+                "Interest charged only on the original amount",
                 "A type of bank fee",
                 "Interest that decreases over time"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Compound interest means earning interest on both your original savings and on the interest that has already been added. This creates a snowball effect that grows your money faster over time."
         },
         {
             "id": 7,
             "question": "What is the '24-hour rule' for defeating impulse buying?",
             "options": [
-                "Only shop for 24 hours per month",
-                "Return all purchases within 24 hours",
                 "Wait 24 hours before making an unplanned purchase",
+                "Return all purchases within 24 hours",
+                "Only shop for 24 hours per month",
                 "Only buy items that last longer than 24 hours"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "The 24-hour rule means waiting a full day before making an unplanned purchase. This cooling-off period allows the impulse to fade and helps you make a more rational decision."
         },
         {

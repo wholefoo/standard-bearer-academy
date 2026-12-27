@@ -16,6 +16,7 @@ from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile, ZipInfo
 from flask import g
 
 import content_loader as content
+from curriculum_audit import check_distribution, validate_lesson, validate_question
 
 ROOT = Path(__file__).resolve().parent
 ORIGIN = "https://standardbeareracademy.com"
@@ -63,6 +64,7 @@ def catalog(grades):
                 expected.add(path + ".json")
                 record = content.load_lesson(grade, subject, lesson)
                 require(record and record["id"] == lesson, f"Missing or mismatched lesson: {path}")
+                validate_lesson(record, path)
                 routes.add("/lesson/" + path)
         qid = slug(course["quiz_id"])
         expected.add(key + "/" + qid + ".json")
@@ -71,12 +73,10 @@ def catalog(grades):
         answers = {}
         for q in quiz["questions"]:
             ident = str(q["id"])
-            index = q["correct"]
-            require(ident.isdigit() and ident not in answers and q["question"].strip()
-                    and len(q["options"]) >= 2 and all(o.strip() for o in q["options"])
-                    and type(index) is int and 0 <= index < len(q["options"]),
-                    f"Invalid question {ident} in {key}")
-            answers[ident] = [index, q.get("explanation") or ""]
+            require(ident.isdigit() and ident not in answers, f"Invalid question {ident} in {key}")
+            validate_question(q, f"{key}/{qid}.json Q{ident}")
+            answers[ident] = [q["correct"], q["explanation"]]
+        check_distribution(quiz["questions"], key)
         quizzes["/quiz/" + key] = answers
     root = Path(content.LESSONS_DIR)
     actual = {p.relative_to(root).as_posix() for p in root.rglob("*.json")}

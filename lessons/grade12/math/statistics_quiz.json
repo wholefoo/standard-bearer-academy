@@ -8,11 +8,11 @@
             "question": "Which sampling method gives every member of the population an equal chance of being selected?",
             "options": [
                 "Convenience sampling",
-                "Voluntary response sampling",
                 "Simple random sampling",
+                "Voluntary response sampling",
                 "Judgment sampling"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Simple random sampling gives every member of the population an equal chance of being selected, which helps ensure the sample is representative and minimizes selection bias."
         },
         {
@@ -33,10 +33,10 @@
             "options": [
                 "68%",
                 "90%",
-                "95%",
-                "99.7%"
+                "99.7%",
+                "95%"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "The empirical rule (68-95-99.7 rule) states that approximately 95% of data falls within 2 standard deviations of the mean in a normal distribution."
         },
         {
@@ -44,23 +44,23 @@
             "question": "What does a p-value measure in hypothesis testing?",
             "options": [
                 "The probability that the null hypothesis is true",
-                "The probability of observing data as extreme as the sample data if the null hypothesis is true",
                 "The probability that the alternative hypothesis is true",
+                "The probability of observing data as extreme as the sample data if the null hypothesis is true",
                 "The probability of making a correct decision"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "A p-value is the probability of obtaining results as extreme as (or more extreme than) the observed results, assuming the null hypothesis is true. It is NOT the probability that H₀ is true."
         },
         {
             "id": 5,
             "question": "What is a Type I error in hypothesis testing?",
             "options": [
-                "Failing to reject a false null hypothesis",
                 "Rejecting a true null hypothesis",
+                "Failing to reject a false null hypothesis",
                 "Accepting the alternative hypothesis when there is no data",
                 "Using the wrong significance level"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "A Type I error (false positive) occurs when we reject the null hypothesis when it is actually true — concluding there is an effect when there isn't one."
         },
         {
@@ -81,10 +81,10 @@
             "options": [
                 "Uniform",
                 "Skewed right",
-                "Normal (bell-shaped)",
-                "Bimodal"
+                "Bimodal",
+                "Normal (bell-shaped)"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "The Central Limit Theorem states that the distribution of sample means approaches a normal distribution as sample size increases, regardless of the shape of the population distribution."
         },
         {
@@ -92,23 +92,23 @@
             "question": "In a binomial distribution with n = 20 trials and p = 0.3, what is the expected number of successes (mean)?",
             "options": [
                 "3",
-                "6",
+                "14",
                 "10",
-                "14"
+                "6"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "The mean of a binomial distribution is μ = np = 20 × 0.3 = 6. On average, we expect 6 successes in 20 trials when the probability of success is 0.3."
         },
         {
             "id": 9,
             "question": "Why is extrapolation (predicting beyond the range of observed data) generally unreliable?",
             "options": [
-                "It requires too much computation",
-                "The correlation always becomes weaker outside the data range",
                 "We have no evidence that the pattern continues beyond the observed range",
+                "The correlation always becomes weaker outside the data range",
+                "It requires too much computation",
                 "It violates the Central Limit Theorem"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Extrapolation is unreliable because we have no data to support the assumption that the observed pattern (linear or otherwise) continues beyond the range of our observations."
         },
         {

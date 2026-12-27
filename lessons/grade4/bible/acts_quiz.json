@@ -6,15 +6,15 @@
         {
             "id": 1,
             "question": "What happened on the Day of Pentecost?",
-            "options": ["Jesus was born", "The Holy Spirit came upon the believers", "Paul was converted", "The temple was rebuilt"],
-            "correct": 1,
+            "options": ["Jesus was born", "Paul was converted", "The Holy Spirit came upon the believers", "The temple was rebuilt"],
+            "correct": 2,
             "explanation": "On the Day of Pentecost, the Holy Spirit came upon the believers with the sound of wind and what looked like tongues of fire (Acts 2:1-4)."
         },
         {
             "id": 2,
             "question": "How many people believed and were baptized after Peter's sermon at Pentecost?",
-            "options": ["About 500", "About 1,000", "About 3,000", "About 10,000"],
-            "correct": 2,
+            "options": ["About 500", "About 3,000", "About 1,000", "About 10,000"],
+            "correct": 1,
             "explanation": "About 3,000 people believed in Jesus and were baptized after Peter preached at Pentecost (Acts 2:41)."
         },
         {
@@ -34,29 +34,29 @@
         {
             "id": 5,
             "question": "What were Stephen's last words?",
-            "options": ["'I will have my revenge'", "'Lord, do not hold this sin against them'", "'You will be sorry'", "'Remember me always'"],
-            "correct": 1,
+            "options": ["'Lord, do not hold this sin against them'", "'I will have my revenge'", "'You will be sorry'", "'Remember me always'"],
+            "correct": 0,
             "explanation": "Like Jesus on the cross, Stephen forgave his killers, saying, 'Lord, do not hold this sin against them' (Acts 7:60)."
         },
         {
             "id": 6,
             "question": "What happened to Saul on the road to Damascus?",
-            "options": ["He found treasure", "A bright light from heaven blinded him and Jesus spoke to him", "He met Peter", "He decided to become a fisherman"],
-            "correct": 1,
+            "options": ["A bright light from heaven blinded him and Jesus spoke to him", "He found treasure", "He met Peter", "He decided to become a fisherman"],
+            "correct": 0,
             "explanation": "A brilliant light from heaven flashed around Saul, and he heard Jesus say, 'Saul, Saul, why do you persecute me?' (Acts 9:3-4)."
         },
         {
             "id": 7,
             "question": "How many missionary journeys did Paul make?",
-            "options": ["One", "Two", "Three", "Five"],
-            "correct": 2,
+            "options": ["One", "Two", "Five", "Three"],
+            "correct": 3,
             "explanation": "Paul made three great missionary journeys across the Roman Empire, starting new churches in many cities."
         },
         {
             "id": 8,
             "question": "What did Paul write to the churches he started?",
-            "options": ["Textbooks", "Letters that became books of the New Testament", "Songs and poems only", "Grocery lists"],
-            "correct": 1,
+            "options": ["Textbooks", "Grocery lists", "Songs and poems only", "Letters that became books of the New Testament"],
+            "correct": 3,
             "explanation": "Paul wrote letters (epistles) to encourage and teach the churches. Many became New Testament books like Romans, Corinthians, and Ephesians."
         }
     ]

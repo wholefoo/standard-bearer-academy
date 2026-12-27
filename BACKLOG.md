@@ -9,8 +9,57 @@ December 26, 2026. Original Replit numbers are preserved. Phase 1 starts at #126
 - **Partly**: the behavior or a related test exists, but something is missing.
 - **Not covered**: still to do.
 
-Of 76 items, 37 are covered, 15 are partly covered and 24 are not covered. Coverage was judged by reading the code and tests; the checks noted as
+Of 87 items, 48 are covered, 15 are partly covered and 24 are not covered. Coverage was judged by reading the code and tests; the checks noted as
 "confirmed" were also run.
+
+## Phase 3A — Sprint 1 · Curriculum integrity
+
+### #156 Update project documentation and hosting status (Covered)
+- Identify AI OS Web Studio as the static host, record the end of the Replit
+  deployment and separate public features from local Flask account workflows.
+
+### #157 Generate a curriculum inventory and coverage report (Covered)
+- [Inventory](CURRICULUM_INVENTORY.md) compares the course manifests against
+  grade and subject expectations. A test detects stale output.
+
+### #158 Write missing quiz explanations (Covered)
+- Added 78 explanations across nine History, Civics and Bible quizzes.
+  Each of the 954 practice questions now includes feedback.
+
+### #159 Require instructional explanations (Covered)
+- Require a reason, example or worked step in editorial review. Reject missing,
+  blank, very short, placeholder and simple answer-only feedback during checks.
+  Firefox checks that the correct text and feedback appear after shuffling.
+
+### #160 Rebalance correct answer positions (Covered)
+- Redistribute correct choices across the authored quizzes. Let students
+  optionally shuffle labels before answering. Retain source values when grading.
+
+### #161 Detect excessive answer-position patterns (Covered)
+- Check position coverage, concentration and runs within quizzes. Report the
+  overall distribution for review with every inventory update.
+
+### #162 Identify repetitive quiz prompts (Covered)
+- List exact and near matches for editorial review using word overlap.
+  A repeated topic across grades can be intentional.
+
+### #163 Define and check lesson requirements (Covered)
+- Validate teaching fields in both lesson layouts during inventory and export.
+  Document standards for examples, practice, accessibility and accuracy.
+
+### #164 Validate lesson outcomes against quiz coverage (Partly)
+- Screen all objectives or key concepts against quiz prompts and correct answers.
+  Grade 1 math has a worked mapping in the review guide. Complete the manual
+  lesson-by-lesson review, including outcomes that require demonstrations or
+  written work. Record findings and resolve substantive gaps by course.
+
+### #165 Describe the scope of public materials accurately (Covered)
+- Describe short supplemental units and selected-topic practice quizzes in
+  public pages, FAQ structured data and shared descriptions.
+
+### #166 Establish an academic and editorial review guide (Covered)
+- Follow the [review guide](CURRICULUM_REVIEW.md) for academic evidence,
+  Scripture context, learning tasks, assessment quality and review decisions.
 
 ## Phase 2D — Static curriculum releases
 
@@ -168,16 +217,13 @@ Of 76 items, 37 are covered, 15 are partly covered and 24 are not covered. Cover
 ### #21 Prevent missing explanations from blocking quiz scores (Covered)
 - **Now:** `submit_quiz` in `app.py` returns empty text for a missing explanation,
   and a test submits every course quiz.
-- **Still open, not part of this item:** 78 questions in nine quizzes have no
-  explanation written (History and Civics in grades 1, 5, 7 and 11, plus grade 11
-  Bible), so students see only "Correct!" or "Incorrect."
+- The missing content was completed under #158.
 
-### #22 Catch blank quiz prompts and indistinguishable answers (Partly)
+### #22 Catch blank quiz prompts and indistinguishable answers (Covered)
 - **Purpose:** students never face an empty question or two identical choices.
 - **Outcome:** `tests/test_quiz_content.py` reports the course and question for
   blank prompts and for choices that match after trimming spaces.
-- **Now:** blank choices are checked. Prompts and duplicates are not. Current
-  content has neither problem.
+- Tests and static export reject empty prompts and normalized duplicate choices.
 
 ### #102 Catch quizzes with missing titles or introductions (Covered)
 - **Purpose:** no empty quiz introduction screens.

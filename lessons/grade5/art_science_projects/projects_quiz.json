@@ -6,8 +6,8 @@
         {
             "id": 1,
             "question": "What is the shape of the DNA molecule called?",
-            "options": ["A single strand", "A double helix", "A triple spiral", "A flat ribbon"],
-            "correct": 1,
+            "options": ["A single strand", "A flat ribbon", "A triple spiral", "A double helix"],
+            "correct": 3,
             "explanation": "DNA has a double helix shape — like a twisted ladder. This elegant structure was designed by God to store the incredibly complex instructions for building living organisms."
         },
         {
@@ -20,8 +20,8 @@
         {
             "id": 3,
             "question": "What causes crystals to grow in orderly geometric shapes?",
-            "options": ["Random chance", "The repeating pattern of atoms in a crystal lattice", "The container they grow in", "The color of the solution"],
-            "correct": 1,
+            "options": ["The repeating pattern of atoms in a crystal lattice", "Random chance", "The container they grow in", "The color of the solution"],
+            "correct": 0,
             "explanation": "Crystals grow in geometric shapes because their atoms arrange themselves in a highly ordered, repeating pattern called a crystal lattice — reflecting the order God built into creation."
         },
         {
@@ -48,15 +48,15 @@
         {
             "id": 7,
             "question": "According to Jesus' parable, what should we build our lives upon?",
-            "options": ["Sand", "Wood", "The rock of God's Word", "Our own ideas"],
-            "correct": 2,
+            "options": ["The rock of God's Word", "Wood", "Sand", "Our own ideas"],
+            "correct": 0,
             "explanation": "In Matthew 7:24-27, Jesus taught that the wise person builds on the rock — meaning God's Word. Just as buildings need strong foundations, our lives need the solid foundation of Scripture."
         },
         {
             "id": 8,
             "question": "Why is the triangle considered the strongest shape in structural engineering?",
-            "options": ["It has the most sides", "It looks the best", "It cannot be deformed without breaking a side", "It uses the most material"],
-            "correct": 2,
+            "options": ["It has the most sides", "It looks the best", "It uses the most material", "It cannot be deformed without breaking a side"],
+            "correct": 3,
             "explanation": "A triangle is rigid because its shape cannot be changed without breaking one of its sides. This makes it the strongest shape for building — a principle God built into the laws of physics."
         }
     ]

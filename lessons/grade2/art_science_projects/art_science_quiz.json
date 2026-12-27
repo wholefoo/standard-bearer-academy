@@ -6,43 +6,43 @@
         {
             "id": 1,
             "question": "What happens when you mix baking soda and vinegar in a volcano model?",
-            "options": ["Nothing happens", "It creates a fizzy eruption", "It turns solid", "It disappears"],
-            "correct": 1,
+            "options": ["Nothing happens", "It turns solid", "It creates a fizzy eruption", "It disappears"],
+            "correct": 2,
             "explanation": "When baking soda and vinegar mix, they create a chemical reaction that produces a fizzy eruption, like lava flowing from a volcano."
         },
         {
             "id": 2,
             "question": "What is the process called when a caterpillar changes into a butterfly?",
-            "options": ["Migration", "Hibernation", "Metamorphosis", "Pollination"],
-            "correct": 2,
+            "options": ["Migration", "Metamorphosis", "Hibernation", "Pollination"],
+            "correct": 1,
             "explanation": "Metamorphosis is the process where a caterpillar completely transforms through four stages — egg, caterpillar, chrysalis, and butterfly — by God's amazing design."
         },
         {
             "id": 3,
             "question": "On which day of Creation did God make the stars?",
-            "options": ["Day 1", "Day 3", "Day 4", "Day 6"],
-            "correct": 2,
+            "options": ["Day 4", "Day 3", "Day 1", "Day 6"],
+            "correct": 0,
             "explanation": "God created the sun, moon, and stars on Day 4 of Creation to govern day and night and to mark seasons (Genesis 1:14-19)."
         },
         {
             "id": 4,
             "question": "What are the three main types of rocks?",
-            "options": ["Big, medium, and small", "Igneous, sedimentary, and metamorphic", "Hard, soft, and smooth", "Red, gray, and brown"],
-            "correct": 1,
+            "options": ["Igneous, sedimentary, and metamorphic", "Big, medium, and small", "Hard, soft, and smooth", "Red, gray, and brown"],
+            "correct": 0,
             "explanation": "God created three main types of rocks: igneous (from cooled lava), sedimentary (from layers pressed together), and metamorphic (changed by heat and pressure)."
         },
         {
             "id": 5,
             "question": "What does a wind vane measure?",
-            "options": ["How fast the wind blows", "Which direction the wind comes from", "How much rain falls", "The temperature outside"],
-            "correct": 1,
+            "options": ["How fast the wind blows", "How much rain falls", "Which direction the wind comes from", "The temperature outside"],
+            "correct": 2,
             "explanation": "A wind vane shows which direction the wind is coming from. It points into the wind so you can tell if it blows from the north, south, east, or west."
         },
         {
             "id": 6,
             "question": "What is a terrarium?",
-            "options": ["A type of dinosaur", "A mini garden inside a container", "A weather tool", "A kind of rock"],
-            "correct": 1,
+            "options": ["A type of dinosaur", "A kind of rock", "A weather tool", "A mini garden inside a container"],
+            "correct": 3,
             "explanation": "A terrarium is like a tiny garden inside a jar or container. It has soil, plants, and water that work together in a mini ecosystem designed by God."
         },
         {
@@ -55,8 +55,8 @@
         {
             "id": 8,
             "question": "What does 2 Corinthians 5:17 say about being in Christ?",
-            "options": ["We become older", "We become a new creation", "We become butterflies", "We become smarter"],
-            "correct": 1,
+            "options": ["We become older", "We become smarter", "We become butterflies", "We become a new creation"],
+            "correct": 3,
             "explanation": "2 Corinthians 5:17 says that if anyone is in Christ, the new creation has come — the old has gone and the new is here! Just like a caterpillar becomes a butterfly, God makes us new."
         }
     ]

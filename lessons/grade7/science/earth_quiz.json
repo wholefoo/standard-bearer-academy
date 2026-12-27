@@ -19,24 +19,24 @@
             "id": 2,
             "question": "What does the steady decay of Earth's magnetic field suggest about the age of the Earth?",
             "options": [
-                "The Earth is billions of years old",
-                "The magnetic field has always been the same strength",
                 "The Earth is young, because the field would have been impossibly strong billions of years ago",
+                "The magnetic field has always been the same strength",
+                "The Earth is billions of years old",
                 "The magnetic field is getting stronger over time"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "The measured decay rate of the magnetic field, if projected backward, indicates the field would have been unreasonably strong just tens of thousands of years ago — consistent with a young earth, not billions of years."
         },
         {
             "id": 3,
             "question": "What are polystrate fossils, and why are they significant?",
             "options": [
-                "Fossils found only in one layer, showing slow deposition",
                 "Fossils that extend through multiple sedimentary layers, indicating rapid deposition",
+                "Fossils found only in one layer, showing slow deposition",
                 "Fossils found only in igneous rocks",
                 "Fossils that have been completely dissolved by acid rain"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Polystrate fossils extend through multiple sedimentary layers. If those layers took millions of years to form, the fossil would have decayed long before being fully buried. Their existence points to rapid deposition, consistent with the Flood."
         },
         {
@@ -68,11 +68,11 @@
             "question": "How did the 1980 eruption of Mount St. Helens support young-earth geology?",
             "options": [
                 "It proved that volcanoes cannot change the landscape",
-                "It showed that layered sedimentary strata and canyons can form rapidly, not requiring millions of years",
+                "It had no relevance to the age of the Earth",
                 "It demonstrated that geological processes always take millions of years",
-                "It had no relevance to the age of the Earth"
+                "It showed that layered sedimentary strata and canyons can form rapidly, not requiring millions of years"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Mount St. Helens deposited layered strata in hours and carved a canyon system in a single day — features that look like they should have taken millions of years. This demonstrated that catastrophic processes can produce geological features rapidly."
         },
         {
@@ -81,10 +81,10 @@
             "options": [
                 "A command to worship nature as sacred",
                 "Permission to exploit the Earth without limits",
-                "God's delegation of authority to humans to rule over and care for creation responsibly",
-                "A command to avoid using any natural resources"
+                "A command to avoid using any natural resources",
+                "God's delegation of authority to humans to rule over and care for creation responsibly"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "The dominion mandate is God's command for humanity to rule over the Earth and its creatures as responsible stewards — using resources wisely while caring for the creation God has entrusted to us."
         },
         {
@@ -92,11 +92,11 @@
             "question": "Which of the following best describes the difference between Biblical stewardship and secular environmentalism?",
             "options": [
                 "There is no difference between the two views",
-                "Biblical stewardship sees God as Creator and Owner; secular environmentalism often treats nature as the highest value",
                 "Secular environmentalism cares about the Earth while Biblical stewardship does not",
+                "Biblical stewardship sees God as Creator and Owner; secular environmentalism often treats nature as the highest value",
                 "Biblical stewardship says humans should not use any natural resources"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "Biblical stewardship starts with God as Creator and Owner (Psalm 24:1), with humans as His appointed managers. Secular environmentalism often operates from naturalistic assumptions that can elevate nature above human welfare. Both may care about the environment, but from fundamentally different foundations."
         }
     ]

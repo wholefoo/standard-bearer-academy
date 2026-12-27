@@ -8,11 +8,11 @@
             "question": "According to Proverbs 18:21, what power do words carry?",
             "options": [
                 "Words have no real impact on others",
-                "Words have the power of life and death",
                 "Words are only powerful when spoken aloud",
+                "Words have the power of life and death",
                 "Words only matter in formal writing"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "Proverbs 18:21 teaches that 'the tongue has the power of life and death.' Our words — spoken and written — can build up or tear down, encourage or discourage."
         },
         {
@@ -32,23 +32,23 @@
             "question": "What are the three basic building blocks of a short story?",
             "options": [
                 "Introduction, body, conclusion",
-                "Character, setting, and plot",
                 "Title, author, and publisher",
+                "Character, setting, and plot",
                 "Nouns, verbs, and adjectives"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "Every short story is built on three essential elements: character (who the story is about), setting (where and when it takes place), and plot (what happens)."
         },
         {
             "id": 4,
             "question": "Why is conflict important in a story?",
             "options": [
-                "It makes the story violent and exciting",
-                "It is not important — good stories should be peaceful",
                 "It gives the character a problem to face and drives the story forward",
+                "It is not important — good stories should be peaceful",
+                "It makes the story violent and exciting",
                 "It is only needed in long novels, not short stories"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Conflict — a problem or challenge the character must face — is the engine of a story. Without conflict, there is no reason for the reader to keep reading. The character's response to conflict reveals their growth."
         },
         {
@@ -68,23 +68,23 @@
             "question": "What is one of the main benefits of keeping a journal as a Christian?",
             "options": [
                 "It helps you get better grades in school",
-                "It records your spiritual journey and helps you remember God's faithfulness",
+                "It replaces the need to read the Bible",
                 "It is required by most churches",
-                "It replaces the need to read the Bible"
+                "It records your spiritual journey and helps you remember God's faithfulness"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Journaling helps you record and reflect on your spiritual journey — your prayers, God's answers, lessons learned from Scripture, and how God is working in your life. It helps you remember His faithfulness over time."
         },
         {
             "id": 7,
             "question": "According to Colossians 3:17, how should Christians approach their creative writing?",
             "options": [
-                "Writing should only be done on Sundays",
-                "Christians should avoid creative writing entirely",
                 "Whatever we do, including writing, should be done in the name of the Lord Jesus",
+                "Christians should avoid creative writing entirely",
+                "Writing should only be done on Sundays",
                 "Writing is acceptable only if it directly quotes the Bible"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Colossians 3:17 teaches that whatever we do — in word or deed — should be done in the name of the Lord Jesus. This means our creative writing can be an act of worship when done with gratitude and a desire to honor God."
         },
         {
@@ -92,11 +92,11 @@
             "question": "What is a simile?",
             "options": [
                 "A statement that one thing IS another thing",
-                "A comparison of two unlike things using 'like' or 'as'",
+                "A word that sounds like what it describes",
                 "A type of poem with exactly fourteen lines",
-                "A word that sounds like what it describes"
+                "A comparison of two unlike things using 'like' or 'as'"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "A simile compares two unlike things using the words 'like' or 'as.' For example, 'The lake was smooth as glass.' Similes help readers see familiar things in new and vivid ways."
         }
     ]

@@ -6,22 +6,22 @@
         {
             "id": 1,
             "question": "How many stars are on the American flag?",
-            "options": ["13", "100", "50", "25"],
-            "correct": 2,
+            "options": ["50", "100", "13", "25"],
+            "correct": 0,
             "explanation": "There are 50 stars on our flag — one for each state in America!"
         },
         {
             "id": 2,
             "question": "Who was the first President of the United States?",
-            "options": ["Abraham Lincoln", "George Washington", "Benjamin Franklin", "Thomas Jefferson"],
-            "correct": 1,
+            "options": ["Abraham Lincoln", "Thomas Jefferson", "Benjamin Franklin", "George Washington"],
+            "correct": 3,
             "explanation": "George Washington was our very first President! We call him the Father of Our Country."
         },
         {
             "id": 3,
             "question": "Why did the Pilgrims come to America?",
-            "options": ["To find gold", "To be free to worship God", "To go swimming", "To build castles"],
-            "correct": 1,
+            "options": ["To find gold", "To go swimming", "To be free to worship God", "To build castles"],
+            "correct": 2,
             "explanation": "The Pilgrims came to America so they could be free to worship God the way they wanted!"
         },
         {

@@ -9,10 +9,10 @@
             "options": [
                 "From the government and the Constitution",
                 "From the consent of the majority",
-                "From the Creator — they are God-given and unalienable",
-                "From international law and treaties"
+                "From international law and treaties",
+                "From the Creator — they are God-given and unalienable"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "The Declaration of Independence states that all people 'are endowed by their Creator with certain unalienable Rights.' Rights come from God, not government, which means no government can legitimately take them away."
         },
         {
@@ -20,23 +20,23 @@
             "question": "What does 'the rule of law' mean?",
             "options": [
                 "The ruler's personal decisions are the final authority",
-                "Society is governed by established laws that apply equally to everyone, including rulers",
                 "Laws should be changed whenever the majority wants something different",
+                "Society is governed by established laws that apply equally to everyone, including rulers",
                 "Only lawyers and judges need to follow the law"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "The rule of law means that established, publicly known laws govern society and apply equally to all people — including those who make and enforce the laws. No one is above the law."
         },
         {
             "id": 3,
             "question": "What Biblical passage required that Israel's kings personally copy God's law, study it daily, and submit to it?",
             "options": [
-                "Genesis 1:1",
                 "Deuteronomy 17:18-20",
+                "Genesis 1:1",
                 "Psalm 23",
                 "Matthew 28:19-20"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Deuteronomy 17:18-20 required that Israel's kings copy the law, read it daily, obey it, and never consider themselves above their fellow citizens. This is the Biblical origin of the principle that rulers are under the law."
         },
         {
@@ -45,10 +45,10 @@
             "options": [
                 "To grant rights to citizens that they did not previously have",
                 "To give the federal government expanded powers",
-                "To prohibit the government from infringing upon rights that already exist",
-                "To establish a national church and official religion"
+                "To establish a national church and official religion",
+                "To prohibit the government from infringing upon rights that already exist"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "The Bill of Rights does not grant rights — it prohibits the government from violating rights that already exist as God-given and natural. The amendments list specific things the government may not do."
         },
         {
@@ -68,11 +68,11 @@
             "question": "According to Romans 13:4, what is the God-given role of government in relation to criminal justice?",
             "options": [
                 "Government should forgive all crimes without punishment",
-                "Government is God's servant to punish wrongdoers and commend those who do right",
                 "Government should only concern itself with economic matters",
+                "Government is God's servant to punish wrongdoers and commend those who do right",
                 "Government has unlimited authority to do whatever it wants"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "Romans 13:4 declares that the governing authority is 'God's servant for your good' and 'does not bear the sword for nothing.' Government has a God-given responsibility to punish evil and protect the innocent."
         },
         {
@@ -91,12 +91,12 @@
             "id": 8,
             "question": "Why did George Washington say that 'religion and morality are indispensable supports' for political prosperity?",
             "options": [
-                "Because he wanted to establish a theocracy",
-                "Because he believed only religious people should be allowed to vote",
                 "Because a free republic requires citizens with internal moral discipline — external laws alone cannot maintain order",
+                "Because he believed only religious people should be allowed to vote",
+                "Because he wanted to establish a theocracy",
                 "Because he wanted to ban all non-religious speech"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Washington understood that self-government requires self-discipline rooted in moral and religious conviction. Without virtuous citizens who govern themselves by internal moral principles, no system of external laws can preserve a free society."
         }
     ]

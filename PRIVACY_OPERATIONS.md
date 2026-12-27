@@ -155,7 +155,7 @@ test identities. Record the drill and require owner clearance before reopening.
 |---|---|
 | Operator and counsel | Legal scope, jurisdictions, approved method and notice version, signed retention schedule, actual contacts |
 | Security owner | Risk assessment, role grants, access review, staff training, response exercise, scheduler and restore results |
-| Hosting and PostgreSQL administrators | Replit and actual database/backup provider agreements, subprocessors, TLS, log configuration, retention and erasure proof |
+| Hosting and PostgreSQL administrators | AI OS Web Studio hosting, historical Replit records and applicable database/backup provider agreements, subprocessors, TLS, log configuration, retention and erasure proof |
 | Mail administrator | Relay identity, confidentiality and deletion commitments, test delivery and restricted logs |
 | Analytics owner | Historical Google Analytics settings, deletion or justified retention, clean public and authenticated network captures |
 | Release owner | Dated approval, deployment revision, privacy-check result, tested rollback, named approvers and next review date |

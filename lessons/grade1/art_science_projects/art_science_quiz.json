@@ -6,15 +6,15 @@
         {
             "id": 1,
             "question": "What does a seed need to grow into a plant?",
-            "options": ["Only darkness", "Water, soil, and sunlight", "Just air", "Only a pot"],
-            "correct": 1,
+            "options": ["Water, soil, and sunlight", "Only darkness", "Just air", "Only a pot"],
+            "correct": 0,
             "explanation": "God designed seeds to grow when they receive water, soil, and sunlight. These are the things every plant needs to live and grow."
         },
         {
             "id": 2,
             "question": "What happens to construction paper left in the sun?",
-            "options": ["It gets darker", "The color fades", "It turns white", "Nothing happens"],
-            "correct": 1,
+            "options": ["It gets darker", "Nothing happens", "It turns white", "The color fades"],
+            "correct": 3,
             "explanation": "Sunlight is powerful and causes the color on construction paper to fade. Objects placed on the paper block the sunlight and keep those spots dark."
         },
         {
@@ -27,15 +27,15 @@
         {
             "id": 4,
             "question": "What kinds of objects do magnets attract?",
-            "options": ["Wooden objects", "Paper objects", "Iron and steel objects", "Plastic objects"],
-            "correct": 2,
+            "options": ["Iron and steel objects", "Paper objects", "Wooden objects", "Plastic objects"],
+            "correct": 0,
             "explanation": "God designed magnetism to work with metals like iron and steel. Magnets do not attract wood, paper, or plastic."
         },
         {
             "id": 5,
             "question": "What did Jesus say about God and the birds?",
-            "options": ["Birds take care of themselves", "God feeds the birds", "Birds are not important", "We should not watch birds"],
-            "correct": 1,
+            "options": ["Birds take care of themselves", "We should not watch birds", "Birds are not important", "God feeds the birds"],
+            "correct": 3,
             "explanation": "Jesus said to look at the birds because God feeds them, even though they do not plant or harvest. He cares for us even more (Matthew 6:26)."
         },
         {

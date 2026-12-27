@@ -20,11 +20,11 @@
             "question": "At Jesus' baptism, how were all three persons of the Trinity revealed?",
             "options": [
                 "Three angels appeared and spoke to Jesus",
-                "Jesus was baptized (the Son), the Holy Spirit descended like a dove, and the Father spoke from heaven",
+                "Jesus spoke in three different voices",
                 "Moses, Elijah, and God all appeared at the Jordan River",
-                "Jesus spoke in three different voices"
+                "Jesus was baptized (the Son), the Holy Spirit descended like a dove, and the Father spoke from heaven"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Matthew 3:16-17 records that Jesus (the Son) was baptized, the Spirit descended like a dove, and the Father's voice declared, 'This is my Son, whom I love.' All three persons of the Trinity were present."
         },
         {
@@ -43,12 +43,12 @@
             "id": 4,
             "question": "In the Sermon on the Mount, what did Jesus teach about true righteousness?",
             "options": [
-                "That following the rules perfectly is enough to please God",
-                "That outward religious practices are more important than inner attitudes",
                 "That true righteousness goes beyond outward behavior to the attitudes of the heart",
+                "That outward religious practices are more important than inner attitudes",
+                "That following the rules perfectly is enough to please God",
                 "That the Old Testament Law no longer applies to Christians"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Jesus taught that true righteousness is a matter of the heart, not just external behavior. For example, He said that anger is the root of murder and lust is the root of adultery (Matthew 5:21-28)."
         },
         {
@@ -57,10 +57,10 @@
             "options": [
                 "That God punishes us severely when we disobey",
                 "That God reluctantly accepts us back if we prove ourselves",
-                "That God welcomes repentant sinners with joy, grace, and full restoration",
-                "That God does not care whether we obey Him or not"
+                "That God does not care whether we obey Him or not",
+                "That God welcomes repentant sinners with joy, grace, and full restoration"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "The father ran to meet his son, embraced him, and threw a celebration — illustrating God's lavish grace toward those who repent and return to Him (Luke 15:20-24)."
         },
         {
@@ -68,23 +68,23 @@
             "question": "Why are Jesus' miracles called 'signs' in the Gospel of John?",
             "options": [
                 "Because they were performed using sign language",
-                "Because they pointed beyond themselves to reveal Jesus' identity as the Son of God",
                 "Because they were meant to entertain the crowds",
+                "Because they pointed beyond themselves to reveal Jesus' identity as the Son of God",
                 "Because only certain people could see them"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "John 20:30-31 explains that Jesus' miracles were recorded as signs 'that you may believe that Jesus is the Messiah, the Son of God.' Each miracle pointed to a truth about who Jesus is."
         },
         {
             "id": 7,
             "question": "What is substitutionary atonement?",
             "options": [
-                "The belief that Jesus taught us how to save ourselves through good works",
                 "The doctrine that Jesus died in our place, taking the punishment for our sins so we could be forgiven",
+                "The belief that Jesus taught us how to save ourselves through good works",
                 "The idea that Jesus' death was an accident that God used for good",
                 "The teaching that everyone is automatically saved regardless of faith"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Substitutionary atonement means Jesus took our place on the cross, bearing the punishment we deserved. Isaiah 53:5 says, 'He was pierced for our transgressions... the punishment that brought us peace was on him.'"
         },
         {
@@ -92,11 +92,11 @@
             "question": "Why is the resurrection of Jesus the foundation of the Christian faith?",
             "options": [
                 "Because it proves Jesus was a good moral teacher",
-                "Because it is a nice story that gives people hope",
                 "Because it proves Jesus is the Son of God, that His sacrifice was accepted, and that believers will also be raised to eternal life",
+                "Because it is a nice story that gives people hope",
                 "Because it showed that Jesus could escape from any situation"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Paul wrote that 'if Christ has not been raised, your faith is futile' (1 Corinthians 15:17). The resurrection vindicates Jesus' identity, confirms His atoning work, and guarantees eternal life for all believers."
         }
     ]

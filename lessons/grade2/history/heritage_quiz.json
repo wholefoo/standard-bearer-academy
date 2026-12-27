@@ -6,8 +6,8 @@
         {
             "id": 1,
             "question": "Why did the Pilgrims leave England?",
-            "options": ["To find gold", "To worship God freely", "To go on vacation", "To find better weather"],
-            "correct": 1,
+            "options": ["To worship God freely", "To find gold", "To go on vacation", "To find better weather"],
+            "correct": 0,
             "explanation": "The Pilgrims left England because they wanted to worship God freely without the king telling them how to worship."
         },
         {
@@ -27,22 +27,22 @@
         {
             "id": 4,
             "question": "Why did the Pilgrims celebrate the first Thanksgiving?",
-            "options": ["To have a day off", "To thank God for His blessings", "To celebrate a birthday", "To welcome winter"],
-            "correct": 1,
+            "options": ["To thank God for His blessings", "To have a day off", "To celebrate a birthday", "To welcome winter"],
+            "correct": 0,
             "explanation": "The Pilgrims celebrated the first Thanksgiving to thank God for keeping them alive and giving them a good harvest."
         },
         {
             "id": 5,
             "question": "What did colonial children use to learn to read?",
-            "options": ["iPads", "The Bible and the New England Primer", "Comic books", "Television"],
-            "correct": 1,
+            "options": ["iPads", "Television", "Comic books", "The Bible and the New England Primer"],
+            "correct": 3,
             "explanation": "Colonial children learned to read using the Bible and a book called the New England Primer, which taught letters with Bible verses."
         },
         {
             "id": 6,
             "question": "What did Paul Revere do on his famous midnight ride?",
-            "options": ["Delivered mail", "Warned colonists that British soldiers were coming", "Went for a horse race", "Visited his friends"],
-            "correct": 1,
+            "options": ["Delivered mail", "Went for a horse race", "Warned colonists that British soldiers were coming", "Visited his friends"],
+            "correct": 2,
             "explanation": "Paul Revere rode through the countryside at night to warn the colonists that British soldiers were marching toward them."
         },
         {
@@ -55,8 +55,8 @@
         {
             "id": 8,
             "question": "When did America declare its independence?",
-            "options": ["July 4, 1620", "July 4, 1776", "December 25, 1776", "January 1, 1800"],
-            "correct": 1,
+            "options": ["July 4, 1620", "January 1, 1800", "December 25, 1776", "July 4, 1776"],
+            "correct": 3,
             "explanation": "America declared its independence on July 4, 1776. That is why we celebrate the Fourth of July every year!"
         }
     ]

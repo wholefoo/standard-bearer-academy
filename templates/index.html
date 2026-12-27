@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block title %}Standard Bearer Academy - K-12 Homeschool Learning Management System{% endblock %}
-{% block meta_description %}<meta name="description" content="Standard Bearer Academy is a free, comprehensive K-12 homeschool LMS offering {{ curriculum_stats.course_count }} courses across {{ subjects|length }} subjects including Science, Math, History, Bible, and more — all from a conservative, Judeo-Evangelical Christian, Creation-based worldview.">{% endblock %}
+{% block meta_description %}<meta name="description" content="Standard Bearer Academy is a free K-12 homeschool resource offering {{ curriculum_stats.course_count }} courses across {{ subjects|length }} subjects including Science, Math, History, Bible, and more — all from a conservative, Judeo-Evangelical Christian, Creation-based worldview.">{% endblock %}
 {% block og_meta %}
 <meta property="og:title" content="Standard Bearer Academy - K-12 Christian Homeschool Curriculum">
 <meta property="og:description" content="Free K-12 homeschool LMS with {{ curriculum_stats.course_count }} courses across {{ subjects|length }} subjects. Creation-based science, providential history, and Scripture-rooted education for every grade.">
@@ -18,7 +18,7 @@
   "@type": "EducationalOrganization",
   "@id": site_url ~ "/#organization",
   "name": "Standard Bearer Academy",
-  "description": "A comprehensive K-12 Christian homeschool learning platform.",
+  "description": "Short Christian homeschool units and practice quizzes for K-12.",
   "url": site_url ~ "/",
   "email": "boundlessvolumes@gmail.com",
   "founder": {"@type": "Person", "name": "Mike Mallek"},
@@ -45,7 +45,7 @@
       "name": "What is Standard Bearer Academy?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Standard Bearer Academy is a comprehensive K-12 homeschool learning management system (LMS) that provides curriculum from Pre-K through 12th grade. Every course is built on a conservative, Judeo-Evangelical Christian, and Creation-based (Young Earth/Biblical) worldview. The platform currently offers {{ curriculum_stats.course_count }} courses across {{ subjects|length }} subjects, with {{ curriculum_stats.lesson_count }} lessons for homeschooling families."
+        "text": "Standard Bearer Academy is a collection of short Christian lessons and practice quizzes from Pre-K through 12th grade. Every course is built on a conservative, Judeo-Evangelical Christian, and Creation-based (Young Earth/Biblical) worldview. The platform currently offers {{ curriculum_stats.course_count }} courses across {{ subjects|length }} subjects, with {{ curriculum_stats.lesson_count }} lessons for homeschooling families."
       }
     },
     {
@@ -141,7 +141,7 @@
       "name": "How do quizzes work?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Each course includes an interactive multiple-choice quiz covering material from all lessons. PreK and Kindergarten quizzes have 6 questions, elementary grades have 8 questions, and middle/high school quizzes have 8-10 questions. After submitting, students immediately see their score with detailed explanations for each answer. {% if static_export %}Quizzes are graded in your browser. Scores are not saved.{% else %}Select a student in My family before opening the quiz to save an individual score.{% endif %}"
+        "text": "Each course has a multiple-choice practice quiz on selected topics. You can shuffle the choices before you start. Submit your answers to see your score and an explanation for each question. {% if static_export %}Quizzes are graded in your browser. Scores are not saved.{% else %}Select a student in My family before opening the quiz to save an individual score.{% endif %}"
       }
     },
     {
@@ -189,7 +189,7 @@
       "name": "Can I use Standard Bearer Academy alongside other curriculum?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Standard Bearer Academy can serve as your complete curriculum or as a supplement. Many homeschooling families use it as their primary curriculum for Bible, History, and Civics while supplementing with hands-on science kits or math workbooks. The self-paced format makes it easy to integrate into any homeschool schedule."
+        "text": "Yes. Use a unit to introduce a topic, revisit a skill or start a discussion. For a full year of instruction, plan additional lessons, practice and assessments alongside these short units."
       }
     },
     {
@@ -317,7 +317,7 @@
     <div class="container">
         <div class="section-title">
             <h2>Grade Levels</h2>
-            <p>Complete curriculum from Pre-K through 12th Grade</p>
+            <p>Short units for Pre-K through 12th Grade</p>
         </div>
         <div class="grade-grid">
             {% for grade_key, grade in grades.items() %}
@@ -347,7 +347,7 @@
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>Standard Bearer Academy is a comprehensive K-12 homeschool learning management system (LMS) that provides a complete curriculum from Pre-K through 12th grade. Every course is built on a conservative, Judeo-Evangelical Christian, and Creation-based (Young Earth/Biblical) worldview. Our platform currently offers {{ curriculum_stats.course_count }} courses across {{ subjects|length }} subjects, with {{ curriculum_stats.lesson_count }} lessons designed for homeschooling families.</p>
+                        <p>Standard Bearer Academy is a collection of short Christian lessons and practice quizzes from Pre-K through 12th grade. Every course is built on a conservative, Judeo-Evangelical Christian, and Creation-based (Young Earth/Biblical) worldview. Our platform currently offers {{ curriculum_stats.course_count }} courses across {{ subjects|length }} subjects, with {{ curriculum_stats.lesson_count }} lessons designed for homeschooling families.</p>
                     </div>
                 </div>
 
@@ -372,7 +372,7 @@
                             <li><strong>Unwavering Biblical Worldview:</strong> Every single lesson across every subject is filtered through a conservative, Judeo-Evangelical Christian perspective. There are no compromises or "neutral" content areas.</li>
                             <li><strong>Creation-Based Science:</strong> All science courses teach from a Young Earth Creationist perspective, affirming the literal Genesis account and intelligent design.</li>
                             <li><strong>Providential History:</strong> History is taught as God's unfolding plan, emphasizing Western Civilization, American Exceptionalism, and the hand of Providence in human events.</li>
-                            <li><strong>Complete K-12 Coverage:</strong> From Pre-K finger painting to 12th grade senior thesis, we cover every grade level with age-appropriate, academically rigorous content.</li>
+                            <li><strong>Pre-K through grade 12</strong> — Choose a unit to introduce a topic or practice a skill.</li>
                             <li><strong>Practical Life Preparation:</strong> Beyond academics, we include Life Skills courses (grades 6-12) and Art &amp; Science Projects (PreK-8) that prepare students for real-world living.</li>
                         </ul>
                     </div>
@@ -394,7 +394,7 @@
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>We are currently in <strong>beta</strong>. This means the full curriculum is available and functional, but we are actively refining content, adding features, and incorporating feedback from our community of homeschooling families. We encourage you to explore the courses, try the lessons and quizzes, and reach out with any suggestions, corrections, or encouragement at <a href="mailto:boundlessvolumes@gmail.com">boundlessvolumes@gmail.com</a>.</p>
+                        <p>We are currently in <strong>beta</strong>. This means all current units are available, but we are actively refining content, adding features, and incorporating feedback from our community of homeschooling families. We encourage you to explore the courses, try the lessons and quizzes, and reach out with any suggestions, corrections, or encouragement at <a href="mailto:boundlessvolumes@gmail.com">boundlessvolumes@gmail.com</a>.</p>
                     </div>
                 </div>
             </div>
@@ -425,7 +425,7 @@
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>The platform currently offers <strong>{{ curriculum_stats.course_count }} courses</strong> containing <strong>{{ curriculum_stats.lesson_count }} lessons and {{ curriculum_stats.quiz_count }} quizzes</strong>. Each course typically includes 6 detailed lessons and a comprehensive quiz. The curriculum spans {{ grades|length }} grade levels (PreK through 12th grade) and covers every subject at every applicable grade level.</p>
+                        <p>The platform currently offers <strong>{{ curriculum_stats.course_count }} courses</strong> containing <strong>{{ curriculum_stats.lesson_count }} lessons and {{ curriculum_stats.quiz_count }} quizzes</strong>. Each course is a short unit with a practice quiz. The curriculum spans {{ grades|length }} grade levels (PreK through 12th grade).</p>
                     </div>
                 </div>
 
@@ -532,7 +532,7 @@
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>Each course includes an interactive multiple-choice quiz that covers material from all lessons in the course. PreK and Kindergarten quizzes have 6 questions, elementary grades (1st-5th) have 8 questions, and middle/high school quizzes have 8-10 questions. After submitting the quiz, students immediately see their score along with detailed explanations for each question — showing both why the correct answer is right and reinforcing the Biblical perspective. {% if static_export %}Quizzes are graded in your browser. Scores are not saved.{% else %}Select a student in My family before opening the quiz to save an individual score.{% endif %}</p>
+                        <p>Each course has a multiple-choice practice quiz on selected topics. You can shuffle the choices before you start. Submit your answers to see your score and an explanation for each question. {% if static_export %}Quizzes are graded in your browser. Scores are not saved.{% else %}Select a student in My family before opening the quiz to save an individual score.{% endif %}</p>
                     </div>
                 </div>
 
@@ -556,7 +556,7 @@
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>Getting started is simple. Visit the <a href="/dashboard">Parent/Teacher Dashboard</a> to see all available courses organized by subject, or browse by grade level below on this page. Click on any grade to see every course available for that level. From there, select a course, choose a lesson, and begin learning. No account creation is required during the beta period — the full curriculum is open for exploration.</p>
+                        <p>Getting started is simple. Visit the <a href="/dashboard">Parent/Teacher Dashboard</a> to see all available courses organized by subject, or browse by grade level below on this page. Click on any grade to see every course available for that level. From there, select a course, choose a lesson, and begin learning. No account creation is required during the beta period — all published lessons are open for exploration.</p>
                     </div>
                 </div>
 
@@ -596,7 +596,7 @@
                         <span class="faq-icon">+</span>
                     </button>
                     <div class="faq-answer">
-                        <p>Yes. Standard Bearer Academy can serve as your complete curriculum or as a supplement to other materials. Many homeschooling families use it as their primary curriculum for subjects like Bible, History, and Civics, while supplementing with hands-on science kits or math workbooks. The self-paced, lesson-by-lesson format makes it easy to integrate into any homeschool schedule, whether you follow a traditional school year, year-round schooling, or a flexible approach.</p>
+                        <p>Yes. Use a unit to introduce a topic, revisit a skill or start a discussion. For a full year of instruction, plan additional lessons, practice and assessments alongside these short units.</p>
                     </div>
                 </div>
             </div>

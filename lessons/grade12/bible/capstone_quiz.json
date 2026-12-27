@@ -7,12 +7,12 @@
             "id": 1,
             "question": "What does it mean to have a 'Biblical worldview'?",
             "options": [
-                "Believing the Bible is a good book with helpful stories",
                 "Interpreting all of reality — truth, morality, purpose, and destiny — through the lens of Scripture",
+                "Believing the Bible is a good book with helpful stories",
                 "Attending church regularly and reading the Bible occasionally",
                 "Agreeing with whatever your pastor says about current events"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "A Biblical worldview means using Scripture as the ultimate framework for understanding all of reality — not just 'religious' matters but every area of life including science, ethics, politics, art, relationships, and purpose."
         },
         {
@@ -44,23 +44,23 @@
             "question": "According to the Biblical view, what is marriage?",
             "options": [
                 "A social contract that can be redefined by each generation",
-                "A covenantal, complementary, and permanent union of husband and wife established by God at creation",
+                "A purely legal arrangement for the purpose of sharing property",
                 "An outdated institution that has no relevance in modern society",
-                "A purely legal arrangement for the purpose of sharing property"
+                "A covenantal, complementary, and permanent union of husband and wife established by God at creation"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "The Bible defines marriage as a covenantal (binding commitment), complementary (male and female), and permanent (lifelong) union established by God at creation (Genesis 2:24) and affirmed by Jesus (Matthew 19:4-6). Marriage is also a picture of Christ's relationship with the Church."
         },
         {
             "id": 5,
             "question": "Why does the Bible assign parents — rather than the state — the primary responsibility for raising children?",
             "options": [
-                "Because the state did not exist when the Bible was written",
                 "Because God designed the family as the primary context for moral, spiritual, and educational formation",
+                "Because the state did not exist when the Bible was written",
                 "Because parents always know more than teachers and government officials",
                 "Because education was not important in Biblical times"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Deuteronomy 6:6-7 commands parents to teach God's commandments to their children continually. God designed the family as the foundational institution for the formation of the next generation, with parents bearing the primary responsibility that may be delegated to others but never abdicated."
         },
         {
@@ -68,11 +68,11 @@
             "question": "According to 1 Corinthians 12, why does the Church have members with diverse gifts?",
             "options": [
                 "So that members can compete with each other for recognition",
-                "Because God could not find enough people with the same gifts",
                 "So that the Body of Christ is fully equipped for every aspect of its mission, with each member contributing something essential",
+                "Because God could not find enough people with the same gifts",
                 "Diversity of gifts is accidental and has no theological significance"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Paul teaches that the diversity of gifts in the Church is intentional — God deliberately distributes different gifts to different members so that the Body is equipped for its full mission. Every member is essential, and no gift is more important than another."
         },
         {
@@ -80,11 +80,11 @@
             "question": "What did Abraham Kuyper mean when he said there is 'not a square inch' over which Christ does not cry 'Mine'?",
             "options": [
                 "That Christians should seek to take political control of every nation",
-                "That Christ's lordship extends over every area of life — art, science, politics, education, business — not just the Church",
+                "That Christians should only associate with other Christians",
                 "That all land on earth belongs to the Church",
-                "That Christians should only associate with other Christians"
+                "That Christ's lordship extends over every area of life — art, science, politics, education, business — not just the Church"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Kuyper's famous declaration affirms that Christ is sovereign over all of creation, not just the 'religious' sphere. This means Christians have a calling to bring a Biblical worldview into every area of human endeavor, serving faithfully in every sphere of life."
         },
         {
@@ -92,23 +92,23 @@
             "question": "What is the Biblical posture toward culture that avoids both withdrawal and accommodation?",
             "options": [
                 "Indifference — culture does not matter to God",
-                "Domination — Christians should impose their beliefs by force",
                 "Engagement — participating actively in culture while maintaining faithfulness to Christ",
+                "Domination — Christians should impose their beliefs by force",
                 "Accommodation — conforming to culture to avoid conflict"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "The Biblical model, exemplified by Daniel and taught by Jesus (Matthew 5:13-16), is faithful engagement — being 'in the world but not of it.' Christians are called to be salt and light, actively participating in culture while maintaining their distinctive convictions."
         },
         {
             "id": 9,
             "question": "According to C.S. Lewis in 'The Weight of Glory,' why are there 'no ordinary people'?",
             "options": [
-                "Because everyone is famous in some way",
                 "Because every human being is an immortal soul whose existence extends into eternity",
+                "Because everyone is famous in some way",
                 "Because Lewis believed in reincarnation",
                 "Because all people are equally talented and gifted"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Lewis argued that every human being is an eternal soul of infinite value. Nations and civilizations are mortal, but the people we encounter every day — neighbors, classmates, strangers — will live forever. This truth should profoundly shape how we treat every person."
         },
         {

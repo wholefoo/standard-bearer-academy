@@ -77,6 +77,9 @@ class StaticBrowserTest(unittest.TestCase):
             answers = {str(q["id"]): (q["correct"] + int(i >= score)) % len(q["options"])
                        for i, q in enumerate(questions)}
             driver.get(f"{origin}/quiz/{grade}/{subject}")
+            if score == 3:
+                driver.find_element("id", "shuffleChoices").click()
+                self.assertEqual(driver.find_element("id", "shuffleStatus").text, "Choices shuffled.")
             driver.execute_script("""
                 for (const [id, value] of Object.entries(arguments[0]))
                     document.querySelector('input[name="q'+id+'"][value="'+value+'"]').click();
@@ -87,6 +90,12 @@ class StaticBrowserTest(unittest.TestCase):
                              f"{score} out of {total} correct")
             self.assertEqual(driver.find_element("id", "scoreDisplay").text,
                              f"{round(score / total * 100)}%")
+            self.assertFalse(driver.find_element("id", "shuffleChoices").is_enabled())
+            for question in questions:
+                card = driver.find_element("css selector", f'[data-question-id="{question["id"]}"]')
+                label = card.find_element("css selector", ".option-label.correct")
+                self.assertEqual(label.text, question["options"][question["correct"]])
+                self.assertIn(question["explanation"], card.find_element("css selector", ".explanation").text)
             if score < total:
                 driver.find_element("id", "reviewMissed").click()
                 self.assertTrue(driver.find_element("id", "reviewNavigation").is_displayed())

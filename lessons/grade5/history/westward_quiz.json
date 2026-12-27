@@ -6,50 +6,58 @@
         {
             "id": 1,
             "question": "What did the Louisiana Purchase do for the United States?",
-            "options": ["It doubled the size of the nation", "It created a new capital city", "It ended a war with England", "It gave America its independence"],
-            "correct": 0
+            "options": ["It gave America its independence", "It created a new capital city", "It ended a war with England", "It doubled the size of the nation"],
+            "correct": 3,
+            "explanation": "In 1803 the United States bought France's claim to a vast territory west of the Mississippi. The purchase roughly doubled the nation's size."
         },
         {
             "id": 2,
             "question": "Who led the Corps of Discovery expedition to explore the Louisiana Territory?",
             "options": ["Daniel Boone and Davy Crockett", "Lewis and Clark", "George Washington and Ben Franklin", "Thomas Jefferson and John Adams"],
-            "correct": 1
+            "correct": 1,
+            "explanation": "Meriwether Lewis and William Clark led the Corps of Discovery. Their team mapped rivers and learned from Native nations along the way."
         },
         {
             "id": 3,
             "question": "What was the Trail of Tears?",
-            "options": ["A popular hiking trail out West", "The forced removal of Native Americans from their homelands", "A sad song sung by pioneers", "A river that pioneers had to cross"],
-            "correct": 1
+            "options": ["A popular hiking trail out West", "A sad song sung by pioneers", "The forced removal of Native Americans from their homelands", "A river that pioneers had to cross"],
+            "correct": 2,
+            "explanation": "The U.S. government forced Cherokee families and other Native peoples from their homes. Many people died on the journeys west."
         },
         {
             "id": 4,
             "question": "About how long was the Oregon Trail?",
-            "options": ["500 miles", "1,000 miles", "2,000 miles", "5,000 miles"],
-            "correct": 2
+            "options": ["2,000 miles", "1,000 miles", "500 miles", "5,000 miles"],
+            "correct": 0,
+            "explanation": "The route from Missouri to Oregon stretched about two thousand miles. Families spent months traveling it by wagon and on foot."
         },
         {
             "id": 5,
             "question": "What event caused hundreds of thousands of people to rush to California in 1849?",
-            "options": ["The opening of a new port", "The discovery of gold", "The building of a railroad", "A large land sale"],
-            "correct": 1
+            "options": ["The opening of a new port", "The building of a railroad", "The discovery of gold", "A large land sale"],
+            "correct": 2,
+            "explanation": "News of the 1848 gold discovery at Sutter's Mill spread far and wide. Many people arrived the next year hoping to find gold."
         },
         {
             "id": 6,
             "question": "Where did the two railroad companies meet to complete the transcontinental railroad?",
-            "options": ["San Francisco, California", "Omaha, Nebraska", "Promontory Summit, Utah", "Denver, Colorado"],
-            "correct": 2
+            "options": ["San Francisco, California", "Omaha, Nebraska", "Denver, Colorado", "Promontory Summit, Utah"],
+            "correct": 3,
+            "explanation": "At Promontory Summit, crews building east from California and west from the plains joined their tracks in Utah Territory."
         },
         {
             "id": 7,
             "question": "Which Shoshone woman helped guide Lewis and Clark on their expedition?",
             "options": ["Pocahontas", "Sacagawea", "Sequoyah", "Sitting Bull"],
-            "correct": 1
+            "correct": 1,
+            "explanation": "Sacagawea helped the expedition communicate with Shoshone people and recognize familiar landmarks. Her help was especially important when the group needed horses."
         },
         {
             "id": 8,
             "question": "What year was the transcontinental railroad completed?",
-            "options": ["1849", "1859", "1869", "1879"],
-            "correct": 2
+            "options": ["1869", "1859", "1849", "1879"],
+            "correct": 0,
+            "explanation": "The last spike ceremony took place on May 10, 1869. It marked the joining of the two rail lines across the continent."
         }
     ]
 }

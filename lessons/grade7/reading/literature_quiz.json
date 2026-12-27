@@ -8,11 +8,11 @@
             "question": "What is the rhyme scheme of a quatrain with the pattern where lines 1 and 3 rhyme, and lines 2 and 4 rhyme?",
             "options": [
                 "AABB",
-                "ABAB",
+                "ABCD",
                 "ABBA",
-                "ABCD"
+                "ABAB"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "In an ABAB rhyme scheme, the first and third lines rhyme (A), and the second and fourth lines rhyme (B)."
         },
         {
@@ -32,11 +32,11 @@
             "question": "What is the main difference between narrative prose and expository prose?",
             "options": [
                 "Narrative prose is always fiction; expository prose is always nonfiction",
-                "Narrative prose tells a story; expository prose explains or informs",
                 "Narrative prose uses figurative language; expository prose does not",
+                "Narrative prose tells a story; expository prose explains or informs",
                 "There is no significant difference between them"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "Narrative prose tells a story through characters and events, while expository prose explains, analyzes, or informs. Both can be fiction or nonfiction."
         },
         {
@@ -55,24 +55,24 @@
             "id": 5,
             "question": "Which logical fallacy attacks the person making an argument rather than the argument itself?",
             "options": [
-                "Straw man",
-                "Bandwagon",
                 "Ad hominem",
+                "Bandwagon",
+                "Straw man",
                 "False dilemma"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Ad hominem (Latin for 'to the person') attacks the character or motives of the person making the argument rather than addressing the argument's logic and evidence."
         },
         {
             "id": 6,
             "question": "The Bereans in Acts 17:11 are praised because they:",
             "options": [
-                "Accepted everything Paul said without question",
-                "Refused to listen to Paul's teaching",
                 "Examined the Scriptures carefully to verify Paul's claims",
+                "Refused to listen to Paul's teaching",
+                "Accepted everything Paul said without question",
                 "Wrote their own version of Paul's letters"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "The Bereans 'examined the Scriptures every day to see if what Paul said was true.' They are a model of careful, critical reading — receiving the message eagerly while verifying it against God's Word."
         },
         {
@@ -92,11 +92,11 @@
             "question": "Hebrew poetry in the Psalms primarily uses which literary device instead of end rhyme?",
             "options": [
                 "Alliteration",
-                "Parallelism",
+                "Irony",
                 "Onomatopoeia",
-                "Irony"
+                "Parallelism"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Hebrew poetry uses parallelism — the second line restates, contrasts, or extends the idea of the first line. This is why the Psalms still 'work' in translation, unlike rhyming poetry."
         }
     ]

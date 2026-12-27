@@ -6,15 +6,15 @@
         {
             "id": 1,
             "question": "Who was Israel's first king?",
-            "options": ["David", "Solomon", "Saul", "Moses"],
-            "correct": 2,
+            "options": ["David", "Solomon", "Moses", "Saul"],
+            "correct": 3,
             "explanation": "Saul was Israel's first king, anointed by the prophet Samuel."
         },
         {
             "id": 2,
             "question": "Why did God reject Saul as king?",
-            "options": ["He was too short", "He was disobedient to God's commands", "He was too old", "He could not fight"],
-            "correct": 1,
+            "options": ["He was too short", "He was too old", "He was disobedient to God's commands", "He could not fight"],
+            "correct": 2,
             "explanation": "God rejected Saul because he repeatedly disobeyed God's commands. Samuel told him, 'To obey is better than sacrifice.'"
         },
         {
@@ -27,8 +27,8 @@
         {
             "id": 4,
             "question": "What did Solomon ask God for?",
-            "options": ["Gold and silver", "A long life", "Wisdom", "A big army"],
-            "correct": 2,
+            "options": ["Wisdom", "A long life", "Gold and silver", "A big army"],
+            "correct": 0,
             "explanation": "Solomon asked God for wisdom to lead His people, and God was so pleased that He gave Solomon wisdom, riches, and honor."
         },
         {
@@ -41,8 +41,8 @@
         {
             "id": 6,
             "question": "What happened on Mount Carmel when Elijah prayed?",
-            "options": ["Rain fell immediately", "An earthquake shook the mountain", "Fire fell from heaven and consumed the sacrifice", "A great wind blew"],
-            "correct": 2,
+            "options": ["Rain fell immediately", "An earthquake shook the mountain", "A great wind blew", "Fire fell from heaven and consumed the sacrifice"],
+            "correct": 3,
             "explanation": "God sent fire from heaven that consumed Elijah's sacrifice, the wood, the stones, and even the water, proving He is the true God."
         },
         {
@@ -55,8 +55,8 @@
         {
             "id": 8,
             "question": "What important book was found during repairs to the temple in Josiah's time?",
-            "options": ["A history book", "The Book of the Law", "A book of songs", "A book of maps"],
-            "correct": 1,
+            "options": ["The Book of the Law", "A history book", "A book of songs", "A book of maps"],
+            "correct": 0,
             "explanation": "The high priest Hilkiah found the Book of the Law (the Scriptures) during temple repairs. When Josiah heard it read, he led the nation back to God."
         }
     ]

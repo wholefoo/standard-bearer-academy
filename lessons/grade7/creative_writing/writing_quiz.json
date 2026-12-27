@@ -19,12 +19,12 @@
             "id": 2,
             "question": "What are the five parts of plot structure?",
             "options": [
-                "Character, setting, theme, symbol, and tone",
                 "Exposition, rising action, climax, falling action, and resolution",
+                "Character, setting, theme, symbol, and tone",
                 "Introduction, body paragraph 1, body paragraph 2, body paragraph 3, and conclusion",
                 "Beginning, problem, solution, moral, and ending"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "The five-part plot structure is exposition (setup), rising action (building tension), climax (turning point), falling action (consequences), and resolution (conclusion)."
         },
         {
@@ -33,10 +33,10 @@
             "options": [
                 "Person vs. person",
                 "Person vs. nature",
-                "Person vs. self",
-                "Person vs. society"
+                "Person vs. society",
+                "Person vs. self"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "Person vs. self is an internal conflict where a character struggles with their own thoughts, emotions, fears, or moral decisions — like Jonah wrestling with God's call."
         },
         {
@@ -44,23 +44,23 @@
             "question": "What is the primary purpose of dialogue in fiction?",
             "options": [
                 "To fill up space on the page",
-                "To reveal character, provide information, and advance the plot",
                 "To show off the author's vocabulary",
+                "To reveal character, provide information, and advance the plot",
                 "To replace all description and narration"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "Good dialogue serves multiple purposes: it reveals who characters are through how they speak, provides necessary information, and moves the story forward."
         },
         {
             "id": 5,
             "question": "Why are perfect, flawless characters often considered poor character development?",
             "options": [
-                "Because readers cannot relate to them and they have no room for growth",
                 "Because all real people are evil",
+                "Because readers cannot relate to them and they have no room for growth",
                 "Because the Bible says all characters must be sinful",
                 "Because only villains are interesting"
             ],
-            "correct": 0,
+            "correct": 1,
             "explanation": "Perfect characters are boring because readers cannot relate to them and they have no room for growth. Real virtue is demonstrated through struggle. Even Biblical heroes like David and Peter had significant flaws."
         },
         {
@@ -68,11 +68,11 @@
             "question": "What is a haiku?",
             "options": [
                 "A fourteen-line poem about love",
-                "A three-line poem with a 5-7-5 syllable pattern, often about nature",
+                "A humorous five-line poem with an AABBA rhyme scheme",
                 "A poem where the first letters of each line spell a word",
-                "A humorous five-line poem with an AABBA rhyme scheme"
+                "A three-line poem with a 5-7-5 syllable pattern, often about nature"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "A haiku is a three-line poem with five syllables in the first line, seven in the second, and five in the third. It traditionally focuses on nature and a single moment of observation."
         },
         {
@@ -80,23 +80,23 @@
             "question": "What is the difference between editing and revision?",
             "options": [
                 "They are the same thing",
-                "Editing focuses on big-picture issues while revision focuses on grammar",
                 "Revision focuses on big-picture issues (structure, story, characters) while editing focuses on details (grammar, spelling, punctuation)",
+                "Editing focuses on big-picture issues while revision focuses on grammar",
                 "Editing is for poetry and revision is for fiction"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Revision addresses the big picture — does the story work? Are the characters believable? Editing addresses the details — grammar, spelling, punctuation, and sentence-level clarity. You should revise before you edit."
         },
         {
             "id": 8,
             "question": "According to Philippians 4:8, what kinds of things should we focus on — including in our writing?",
             "options": [
-                "Whatever is popular and trendy",
                 "Whatever is true, noble, right, pure, lovely, admirable, excellent, and praiseworthy",
+                "Whatever is popular and trendy",
                 "Whatever will make us famous",
                 "Whatever is shocking and controversial"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Philippians 4:8 calls us to focus on what is true, noble, right, pure, lovely, admirable, excellent, and praiseworthy. This guides Christian writers to create characters and stories that reflect these qualities."
         }
     ]

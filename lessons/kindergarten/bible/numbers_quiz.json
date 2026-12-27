@@ -6,8 +6,8 @@
         {
             "id": 1,
             "question": "How many gods are there?",
-            "options": ["Two", "One", "Three", "Ten"],
-            "correct": 1,
+            "options": ["Two", "Ten", "Three", "One"],
+            "correct": 3,
             "explanation": "There is only ONE God! The Bible says, 'The LORD our God, the LORD is one' (Deuteronomy 6:4)."
         },
         {
@@ -27,15 +27,15 @@
         {
             "id": 4,
             "question": "How many Gospels are in the Bible?",
-            "options": ["Two", "Three", "Five", "Four"],
-            "correct": 3,
+            "options": ["Two", "Four", "Five", "Three"],
+            "correct": 1,
             "explanation": "There are FOUR Gospels in the Bible: Matthew, Mark, Luke, and John."
         },
         {
             "id": 5,
             "question": "How many loaves of bread did the little boy give to Jesus?",
-            "options": ["Three", "Ten", "Five", "Two"],
-            "correct": 2,
+            "options": ["Five", "Ten", "Three", "Two"],
+            "correct": 0,
             "explanation": "The little boy had FIVE small loaves of bread, and Jesus used them to feed over 5,000 people (John 6:9-11)!"
         }
     ]

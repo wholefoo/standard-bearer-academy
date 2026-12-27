@@ -6,50 +6,58 @@
         {
             "id": 1,
             "question": "Who was the first president of the United States?",
-            "options": ["Abraham Lincoln", "George Washington", "Betsy Ross", "Benjamin Franklin"],
-            "correct": 1
+            "options": ["George Washington", "Abraham Lincoln", "Betsy Ross", "Benjamin Franklin"],
+            "correct": 0,
+            "explanation": "George Washington led the American army and later became the first U.S. president. He took office in 1789."
         },
         {
             "id": 2,
-            "question": "Why was Abraham Lincoln called 'Honest Abe'?",
-            "options": ["He was very tall", "He always told the truth", "He lived in a big house", "He was a soldier"],
-            "correct": 1
+            "question": "Why did people call Abraham Lincoln 'Honest Abe'?",
+            "options": ["He was very tall", "He lived in a big house", "People knew they could trust him", "He was a soldier"],
+            "correct": 2,
+            "explanation": "People trusted Lincoln because he was known for telling the truth. That is how he earned his nickname."
         },
         {
             "id": 3,
-            "question": "What did Betsy Ross sew?",
-            "options": ["A quilt", "A dress", "The first American flag", "A blanket"],
-            "correct": 2
+            "question": "In the story told by her family, what did Betsy Ross sew?",
+            "options": ["A quilt", "A dress", "A blanket", "The first American flag"],
+            "correct": 3,
+            "explanation": "Betsy Ross made flags. Her family said she sewed the first American flag, but we do not know for sure."
         },
         {
             "id": 4,
-            "question": "How did Harriet Tubman find her way at night?",
-            "options": ["She used a map", "She followed the North Star", "She used a flashlight", "She followed a road"],
-            "correct": 1
+            "question": "Which star could help Harriet Tubman find north at night?",
+            "options": ["She used a map", "She used a flashlight", "She followed the North Star", "She followed a road"],
+            "correct": 2,
+            "explanation": "The North Star helps travelers find north. It was one clue people could use on a dark night."
         },
         {
             "id": 5,
-            "question": "Why did the Pilgrims come to America?",
-            "options": ["To find gold", "To go on vacation", "To worship God freely", "To build a castle"],
-            "correct": 2
+            "question": "Why did the Pilgrims want to start a new community in America?",
+            "options": ["To find gold", "To worship God freely", "To go on vacation", "To build a castle"],
+            "correct": 1,
+            "explanation": "The Pilgrims wanted a place where they could worship God together in their own way."
         },
         {
             "id": 6,
             "question": "What ship did the Pilgrims sail on?",
-            "options": ["The Titanic", "The Mayflower", "The Santa Maria", "The Freedom"],
-            "correct": 1
+            "options": ["The Titanic", "The Freedom", "The Santa Maria", "The Mayflower"],
+            "correct": 3,
+            "explanation": "The Mayflower carried the Pilgrims across the Atlantic Ocean in 1620."
         },
         {
             "id": 7,
             "question": "What words in the Pledge of Allegiance remind us that America honors God?",
             "options": ["Liberty and justice", "One nation under God", "Stars and stripes", "We the people"],
-            "correct": 1
+            "correct": 1,
+            "explanation": "The words “under God” come right after “one nation” in the pledge. They remind us to honor God."
         },
         {
             "id": 8,
             "question": "What Bible verse is on the Liberty Bell?",
-            "options": ["Genesis 1:1", "John 3:16", "Leviticus 25:10", "Psalm 23:1"],
-            "correct": 2
+            "options": ["Leviticus 25:10", "John 3:16", "Genesis 1:1", "Psalm 23:1"],
+            "correct": 0,
+            "explanation": "The bell bears words from Leviticus about proclaiming liberty. Liberty is another word for freedom."
         }
     ]
 }

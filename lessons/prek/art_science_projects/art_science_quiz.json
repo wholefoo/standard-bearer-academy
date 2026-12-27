@@ -6,15 +6,15 @@
         {
             "id": 1,
             "question": "Who is the greatest Creator of all?",
-            "options": ["Our teacher", "God", "The animals", "The wind"],
-            "correct": 1,
+            "options": ["Our teacher", "The wind", "The animals", "God"],
+            "correct": 3,
             "explanation": "God is the greatest Creator! He made the heavens and the earth and everything in them (Genesis 1:1)."
         },
         {
             "id": 2,
             "question": "What can you find outside to make a nature collage?",
-            "options": ["Toys and blocks", "Leaves, sticks, and flowers", "Books and crayons", "Cups and plates"],
-            "correct": 1,
+            "options": ["Toys and blocks", "Books and crayons", "Leaves, sticks, and flowers", "Cups and plates"],
+            "correct": 2,
             "explanation": "We can find leaves, sticks, flowers, and pebbles outside — all beautiful things God made for us to enjoy!"
         },
         {
@@ -27,8 +27,8 @@
         {
             "id": 4,
             "question": "Who made all the animals?",
-            "options": ["The animals made themselves", "God made them", "Nobody made them", "People made them"],
-            "correct": 1,
+            "options": ["The animals made themselves", "People made them", "Nobody made them", "God made them"],
+            "correct": 3,
             "explanation": "God made all the animals — big ones, tiny ones, and every kind in between (Genesis 1:25)!"
         },
         {
@@ -41,8 +41,8 @@
         {
             "id": 6,
             "question": "How many senses did God give us?",
-            "options": ["Two", "Three", "Five", "Ten"],
-            "correct": 2,
+            "options": ["Five", "Three", "Two", "Ten"],
+            "correct": 0,
             "explanation": "God gave us five wonderful senses — sight, hearing, smell, taste, and touch — so we can enjoy His creation (Psalm 139:14)!"
         }
     ]

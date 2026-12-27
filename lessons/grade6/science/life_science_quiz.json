@@ -31,12 +31,12 @@
             "id": 3,
             "question": "Who developed the modern system of biological classification and is known as the 'Father of Taxonomy'?",
             "options": [
-                "Charles Darwin",
-                "Robert Hooke",
                 "Carl Linnaeus",
+                "Robert Hooke",
+                "Charles Darwin",
                 "Louis Pasteur"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Carl Linnaeus, a devout Christian scientist, developed the hierarchical classification system and binomial nomenclature that is still used today. He saw classifying organisms as a way of understanding God's design in creation."
         },
         {
@@ -44,11 +44,11 @@
             "question": "According to Genesis 1, God created living things 'according to their kinds.' What does this mean for how we understand the diversity of life?",
             "options": [
                 "All organisms descended from a single common ancestor",
-                "God created distinct groups of organisms, and while variation occurs within kinds, one kind does not change into a fundamentally different kind",
+                "All organisms were created looking exactly as they do today with no variation",
                 "No variation is possible within any group of organisms",
-                "All organisms were created looking exactly as they do today with no variation"
+                "God created distinct groups of organisms, and while variation occurs within kinds, one kind does not change into a fundamentally different kind"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "The Biblical concept of 'created kinds' teaches that God made distinct groups of organisms. Significant variation can occur within a kind (such as the many breeds of dogs), but one kind does not transform into an entirely different kind."
         },
         {
@@ -67,12 +67,12 @@
             "id": 6,
             "question": "In a food chain, what role do producers play?",
             "options": [
-                "They hunt and eat other animals",
-                "They break down dead organisms and return nutrients to the soil",
                 "They convert sunlight into energy through photosynthesis, forming the base of the food chain",
+                "They break down dead organisms and return nutrients to the soil",
+                "They hunt and eat other animals",
                 "They regulate the population of predators"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Producers, mainly plants, convert sunlight into energy through photosynthesis. They form the base of every food chain, providing the energy that sustains all other organisms in the ecosystem."
         },
         {
@@ -93,10 +93,10 @@
             "options": [
                 "To exploit all natural resources without concern",
                 "To worship nature as divine",
-                "To work it and take care of it — to be faithful stewards",
-                "To leave nature completely untouched"
+                "To leave nature completely untouched",
+                "To work it and take care of it — to be faithful stewards"
             ],
-            "correct": 2,
+            "correct": 3,
             "explanation": "God placed humans in the Garden to 'work it and take care of it,' establishing our role as stewards of His creation. We are to use natural resources wisely while caring for the environment God entrusted to us."
         }
     ]

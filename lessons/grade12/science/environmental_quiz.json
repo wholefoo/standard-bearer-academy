@@ -19,24 +19,24 @@
             "id": 2,
             "question": "What percentage of Earth's water is freshwater readily accessible in lakes, rivers, and streams?",
             "options": [
-                "Less than 1%",
-                "About 10%",
                 "About 30%",
+                "About 10%",
+                "Less than 1%",
                 "About 50%"
             ],
-            "correct": 0,
+            "correct": 2,
             "explanation": "Less than 1% of Earth's water is readily accessible surface freshwater. About 97% is saltwater, and of the 3% that is freshwater, most is locked in ice caps/glaciers or stored as groundwater."
         },
         {
             "id": 3,
             "question": "Which of the following is the most abundant greenhouse gas in Earth's atmosphere?",
             "options": [
-                "Carbon dioxide",
-                "Methane",
                 "Water vapor",
+                "Methane",
+                "Carbon dioxide",
                 "Nitrous oxide"
             ],
-            "correct": 2,
+            "correct": 0,
             "explanation": "Water vapor is the most abundant greenhouse gas and the largest contributor to the natural greenhouse effect, though it receives less public attention than carbon dioxide."
         },
         {
@@ -44,11 +44,11 @@
             "question": "What Biblical principle is reflected in the Levitical command to let the land rest every seventh year?",
             "options": [
                 "The land should never be farmed",
-                "Sustainable agriculture through periodic soil rest",
+                "Farming is less important than other occupations",
                 "Only certain crops should be grown",
-                "Farming is less important than other occupations"
+                "Sustainable agriculture through periodic soil rest"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "The Sabbath year for the land (Leviticus 25:3-4) anticipates modern principles of sustainable agriculture, recognizing that soil needs periodic rest to recover nutrients and maintain long-term productivity."
         },
         {
@@ -68,11 +68,11 @@
             "question": "According to Genesis 2:15, what is humanity's relationship to the earth?",
             "options": [
                 "Humans should worship the earth",
-                "Humans should exploit the earth without limits",
+                "Humans should work and take care of the earth as stewards",
                 "Humans should leave the earth completely untouched",
-                "Humans should work and take care of the earth as stewards"
+                "Humans should exploit the earth without limits"
             ],
-            "correct": 3,
+            "correct": 1,
             "explanation": "Genesis 2:15 establishes that God placed humanity in the garden 'to work it and take care of it,' establishing a stewardship mandate that combines productive use with responsible care."
         },
         {
@@ -80,11 +80,11 @@
             "question": "What is the difference between point source and nonpoint source water pollution?",
             "options": [
                 "Point source is natural; nonpoint source is man-made",
-                "Point source comes from identifiable locations; nonpoint source comes from diffuse sources",
+                "There is no meaningful difference",
                 "Point source is more dangerous than nonpoint source",
-                "There is no meaningful difference"
+                "Point source comes from identifiable locations; nonpoint source comes from diffuse sources"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Point source pollution comes from identifiable, specific locations (like factory discharge pipes), while nonpoint source pollution comes from diffuse sources (like agricultural runoff across wide areas)."
         },
         {
@@ -92,23 +92,23 @@
             "question": "Which environmental philosophy advocates for the wise use of natural resources rather than leaving nature entirely untouched?",
             "options": [
                 "Preservation",
-                "Conservation",
                 "Environmentalism",
+                "Conservation",
                 "Naturalism"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "Conservation advocates for the wise use and management of natural resources to ensure their availability for current and future generations, while preservation seeks to protect nature from human use entirely."
         },
         {
             "id": 9,
             "question": "How long can it take to form one inch of topsoil through natural processes?",
             "options": [
-                "1-5 years",
+                "500-1,000 years",
                 "10-50 years",
                 "100-200 years",
-                "500-1,000 years"
+                "1-5 years"
             ],
-            "correct": 3,
+            "correct": 0,
             "explanation": "It can take 500 to 1,000 years to form just one inch of topsoil through natural weathering processes, underscoring the critical importance of soil conservation."
         },
         {
@@ -116,11 +116,11 @@
             "question": "According to Psalm 24:1, who is the ultimate owner of the earth?",
             "options": [
                 "Humanity collectively",
-                "National governments",
                 "The Lord (God)",
+                "National governments",
                 "No one — the earth belongs to itself"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Psalm 24:1 declares, 'The earth is the Lord's, and everything in it.' God is the ultimate owner of creation; humans are stewards entrusted with its care, not owners with unlimited rights."
         }
     ]

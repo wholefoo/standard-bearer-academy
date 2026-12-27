@@ -6,8 +6,8 @@
         {
             "id": 1,
             "question": "Why did God put a rainbow in the sky?",
-            "options": ["To make it rain", "As a promise to never flood the whole earth again", "To hide the sun", "Because He was bored"],
-            "correct": 1,
+            "options": ["As a promise to never flood the whole earth again", "To make it rain", "To hide the sun", "Because He was bored"],
+            "correct": 0,
             "explanation": "God put the rainbow in the sky as a promise to Noah that He would never flood the whole earth again (Genesis 9:13)."
         },
         {
@@ -20,22 +20,22 @@
         {
             "id": 3,
             "question": "What is a ramp?",
-            "options": ["A flat surface that goes up to help move things", "A kind of animal", "A type of food", "A color"],
-            "correct": 0,
+            "options": ["A type of food", "A kind of animal", "A flat surface that goes up to help move things", "A color"],
+            "correct": 2,
             "explanation": "A ramp is a flat surface that goes up. It helps us move heavy things more easily. God gave people wisdom to create tools like ramps!"
         },
         {
             "id": 4,
             "question": "What happens when you put a leaf in water?",
-            "options": ["It disappears", "It sinks to the bottom", "It floats", "It turns blue"],
-            "correct": 2,
+            "options": ["It floats", "It sinks to the bottom", "It disappears", "It turns blue"],
+            "correct": 0,
             "explanation": "Leaves are light, so they float on water! God designed water in amazing ways."
         },
         {
             "id": 5,
             "question": "The Bible says God is like a potter and we are like what?",
-            "options": ["Water", "Clay", "Rocks", "Flowers"],
-            "correct": 1,
+            "options": ["Water", "Flowers", "Rocks", "Clay"],
+            "correct": 3,
             "explanation": "The Bible says we are the clay and God is the potter. He shapes us with love and care (Isaiah 64:8)!"
         },
         {

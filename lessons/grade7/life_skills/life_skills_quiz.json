@@ -7,12 +7,12 @@
             "id": 1,
             "question": "Which of the following is the MOST important kitchen safety rule?",
             "options": [
-                "Use the biggest knife available for every task",
                 "Always wash your hands before handling food",
+                "Use the biggest knife available for every task",
                 "Cook everything on the highest heat setting",
                 "Leave the oven on when you leave the kitchen"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Washing your hands before handling food is a fundamental kitchen safety practice that prevents the spread of bacteria and keeps food safe to eat."
         },
         {
@@ -32,11 +32,11 @@
             "question": "Why should you sort laundry before washing it?",
             "options": [
                 "It is not necessary — you can wash everything together",
-                "To prevent colors from bleeding onto lighter clothes and to protect delicate fabrics",
+                "Because the washing machine cannot handle mixed loads",
                 "To make the laundry pile look organized",
-                "Because the washing machine cannot handle mixed loads"
+                "To prevent colors from bleeding onto lighter clothes and to protect delicate fabrics"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "Sorting laundry prevents color bleeding (dark dyes transferring to light fabrics) and protects delicate items from damage. It is an essential step in proper clothing care."
         },
         {
@@ -44,11 +44,11 @@
             "question": "What is the basic stitch called where you push the needle up through fabric and back down in a line?",
             "options": [
                 "The cross stitch",
-                "The running stitch",
                 "The chain stitch",
+                "The running stitch",
                 "The blanket stitch"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "The running stitch is the most basic sewing stitch. You push the needle up through the fabric, then back down a short distance away, creating small, even stitches in a straight line."
         },
         {
@@ -56,11 +56,11 @@
             "question": "According to John 6:12, what did Jesus tell His disciples to do after feeding the five thousand?",
             "options": [
                 "Throw away the leftover food",
-                "Give all the leftovers to the poor",
                 "Gather the leftover pieces so nothing would be wasted",
+                "Give all the leftovers to the poor",
                 "Leave the leftovers for the birds"
             ],
-            "correct": 2,
+            "correct": 1,
             "explanation": "Jesus instructed His disciples to gather the leftover food so nothing would be wasted. This principle of avoiding waste applies directly to meal planning and food stewardship."
         },
         {
@@ -68,11 +68,11 @@
             "question": "What does 'mise en place' mean in cooking?",
             "options": [
                 "Cooking at the highest temperature",
-                "Everything in its place — gathering all ingredients and tools before starting",
+                "Cleaning the kitchen after cooking",
                 "Eating the meal as soon as it is cooked",
-                "Cleaning the kitchen after cooking"
+                "Everything in its place — gathering all ingredients and tools before starting"
             ],
-            "correct": 1,
+            "correct": 3,
             "explanation": "'Mise en place' is a French cooking term meaning 'everything in its place.' It means reading the recipe, gathering all ingredients and tools, and preparing them before you start cooking."
         },
         {
@@ -80,23 +80,23 @@
             "question": "How does meal planning help families save money?",
             "options": [
                 "It does not — meal planning costs more",
-                "By reducing food waste, avoiding impulse purchases, and cooking at home instead of eating out",
                 "By only eating one meal per day",
+                "By reducing food waste, avoiding impulse purchases, and cooking at home instead of eating out",
                 "By buying the most expensive ingredients available"
             ],
-            "correct": 1,
+            "correct": 2,
             "explanation": "Meal planning saves money by helping families buy only what they need (reducing waste), stick to a grocery list (avoiding impulse buys), and cook at home (which is much cheaper than eating out)."
         },
         {
             "id": 8,
             "question": "How did Dorcas (Tabitha) use her sewing skills to serve others?",
             "options": [
-                "She opened a clothing store for profit",
                 "She made robes and clothing for widows and those in need",
+                "She opened a clothing store for profit",
                 "She only sewed garments for the temple",
                 "She taught sewing classes at the synagogue"
             ],
-            "correct": 1,
+            "correct": 0,
             "explanation": "Dorcas made robes and clothing for widows and those in need (Acts 9:39). Her sewing skills were a practical ministry that blessed her community, showing that practical skills can be used to serve God."
         }
     ]

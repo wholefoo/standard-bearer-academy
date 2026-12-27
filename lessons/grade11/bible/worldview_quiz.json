@@ -8,66 +8,72 @@
             "question": "What is a worldview?",
             "options": [
                 "A political ideology",
-                "A comprehensive framework of beliefs through which a person interprets all of reality",
                 "A scientific theory about the origin of the universe",
+                "A comprehensive framework of beliefs through which a person interprets all of reality",
                 "A set of religious rituals and practices"
             ],
-            "correct": 1
+            "correct": 2,
+            "explanation": "A worldview shapes how someone interprets evidence, understands human purpose and judges right and wrong. A political view addresses only part of that picture."
         },
         {
             "id": 2,
             "question": "What are the four acts of the Biblical worldview's grand narrative?",
             "options": [
                 "Birth, Life, Death, Judgment",
-                "Law, Prophets, Gospels, Epistles",
                 "Creation, Fall, Redemption, Restoration",
+                "Law, Prophets, Gospels, Epistles",
                 "Faith, Hope, Love, Obedience"
             ],
-            "correct": 2
+            "correct": 1,
+            "explanation": "Creation explains the world's goodness, the Fall the entrance of sin, redemption Christ's saving work, and restoration the promised renewal of creation."
         },
         {
             "id": 3,
             "question": "What is naturalism?",
             "options": [
-                "The belief that nature is sacred and should be worshipped",
                 "The worldview that the physical, material universe is all that exists",
+                "The belief that nature is sacred and should be worshipped",
                 "The belief that humans should live in harmony with nature",
                 "The scientific study of natural phenomena"
             ],
-            "correct": 1
+            "correct": 0,
+            "explanation": "Naturalism treats nature as the whole of reality. That is a philosophical claim, distinct from studying natural processes in a science experiment."
         },
         {
             "id": 4,
             "question": "According to C.S. Lewis, why is naturalism self-defeating?",
             "options": [
                 "Because science has disproven it",
-                "Because it is too complicated for most people to understand",
                 "Because if our thoughts are mere chemical reactions, we have no reason to trust them — including the thought that naturalism is true",
+                "Because it is too complicated for most people to understand",
                 "Because it contradicts the theory of evolution"
             ],
-            "correct": 2
+            "correct": 1,
+            "explanation": "Lewis asks whether a purely causal account of a belief explains why the belief is rationally warranted. His challenge also applies to belief in naturalism itself."
         },
         {
             "id": 5,
-            "question": "Why is the statement 'There are no absolute moral truths' self-refuting?",
+            "question": "Why is the command “Everyone has a moral duty to reject all absolute moral duties” self-contradictory?",
             "options": [
-                "Because morality is always culturally determined",
                 "Because it is itself presented as an absolute moral truth",
+                "Because morality is always culturally determined",
                 "Because some cultures do have absolute truths",
                 "Because science cannot measure moral truths"
             ],
-            "correct": 1
+            "correct": 0,
+            "explanation": "If a speaker insists everyone is morally obligated to reject all universal moral duties, that obligation is itself universal. The contradiction depends on making that demand."
         },
         {
             "id": 6,
-            "question": "What is postmodernism's central claim about truth?",
+            "question": "Which view of truth does the lesson criticize in its discussion of postmodernism?",
             "options": [
                 "That truth can only be discovered through science",
                 "That truth is found in ancient traditions",
                 "That objective truth is unknowable or nonexistent, and all truth claims are expressions of power",
                 "That truth is revealed only through Scripture"
             ],
-            "correct": 2
+            "correct": 2,
+            "explanation": "The lesson focuses on critiques of universal claims that ask whose perspective and power shape accepted knowledge. Different postmodern thinkers answer that question differently."
         },
         {
             "id": 7,
@@ -75,32 +81,35 @@
             "options": [
                 "From cultural consensus",
                 "From individual conscience",
-                "From the character of God",
-                "From evolutionary advantage"
+                "From evolutionary advantage",
+                "From the character of God"
             ],
-            "correct": 2
+            "correct": 3,
+            "explanation": "In this account God's goodness provides a standard beyond personal preference or majority opinion. A society can approve a practice and still be morally wrong."
         },
         {
             "id": 8,
             "question": "What did Abraham Kuyper mean when he said there is 'not a square inch' over which Christ does not claim sovereignty?",
             "options": [
                 "That Christians should control every government",
-                "That the church should own all property",
                 "That every area of life — science, art, politics, education — falls under Christ's lordship",
+                "That the church should own all property",
                 "That Christians should never engage with secular culture"
             ],
-            "correct": 2
+            "correct": 1,
+            "explanation": "Kuyper rejects a division between religious life and supposedly independent pursuits. For example, scholarship and business also carry responsibilities to Christ."
         },
         {
             "id": 9,
             "question": "What does 1 Peter 3:15 command Christians to do?",
             "options": [
                 "Avoid all philosophical debates",
-                "Be prepared to give an answer for the hope they have, with gentleness and respect",
+                "Separate completely from secular society",
                 "Prove God's existence through scientific experiments",
-                "Separate completely from secular society"
+                "Be prepared to give an answer for the hope they have, with gentleness and respect"
             ],
-            "correct": 1
+            "correct": 3,
+            "explanation": "Peter pairs readiness to explain Christian hope with instructions about manner. A careful defense should show respect for the person asking."
         },
         {
             "id": 10,
@@ -108,10 +117,11 @@
             "options": [
                 "Apologetics replaces evangelism in the modern world",
                 "Apologetics and evangelism are unrelated activities",
-                "Apologetics removes intellectual barriers so that people can hear and respond to the Gospel",
-                "Evangelism is for uneducated people; apologetics is for intellectuals"
+                "Evangelism is for uneducated people; apologetics is for intellectuals",
+                "Apologetics removes intellectual barriers so that people can hear and respond to the Gospel"
             ],
-            "correct": 2
+            "correct": 3,
+            "explanation": "Answering an objection can clear up a misunderstanding about Christianity. Evangelism then communicates the good news that the defense helps the listener understand."
         }
     ]
 }

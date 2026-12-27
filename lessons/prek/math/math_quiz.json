@@ -6,8 +6,8 @@
         {
             "id": 1,
             "question": "How many fingers are on one hand?",
-            "options": ["3", "5", "10", "2"],
-            "correct": 1,
+            "options": ["5", "3", "10", "2"],
+            "correct": 0,
             "explanation": "You have 5 fingers on one hand! God gave us fingers to count with."
         },
         {
@@ -27,15 +27,15 @@
         {
             "id": 4,
             "question": "Which animal is bigger?",
-            "options": ["An ant", "A butterfly", "An elephant", "A mouse"],
-            "correct": 2,
+            "options": ["An ant", "A butterfly", "A mouse", "An elephant"],
+            "correct": 3,
             "explanation": "An elephant is the biggest! God made big animals and small animals, and each one is special."
         },
         {
             "id": 5,
             "question": "What comes after the number 7?",
-            "options": ["6", "9", "8", "5"],
-            "correct": 2,
+            "options": ["6", "8", "9", "5"],
+            "correct": 1,
             "explanation": "8 comes after 7! Great counting! 6, 7, 8, 9, 10!"
         }
     ]
