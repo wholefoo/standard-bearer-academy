@@ -23,6 +23,8 @@ ORIGIN = "https://standardbeareracademy.com"
 STYLESHEET = "static/css/style.css"
 ASSETS = (STYLESHEET, "static/images/social-share.png")
 METADATA = ("robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt")
+CSS_RESOURCE = re.compile(r"@import|\burl\s*\(", re.I)
+SCRIPT_RESOURCE = re.compile(r"\bimport\s*\(|\bnew\s+Image\b")
 FORBIDDEN = re.compile(
     r"googletagmanager|google-analytics|gtag\s*\(|\bfetch\s*\(|XMLHttpRequest|sendBeacon|"
     r"WebSocket|EventSource|localStorage|sessionStorage|indexedDB|document\.cookie|serviceWorker|"
@@ -106,9 +108,26 @@ class Page(HTMLParser):
         self.links = set()
         self.questions = []
         self.forms = 0
+        self.inline = None
+
+    def check_css(self, text):
+        require(not CSS_RESOURCE.search(text), f"{self.route}: unexpected CSS resource")
+
+    def handle_data(self, data):
+        if self.inline == "style":
+            self.check_css(data)
+        elif self.inline == "script":
+            # Reject the loading mechanisms even when the address is computed.
+            require(not SCRIPT_RESOURCE.search(data), f"{self.route}: unexpected script resource")
+
+    def handle_endtag(self, tag):
+        if self.inline == tag:
+            self.inline = None
 
     def handle_starttag(self, tag, attrs):
         data = dict(attrs)
+        if tag == "style" or (tag == "script" and data.get("type") != "application/ld+json"):
+            self.inline = tag
         require(tag not in {"iframe", "object", "embed", "base", "frame"} and
                 not (tag == "meta" and data.get("http-equiv", "").lower() == "refresh"),
                 f"{self.route}: unexpected {tag}")
@@ -120,6 +139,8 @@ class Page(HTMLParser):
         if tag == "link" and data.get("rel") == "canonical":
             self.canonicals.append(data.get("href"))
         for attr, value in attrs:
+            if attr == "style":
+                self.check_css(value or "")
             require(attr not in {"action", "formaction", "srcset", "ping", "srcdoc"}
                     and not (tag == "script" and attr == "src"), f"{self.route}: unexpected {attr}")
             if attr not in {"href", "src", "poster"}:
@@ -176,7 +197,7 @@ def generate(app, release_date):
     routes, quizzes = catalog(app.config["ACADEMY_GRADES"])
     targets = routes | {"/" + f for f in ASSETS + METADATA}
     css, stylesheet_url = load_stylesheet()
-    require(not re.search(rb"@import|url\s*\(", css, re.I), "Unexpected CSS resource")
+    require(not CSS_RESOURCE.search(css.decode("utf-8")), "Unexpected CSS resource")
     output = {STYLESHEET: css}
     graph = {}
     for route in sorted(routes):

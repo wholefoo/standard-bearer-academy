@@ -21,6 +21,27 @@ class StaticValidationTests(unittest.TestCase):
             with self.subTest(extra=extra), self.assertRaises(ValueError):
                 site.validate_page("/", head + extra, targets)
 
+    def assert_resource_rejected(self, fragment, kind):
+        head = f'<link rel="canonical" href="{site.ORIGIN}/">'
+        head += f'<link rel="stylesheet" href="{site.load_stylesheet()[1]}">'
+        with self.assertRaisesRegex(ValueError, f"unexpected {kind} resource"):
+            site.validate_page("/", head + fragment, {"/", "/" + site.STYLESHEET})
+
+    def test_style_import(self):
+        self.assert_resource_rejected('<style>@import "https://example.org/a.css";</style>', "CSS")
+
+    def test_style_url(self):
+        self.assert_resource_rejected("<style>p { background: URL(//example.org/a) }</style>", "CSS")
+
+    def test_style_attribute_url(self):
+        self.assert_resource_rejected('<p style="background:url(https://example.org/a)">A</p>', "CSS")
+
+    def test_script_import(self):
+        self.assert_resource_rejected('<script>import ("https://example.org/a.js")</script>', "script")
+
+    def test_script_image(self):
+        self.assert_resource_rejected('<script>new Image().src = "https://example.org/a"</script>', "script")
+
     def test_stylesheet_version(self):
         css = b"body {\n    color: blue;\n}\n"
         version = sha256(css).hexdigest()[:10]
