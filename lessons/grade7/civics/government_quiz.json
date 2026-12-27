@@ -5,7 +5,7 @@
     "questions": [
         {
             "id": 1,
-            "question": "Which verse does this lesson compare with the three functions of government?",
+            "question": "Which Bible verse describes the three functions of government (judge, lawgiver, king) that inspired the separation of powers?",
             "options": ["Genesis 1:1", "Romans 13:1", "Isaiah 33:22", "Psalm 119:105"],
             "correct": 2,
             "explanation": "Isaiah describes God as judge, lawgiver and king. The lesson uses those roles to illustrate the three functions that our Constitution divides among branches."

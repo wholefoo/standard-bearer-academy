@@ -31,6 +31,9 @@
 
 <section class="section" style="padding-top: 0;">
     <div class="container">
+        {% if grade == 'grade1' %}
+        <p><a class="btn btn-primary" href="/plan/grade1">Grade 1 · 36-week teaching plan</a></p>
+        {% endif %}
         <div class="subject-grid">
             {% for c in grade_courses %}
             <a href="/course/{{ c.grade }}/{{ c.subject }}" class="subject-card" style="text-decoration:none; color: inherit;">

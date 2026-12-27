@@ -16,7 +16,7 @@ from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile, ZipInfo
 from flask import g
 
 import content_loader as content
-from curriculum_audit import check_distribution, validate_assessment, validate_lesson, validate_question
+from curriculum_audit import unit_checks, check_distribution, validate_assessment, validate_lesson, validate_question
 
 ROOT = Path(__file__).resolve().parent
 ORIGIN = "https://standardbeareracademy.com"
@@ -45,7 +45,7 @@ def slug(value):
 
 def catalog(grades):
     """Derive the allowlist independently of sitemap generation."""
-    routes = {"/", "/about", "/dashboard", "/privacy", "/terms"}
+    routes = {"/plan/grade1", "/", "/about", "/dashboard", "/privacy", "/terms"}
     routes.update("/grade/" + slug(grade) for grade in grades)
     quizzes = {}
     expected = set()
@@ -81,6 +81,11 @@ def catalog(grades):
         check_distribution(quiz["questions"], key)
         validate_assessment(course, quiz["questions"], key)
         quizzes["/quiz/" + key] = answers
+        for check, questions in unit_checks(course, key):
+            expected.add(f"{key}/{check}.json")
+            quizzes[f"/quiz/unit/{key}/{check}"] = {
+                str(q["id"]): [q["correct"], q["explanation"]] for q in questions
+            }
     root = Path(content.LESSONS_DIR)
     actual = {p.relative_to(root).as_posix() for p in root.rglob("*.json")}
     require(quizzes and actual == expected, f"Curriculum inventory mismatch: {sorted(actual ^ expected)[:5]}")

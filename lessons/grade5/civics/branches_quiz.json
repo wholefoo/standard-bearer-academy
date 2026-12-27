@@ -5,7 +5,7 @@
     "questions": [
         {
             "id": 1,
-            "question": "Which verse names God as judge, lawgiver and king?",
+            "question": "Which Bible verse inspired the Founders' idea of three branches of government?",
             "options": [
                 "Genesis 1:1",
                 "Psalm 23:1",
@@ -29,7 +29,7 @@
         },
         {
             "id": 3,
-            "question": "How many seats are on the U.S. Supreme Court today?",
+            "question": "How many justices serve on the Supreme Court?",
             "options": [
                 "5",
                 "9",

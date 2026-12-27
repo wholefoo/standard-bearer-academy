@@ -4,7 +4,7 @@ from datetime import date
 from decimal import Decimal, ROUND_HALF_UP
 import re
 
-from content_loader import get_available_courses, get_all_lessons_for_course, load_quiz
+from content_loader import get_available_courses, get_all_lessons_for_course, load_quiz, unit_quizzes
 
 
 def report_dates(args):
@@ -85,10 +85,15 @@ def student_report(cur, family_id, student_id, dates):
             # Never resolve a path from a retired or unrecognized database key.
             lessons, manifest = get_all_lessons_for_course(*key) if key in catalog else ([], None)
             quiz_id = manifest.get("quiz_id") if manifest else None
-            quiz = load_quiz(*key, quiz_id) if quiz_id else None
+            quiz_titles = {}
+            if quiz_id:
+                for qid in [quiz_id, *unit_quizzes(manifest)]:
+                    quiz = load_quiz(*key, qid)
+                    if quiz:
+                        quiz_titles[qid] = quiz.get("title")
             courses[key] = dict(grade=key[0], subject=key[1], done=0, total=len(lessons),
                                 titles={l["id"]: l["title"] for l in lessons},
-                                quiz_id=quiz_id, quiz_title=quiz.get("title") if quiz else None)
+                                quiz_titles=quiz_titles)
         course = courses[key]
         if event["lesson_id"] is not None:
             completed += 1
@@ -97,7 +102,7 @@ def student_report(cur, family_id, student_id, dates):
                 course["done"] += 1
         else:
             subject_scores[event["subject"]].append(event["percentage"])
-            title = course["quiz_title"] if course["quiz_id"] == event["quiz_id"] else None
+            title = course["quiz_titles"].get(event["quiz_id"])
             event["title"] = title or event["quiz_id"]
     scores = [score for group in subject_scores.values() for score in group]
     subjects = [dict(key=key, count=len(values), average=average(sum(values), len(values)))

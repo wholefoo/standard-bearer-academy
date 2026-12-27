@@ -115,7 +115,7 @@
             <div class="message" id="scoreMessage"></div>
             <div style="display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;">
                 <span id="reviewAction" hidden><button type="button" class="btn btn-primary" id="reviewMissed">Review missed questions</button></span>
-                <a href="/quiz/{{ grade }}/{{ subject }}" class="btn btn-primary">Try Again</a>
+                <a href="{{ request.path }}" class="btn btn-primary">Try Again</a>
                 <a href="/course/{{ grade }}/{{ subject }}" class="btn btn-outline" style="color: var(--primary); border-color: var(--primary);">Back to Course</a>
             </div>
         </div>

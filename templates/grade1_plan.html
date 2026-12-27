@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Grade 1 · 36-week teaching plan | Standard Bearer Academy{% endblock %}
+{% block meta_description %}<meta name="description" content="Plan Grade 1 across seven subjects with weekly prompts, Academy lessons, hands-on checks and quarterly reviews.">{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <div class="breadcrumb"><a href="/">Home</a> › <a href="/grade/grade1">Grade 1</a> › Teaching plan</div>
+        <h2>Grade 1 · 36-week teaching plan</h2>
+        <p>Four flexible terms for families and teachers</p>
+    </div>
+</div>
+<div class="container planner" id="overview">
+    <p><strong>Suggested sequence.</strong> Follow the links for available Academy lessons and quizzes. The weekly activities are ideas for you to teach.</p>
+    <nav aria-label="Jump to a term">
+        {% for title, task in terms %}<a href="#term-{{ loop.index }}">Weeks {{ loop.index0*9+1 }}–{{ loop.index*9 }}</a>{% endfor %}
+    </nav>
+    <h2>A week at home or in class</h2>
+    <p><strong>Monday to Friday</strong> · Read and write for 25 minutes, explore math for 20 and read the Bible together for 10. Split sessions into short turns. Model on Monday, practice together on Tuesday and Wednesday, try independently on Thursday and revisit on Friday.</p>
+    <p><strong>Monday and Wednesday</strong> · Science and history, 15 minutes each.
+    <strong>Tuesday and Thursday</strong> · Civics for 15 minutes and project work for 25. Use Friday for a 20-minute demonstration or catch-up.</p>
+    <p>Start with the readiness checks below. If a skill is new, show one example, practice with objects or pictures and retry with a fresh example. Let learners dictate or point. In groups, rotate materials and ask each child to explain a choice. Adapt U.S. examples to your community. Distinguish Scripture readings from observations and historical traditions from evidence.</p>
+    <p>Gather books, paper and counters. Adults handle tools and magnets. Substitute drawings or sample observations when materials are unavailable. Observe shadows without looking at the sun.</p>
+    <h2>Starting points and annual goals</h2>
+    <div class="plan-grid">
+        {% for key, label, start, goal, gap in subjects %}
+        <article>
+            <h3><a href="/course/grade1/{{ key }}">{{ label }}</a></h3>
+            <p><strong>Start</strong> · {{ start }}</p>
+            <p><strong>By year end</strong> · {{ goal }}</p>
+            <p><strong>Supply extra work</strong> · {{ gap }}.</p>
+        </article>
+        {% endfor %}
+    </div>
+    <h2>Checking progress</h2>
+    <p>At the end of each linked unit, use the lesson tasks and the practice quiz. Ask the learner to show how an answer works. Revisit missed skills before moving ahead. Quizzes sample the linked lessons only. Keep a dated paper portfolio. Each ninth week, repeat one earlier task per subject alongside the term project.</p>
+    <p><strong>Independent</strong> · Demonstrates and explains a new example without hints. <strong>With help</strong> · Succeeds after a cue. Repeat with fewer hints. <strong>Revisit</strong> · Needs a model. Return to the starting skill and try again next week.</p>
+    {% for title, task in terms %}
+    <section id="term-{{ loop.index }}">
+        <h2>Term {{ loop.index }} · {{ title }}</h2>
+        <div class="plan-grid">
+        {% for n, prompts, resources in weeks[loop.index0*9:loop.index*9] %}
+            <article id="week-{{ n }}">
+                <h3>Week {{ n }}{% if n % 9 == 0 %} · Cumulative review{% endif %}</h3>
+                {% for label, prompt in prompts %}
+                <p><strong>{{ label }}</strong> · {{ prompt }}.</p>
+                {% endfor %}
+                {% if resources %}
+                <h4>Academy resources</h4>
+                {% for url, name in resources %}<a href="{{ url }}">{{ name }}</a>{% endfor %}
+                {% endif %}
+                {% if n % 9 == 4 %}<p><strong>Midterm check</strong> · Show one reading skill and one math skill from this term with fresh examples. Choose one subject to demonstrate with a drawing.</p>{% endif %}
+                {% if n % 9 == 0 %}<p><strong>Portfolio check</strong> · {{ task }}</p>{% endif %}
+            </article>
+        {% endfor %}
+        </div>
+        <a href="#overview">Back to the plan</a>
+    </section>
+    {% endfor %}
+</div>
+{% endblock %}

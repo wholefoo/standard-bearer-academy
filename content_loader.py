@@ -1,5 +1,6 @@
 import json
 import os
+import re
 
 LESSONS_DIR = os.path.join(os.path.dirname(__file__), "lessons")
 
@@ -22,6 +23,20 @@ def load_lesson(grade, subject, lesson_id):
         return None
     with open(lesson_path, "r", encoding="utf-8") as f:
         return json.load(f)
+
+
+def unit_quizzes(course):
+    """Map declared quiz file stems to units. Never derive filenames from requests."""
+    quizzes = {}
+    for unit in course.get("units", []):
+        if "quiz_id" not in unit:
+            continue
+        key = unit["quiz_id"]
+        if (not isinstance(key, str) or not re.fullmatch(r"[a-z0-9_-]{1,100}", key)
+                or key == course.get("quiz_id") or key in quizzes):
+            raise ValueError(f"Invalid or repeated unit quiz {key!r}")
+        quizzes[key] = unit
+    return quizzes
 
 
 def load_quiz(grade, subject, quiz_id):

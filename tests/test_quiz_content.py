@@ -25,7 +25,7 @@ class QuizContentTest(unittest.TestCase):
             if len(parts) == 3:
                 grade, subject, _ = parts
                 course = load_course(grade, subject) or {}
-                if path.stem == course.get("quiz_id"):
+                if path.stem == course.get("quiz_id") or path.stem in content_loader.unit_quizzes(course):
                     continue
             unreferenced.append(str(path.relative_to(root.parent)))
 

@@ -2,13 +2,14 @@ from flask import Flask, g, session, render_template, request, jsonify, redirect
 import os
 import privacy as safeguards
 import retention
+import grade1_plan
 import secrets
 from accounts import accounts, token_hash, transaction
 import logging
 from datetime import datetime
 from uuid import UUID
 from content_loader import (
-    load_course, load_lesson, load_quiz,
+    load_course, load_lesson, load_quiz, unit_quizzes,
     get_all_lessons_for_course, get_lesson_navigation,
     get_available_courses
 )
@@ -128,12 +129,18 @@ def get_curriculum_stats(available_courses=None):
         lessons, course_data = get_all_lessons_for_course(course_info["grade"], course_info["subject"])
         lesson_count += len(lessons)
         if course_data and course_data.get("quiz_id"):
-            quiz_count += 1
+            quiz_count += 1 + len(unit_quizzes(course_data))
     return {
         "course_count": len(courses),
         "lesson_count": lesson_count,
         "quiz_count": quiz_count,
     }
+
+
+@app.get("/plan/grade1")
+def grade1_planner():
+    return render_template("grade1_plan.html", subjects=grade1_plan.SUBJECTS,
+                           terms=grade1_plan.TERMS, weeks=grade1_plan.build_plan())
 
 
 @app.route("/health")
@@ -265,7 +272,8 @@ def complete_lesson(grade, subject, lesson_id):
 
 
 @app.route("/quiz/<grade>/<subject>")
-def quiz(grade, subject):
+@app.route("/quiz/unit/<grade>/<subject>/<unit_quiz>")
+def quiz(grade, subject, unit_quiz=None):
     grade_info = GRADE_LEVELS.get(grade)
     if not grade_info or subject not in SUBJECTS:
         abort(404)
@@ -275,7 +283,9 @@ def quiz(grade, subject):
     if not course_data:
         return redirect(url_for("course", grade=grade, subject=subject))
 
-    quiz_id = course_data.get("quiz_id")
+    if unit_quiz and unit_quiz not in unit_quizzes(course_data):
+        abort(404)
+    quiz_id = unit_quiz or course_data.get("quiz_id")
     quiz_data = load_quiz(grade, subject, quiz_id) if quiz_id else None
     if not quiz_data:
         return redirect(url_for("course", grade=grade, subject=subject))
@@ -288,12 +298,17 @@ def quiz(grade, subject):
                 learner = selected_student(cur, token_hash(token))
         except (ConnectionError, psycopg2.Error):
             app.logger.warning("Student selection unavailable. Serving a practice quiz.")
+    assessment = course_data.get("assessment", {})
+    if unit_quiz:
+        review = {q["id"]: (q["lesson_id"], assessment[q["lesson_id"]]["task"])
+                  for q in quiz_data["questions"]}
+    else:
+        review = {qid: (name, item["task"]) for name, item in assessment.items()
+                  for qid in item["questions"]}
     response = make_response(render_template(
         "static_quiz.html" if g.get("static_export") else "quiz.html", questions=quiz_data["questions"], quiz_data=quiz_data,
         grade=grade, subject=subject, grade_info=grade_info, subject_info=subject_info,
-        review_lessons={qid: (lesson_id, item["task"])
-                        for lesson_id, item in course_data.get("assessment", {}).items()
-                        for qid in item["questions"]},
+        review_lessons=review,
         learner=learner, selection=learner["selection_key"] if learner else
         ("practice" if token else "guest")))
     response.headers["Cache-Control"] = "private, no-store"
@@ -321,8 +336,10 @@ def submit_quiz():
     if not course_data:
         return jsonify({"error": "Course not found"}), 404
 
-    quiz_id = course_data.get("quiz_id")
-    if not quiz_id or data.get("quiz_id", quiz_id) != quiz_id:
+    primary = course_data.get("quiz_id")
+    quiz_id = data.get("quiz_id", primary)
+    units = unit_quizzes(course_data)
+    if not primary or not isinstance(quiz_id, str) or (quiz_id != primary and quiz_id not in units):
         return jsonify({"error": "Quiz not found"}), 404
 
     quiz_data = load_quiz(grade, subject, quiz_id)
@@ -374,6 +391,7 @@ def submit_quiz():
             grade=grade,
             subject=subject,
             quiz_id=quiz_id,
+            unit=units[quiz_id]["id"] if quiz_id in units else None,
             score=score,
             total=total,
             percentage=percentage,
@@ -466,7 +484,7 @@ def sitemap_xml():
     today = g.get("release_date") or datetime.now().strftime("%Y-%m-%d")
     available_courses = get_available_courses()
 
-    pages = []
+    pages = [dict(loc=base_url + "/plan/grade1", priority="0.7", changefreq="monthly")]
     pages.append({"loc": f"{base_url}/", "priority": "1.0", "changefreq": "weekly"})
     pages.append({"loc": f"{base_url}/dashboard", "priority": "0.9", "changefreq": "weekly"})
     pages.append({"loc": f"{base_url}/about", "priority": "0.6", "changefreq": "monthly"})
@@ -487,6 +505,10 @@ def sitemap_xml():
                 pages.append({"loc": f"{base_url}/lesson/{c['grade']}/{c['subject']}/{lesson['id']}", "priority": "0.6", "changefreq": "monthly"})
             if course_data.get("quiz_id"):
                 pages.append({"loc": f"{base_url}/quiz/{c['grade']}/{c['subject']}", "priority": "0.5", "changefreq": "monthly"})
+
+                for qid in unit_quizzes(course_data):
+                    pages.append(dict(loc=f"{base_url}/quiz/unit/{c['grade']}/{c['subject']}/{qid}",
+                                      priority="0.5", changefreq="monthly"))
 
     xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
     xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -515,7 +537,7 @@ def llms_txt():
     content = f"""# Standard Bearer Academy
 
 ## About
-Standard Bearer Academy is a Christian homeschool resource offering {stats['course_count']} courses across {len(SUBJECTS)} subjects, all from a conservative, Judeo-Evangelical Christian, Creation-based (Young Earth/Biblical) worldview.
+Standard Bearer Academy is a comprehensive K-12 homeschool learning management system (LMS) offering {stats['course_count']} courses across {len(SUBJECTS)} subjects, all from a conservative, Judeo-Evangelical Christian, Creation-based (Young Earth/Biblical) worldview.
 
 ## Contact
 - Email: boundlessvolumes@gmail.com
@@ -539,7 +561,7 @@ PreK, Kindergarten, 1st Grade through 12th Grade ({len(GRADE_LEVELS)} levels tot
 ## Curriculum Stats
 - {stats['course_count']} courses
 - {stats['lesson_count']} lessons
-- {stats['quiz_count']} course quizzes
+- {stats['quiz_count']} practice quizzes
 - Free and open during beta
 
 ## Lesson Formats
@@ -615,6 +637,9 @@ Free to use during beta.
             content += f"  - Lesson: {lesson_info['title']} ({base_url}/lesson/{c['grade']}/{c['subject']}/{lesson_info['id']})\n"
         if course_data and course_data.get("quiz_id"):
             content += f"  - Quiz: {base_url}/quiz/{c['grade']}/{c['subject']}\n"
+
+            for qid in unit_quizzes(course_data):
+                content += f"  - Unit quiz: {base_url}/quiz/unit/{c['grade']}/{c['subject']}/{qid}\n"
 
     return Response(content, mimetype="text/plain")
 

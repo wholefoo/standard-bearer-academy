@@ -13,6 +13,10 @@ For curriculum changes, read CURRICULUM_REVIEW.md, update the inventory with
 coverage and correct choices. Preserve the source revision with historical
 reports. Answer indices describe the quiz version used for that attempt.
 
+When changing Grade 1 content, update the weekly mappings in `grade1_plan.py`.
+See SCOPE_SEQUENCE.md for the unit quiz format and the distinction between
+proposed activities and published resources.
+
 ## Setup
 
 Needs Git, Python 3.11 or newer, [uv](https://docs.astral.sh/uv/) and PostgreSQL.

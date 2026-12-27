@@ -29,7 +29,7 @@
         },
         {
             "id": 3,
-            "question": "Which passage does this course use to illustrate the three functions of government?",
+            "question": "Which Biblical verse is often cited as the basis for the separation of powers in the U.S. Constitution?",
             "options": [
                 "Genesis 1:1",
                 "John 3:16",
@@ -53,7 +53,7 @@
         },
         {
             "id": 5,
-            "question": "Which conviction motivated many Christian abolitionists?",
+            "question": "What was the primary driving force behind the abolitionist movement?",
             "options": [
                 "Economic self-interest of Northern industrialists",
                 "Christian conviction that slavery violated human dignity",
@@ -65,7 +65,7 @@
         },
         {
             "id": 6,
-            "question": "What possible meaning did Lincoln consider for the suffering of the Civil War in his Second Inaugural Address?",
+            "question": "In his Second Inaugural Address, how did Abraham Lincoln interpret the Civil War?",
             "options": [
                 "As a political dispute over states' rights",
                 "As an economic conflict over tariffs",
@@ -89,7 +89,7 @@
         },
         {
             "id": 8,
-            "question": "According to the critique in this course, what was a theological weakness of the Social Gospel movement?",
+            "question": "What was the main theological weakness of the Social Gospel movement?",
             "options": [
                 "It ignored the Old Testament",
                 "It rejected all government involvement in society",
@@ -101,7 +101,7 @@
         },
         {
             "id": 9,
-            "question": "In his 1983 speech, why did Reagan describe the Soviet Union as an evil empire?",
+            "question": "Why did President Reagan call the Soviet Union an 'evil empire'?",
             "options": [
                 "Because it was a military threat to the United States",
                 "Because it had a larger army",

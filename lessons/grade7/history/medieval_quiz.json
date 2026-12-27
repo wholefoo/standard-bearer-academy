@@ -40,7 +40,7 @@
         },
         {
             "id": 6,
-            "question": "Which centers of learning helped prepare the way for medieval European universities?",
+            "question": "What were the first European universities created from?",
             "options": ["Cathedral schools and monastic learning centers", "Roman government buildings", "Greek temples", "Private merchants' guilds"],
             "correct": 0,
             "explanation": "Schools connected to churches preserved traditions of study. In some cities, teachers and students formed associations that grew into universities."
@@ -54,7 +54,7 @@
         },
         {
             "id": 8,
-            "question": "Who developed a system of printing with movable metal type in fifteenth-century Europe?",
+            "question": "Who invented the printing press around 1440?",
             "options": ["Leonardo da Vinci", "Michelangelo", "Erasmus", "Johannes Gutenberg"],
             "correct": 3,
             "explanation": "Gutenberg combined reusable metal type with a press in fifteenth-century Europe. Movable type had already been used in Asia."

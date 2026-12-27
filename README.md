@@ -1,6 +1,10 @@
 # Standard Bearer Academy
 
-A collection of short Christian homeschool units built with Python/Flask, featuring **115 courses**, **675 lessons** and **115 practice quizzes** across **10 subjects**, all rooted in a conservative, Judeo-Evangelical Christian, Creation-based (Young Earth/Biblical) worldview.
+A comprehensive K-12 Homeschool Learning Management System (LMS) built with Python/Flask, featuring **115 courses**, **675 lessons** and **117 practice quizzes** across **10 subjects**, all rooted in a conservative, Judeo-Evangelical Christian, Creation-based (Young Earth/Biblical) worldview.
+
+The [Grade 1 scope and sequence](SCOPE_SEQUENCE.md) pairs a suggested
+36-week plan at `/plan/grade1` with 42 existing lessons. Grade 1 math pilots two unit quizzes
+alongside the original course quiz.
 
 For the static curriculum ZIP, see [Build and verify a static release](STATIC_RELEASE.md). The instructions below also cover the separate Flask application.
 
@@ -32,7 +36,7 @@ Public enrollment remains closed pending #148 and #149.
 ## Features
 
 - **115 courses** spanning PreK through 12th Grade across 10 subjects
-- **905 JSON files for courses, lessons and quizzes** with automatic course discovery
+- **907 JSON files for courses, lessons and quizzes** with automatic course discovery
 - **Interactive quizzes** with instant scoring, detailed explanations, and unlimited retakes
 - **Local Flask application only** — student profiles and PostgreSQL quiz histories
 - **Responsive design** that works on desktop, laptop, tablet, and mobile
@@ -45,8 +49,7 @@ Public enrollment remains closed pending #148 and #149.
 
 ## Curriculum
 
-The current units supplement instruction. Plan additional practice and assessment
-for a full year. See the [assessment review](ASSESSMENT_REVIEW.md), [inventory](CURRICULUM_INVENTORY.md) and
+See the [assessment review](ASSESSMENT_REVIEW.md), [inventory](CURRICULUM_INVENTORY.md) and
 [editorial guide](CURRICULUM_REVIEW.md). To refresh the report after a content
 change, run `uv run --locked python curriculum_audit.py --write` and review the diff.
 The source and report stay outside the release ZIP.

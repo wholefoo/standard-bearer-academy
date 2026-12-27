@@ -9,8 +9,44 @@ December 26, 2026. Original Replit numbers are preserved. Phase 1 starts at #126
 - **Partly**: the behavior or a related test exists, but something is missing.
 - **Not covered**: still to do.
 
-Of 93 items, 54 are covered, 15 are partly covered and 24 are not covered. Coverage was judged by reading the code and tests; the checks noted as
+Of 102 items, 63 are covered, 15 are partly covered and 24 are not covered. Coverage was judged by reading the code and tests; the checks noted as
 "confirmed" were also run.
+
+## Phase 3A — Sprint 3 · Scope and sequence
+
+See the [curriculum roadmap](SCOPE_SEQUENCE.md) and the Grade 1 teaching plan
+at `/plan/grade1`. Coverage here concerns planning and the math pilot. Additional
+lesson writing, classroom trials and academic approval (#164) remain open.
+
+### #173 Establish a 36-week calendar (Covered)
+- Four nine-week terms with room to repeat skills and adapt dates.
+
+### #174 Sequence all seven Grade 1 subjects (Covered)
+- Map the 42 lessons and nine quizzes to weeks. Validate coverage and
+  distinguish linked resources from activities supplied by adults.
+
+### #175 Define prerequisites and annual objectives (Covered)
+- State an entry skill and observable end-of-year demonstration per subject.
+
+### #176 Identify missing units and topics (Covered)
+- Record gaps, the first teaching materials needed and priorities by subject.
+
+### #177 Set daily and weekly expectations (Covered)
+- Publish suggested session lengths, subject frequency and a practice routine.
+
+### #178 Plan assessments and cumulative review (Covered)
+- Combine linked tasks, short quizzes, four midterm checks, quarterly projects
+  and repeated demonstrations. Keep static work samples offline.
+
+### #179 Guide parents and teachers (Covered)
+- Include preparation, group adaptations, alternatives and a three-level rubric.
+
+### #180 Support multiple units and quizzes per course (Covered)
+- Pilot two Grade 1 math units with separate checks, feedback and score IDs.
+  Retain the course quiz. Test Flask, database retries and the static ZIP.
+
+### #181 Plan expansion from Pre-K through Grade 12 (Covered)
+- Define grade progression, development order and evidence for advancing.
 
 ## Phase 3A — Sprint 2 · Academic review and assessment alignment
 

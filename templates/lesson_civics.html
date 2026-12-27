@@ -97,7 +97,10 @@
 
                     <a href="/course/{{ grade }}/{{ subject }}" class="btn btn-sm" style="color: var(--text-light);">Back to Course</a>
 
-                    {% if next_lesson %}
+                    {% for unit in course_data.units if unit.quiz_id and unit.lessons[-1] == lesson.id %}
+            <a href="/quiz/unit/{{ grade }}/{{ subject }}/{{ unit.quiz_id }}" class="btn btn-success">{{ unit.title }} unit quiz</a>
+            {% endfor %}
+            {% if next_lesson %}
                     <a href="/lesson/{{ grade }}/{{ subject }}/{{ next_lesson.id }}" class="btn btn-primary">Next Lesson &rarr;</a>
                     {% else %}
                     <a href="/quiz/{{ grade }}/{{ subject }}" class="btn btn-success">Take the Quiz &rarr;</a>

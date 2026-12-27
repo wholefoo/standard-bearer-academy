@@ -1,0 +1,59 @@
+{
+    "id": "stories",
+    "title": "Subtraction and story problems Quiz",
+    "description": "Use counters or draw a picture. Explain one answer aloud.",
+    "questions": [
+        {
+            "id": 1,
+            "lesson_id": "subtraction_basics",
+            "question": "A branch holds 8 birds. Two fly away. How many stay on the branch?",
+            "options": [
+                "2",
+                "5",
+                "6",
+                "10"
+            ],
+            "correct": 2,
+            "explanation": "Count back two steps from eight, seven and six. Six birds stay."
+        },
+        {
+            "id": 2,
+            "lesson_id": "subtraction_practice",
+            "question": "Which addition fact checks 13 minus 5 equals 8?",
+            "options": [
+                "8 + 5 = 13",
+                "13 + 5 = 18",
+                "8 + 8 = 16",
+                "5 + 5 = 10"
+            ],
+            "correct": 0,
+            "explanation": "Put the five you took away back with the eight left. You have the original thirteen again."
+        },
+        {
+            "id": 3,
+            "lesson_id": "word_problems",
+            "question": "Ben has 6 stamps and gets 4 more. Which number sentence tells his story?",
+            "options": [
+                "6 − 4 = 2",
+                "10 − 4 = 6",
+                "4 + 4 = 8",
+                "6 + 4 = 10"
+            ],
+            "correct": 3,
+            "explanation": "Getting four more joins four stamps to the first six. Ben now has ten stamps."
+        },
+        {
+            "id": 4,
+            "lesson_id": "word_problems",
+            "question": "You pack 12 rolls and share 3 with friends. How many rolls do you keep?",
+            "options": [
+                "3",
+                "9",
+                "10",
+                "15"
+            ],
+            "correct": 1,
+            "explanation": "Take three away from twelve. Count back eleven, ten, nine. You keep nine rolls."
+        }
+    ]
+}

@@ -17,11 +17,11 @@
         },
         {
             "id": 2,
-            "question": "Why did people call Abraham Lincoln 'Honest Abe'?",
+            "question": "Why was Abraham Lincoln called 'Honest Abe'?",
             "options": [
                 "He was very tall",
                 "He lived in a big house",
-                "People knew they could trust him",
+                "He always told the truth",
                 "He was a soldier"
             ],
             "correct": 2,
@@ -29,31 +29,31 @@
         },
         {
             "id": 3,
-            "question": "Which statement about Betsy Ross is a family story that historians cannot prove?",
+            "question": "What did Betsy Ross sew?",
             "options": [
-                "She lived in Philadelphia",
-                "She worked with fabric",
-                "She made flags",
-                "She sewed the very first American flag"
+                "A quilt",
+                "A dress",
+                "A blanket",
+                "The first American flag"
             ],
             "correct": 3,
-            "explanation": "We have evidence that Ross made flags. Her family passed down the first-flag story, but we cannot be certain who made that flag."
+            "explanation": "Betsy Ross made flags. Her family said she sewed the first American flag, but we do not know for sure."
         },
         {
             "id": 4,
-            "question": "Which clue in the night sky can help a traveler find north in the United States?",
+            "question": "How did Harriet Tubman find her way at night?",
             "options": [
-                "The brightest planet",
-                "The shape of the Moon",
-                "The North Star",
-                "The first star seen at sunset"
+                "She used a map",
+                "She used a flashlight",
+                "She followed the North Star",
+                "She followed a road"
             ],
             "correct": 2,
-            "explanation": "The North Star appears close to the north direction. A bright planet can appear in different places."
+            "explanation": "The North Star helps travelers find north. It was one clue people could use on a dark night."
         },
         {
             "id": 5,
-            "question": "Why did the Pilgrims want to start a new community in America?",
+            "question": "Why did the Pilgrims come to America?",
             "options": [
                 "To find gold",
                 "To worship God freely",

@@ -17,7 +17,7 @@
         },
         {
             "id": 2,
-            "question": "Which federal action does this lesson identify as a concern behind the Establishment Clause?",
+            "question": "What does the First Amendment's Establishment Clause originally prohibit?",
             "options": [
                 "Any mention of God in public life",
                 "Prayer in any government building",
@@ -41,7 +41,7 @@
         },
         {
             "id": 4,
-            "question": "Which verse describes the Lord as judge, lawgiver and king?",
+            "question": "Which Bible verse is often cited as the inspiration for the separation of powers in the U.S. Constitution?",
             "options": [
                 "Genesis 1:1",
                 "Isaiah 33:22",
@@ -53,7 +53,7 @@
         },
         {
             "id": 5,
-            "question": "Where does the Tenth Amendment reserve powers neither delegated to the United States nor prohibited to the states?",
+            "question": "The Tenth Amendment reserves powers not delegated to the federal government to:",
             "options": [
                 "The President",
                 "The Supreme Court",
@@ -89,7 +89,7 @@
         },
         {
             "id": 8,
-            "question": "What combination of powers concerns critics of the administrative state?",
+            "question": "What is the 'administrative state' and why is it considered a constitutional problem?",
             "options": [
                 "The network of federal agencies that combine legislative, executive, and judicial powers in unelected bodies",
                 "The state governments that administer local laws — it's not a problem",

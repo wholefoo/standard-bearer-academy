@@ -92,16 +92,23 @@ class StaticBrowserTest(unittest.TestCase):
                      "/lesson/grade1/math/counting_review"]:
             driver.get(origin + path)
             self.assertIn("Standard Bearer Academy", driver.title)
-        for grade, subject, score in [("grade1", "math", 1), ("grade1", "math", 3),
-                                      ("grade10", "bible", None)]:
+        driver.get(origin + "/grade/grade1")
+        driver.find_element("css selector", 'a[href="/plan/grade1"]').click()
+        self.assertEqual(len(driver.find_elements("css selector", '[id^="week-"]')), 36)
+        self.assertTrue(driver.execute_script("return document.documentElement.scrollWidth <= innerWidth"))
+        for grade, subject, score, check in [("grade1", "math", 1, ""), ("grade1", "math", 3, ""),
+                                            ("grade10", "bible", None, ""),
+                                            ("grade1", "math", 2, "joining"),
+                                            ("grade1", "math", 4, "stories")]:
             course = content_loader.load_course(grade, subject)
-            quiz = content_loader.load_quiz(grade, subject, course["quiz_id"])
+            quiz = content_loader.load_quiz(grade, subject, check or course["quiz_id"])
             questions = quiz["questions"]
             total = len(questions)
             score = total if score is None else score
             answers = {str(q["id"]): (q["correct"] + int(i >= score)) % len(q["options"])
                        for i, q in enumerate(questions)}
-            driver.get(f"{origin}/quiz/{grade}/{subject}")
+            driver.get(f"{origin}/quiz/unit/{grade}/{subject}/{check}" if check
+                       else f"{origin}/quiz/{grade}/{subject}")
             self.assertFalse(driver.find_element("css selector", ".review-lesson").is_displayed())
             if score == 3:
                 driver.find_element("id", "shuffleChoices").click()
@@ -121,7 +128,7 @@ class StaticBrowserTest(unittest.TestCase):
                 card = driver.find_element("css selector", f'[data-question-id="{question["id"]}"]')
                 link = card.find_element("css selector", ".review-lesson a")
                 self.assertTrue(link.is_displayed())
-                lesson = next(name for name, check in course["assessment"].items()
+                lesson = question["lesson_id"] if check else next(name for name, check in course["assessment"].items()
                               if question["id"] in check["questions"])
                 self.assertEqual(link.get_attribute("href"), f"{origin}/lesson/{grade}/{subject}/{lesson}")
                 self.assertEqual(link.get_attribute("target"), "_blank")

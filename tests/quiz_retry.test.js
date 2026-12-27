@@ -441,7 +441,7 @@ for (const [scenario, failure] of Object.entries({
         assert.deepEqual(focused, [savedSummary]);
 
         // Try Again loads the same template in a fresh document.
-        assert.match(html, /href="\/quiz\/{{ grade }}\/{{ subject }}"[^>]*>Try Again/);
+        assert.match(html, /href="{{ request\.path }}"[^>]*>Try Again/);
         button.disabled = false;
         vm.runInNewContext(script, {...page});
         await button.click();

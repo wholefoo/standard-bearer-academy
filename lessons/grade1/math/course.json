@@ -6,15 +6,23 @@
     "units": [
         {
             "id": "addition_subtraction",
-            "title": "Addition and Subtraction",
+            "title": "Counting and addition",
             "lessons": [
                 "counting_review",
                 "addition_basics",
-                "addition_practice",
+                "addition_practice"
+            ],
+            "quiz_id": "joining"
+        },
+        {
+            "id": "take_away",
+            "title": "Subtraction and story problems",
+            "lessons": [
                 "subtraction_basics",
                 "subtraction_practice",
                 "word_problems"
-            ]
+            ],
+            "quiz_id": "stories"
         }
     ],
     "quiz_id": "math_quiz",

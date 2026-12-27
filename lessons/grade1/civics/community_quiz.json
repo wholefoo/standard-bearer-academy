@@ -29,7 +29,7 @@
         },
         {
             "id": 3,
-            "question": "Who leads the executive branch of the United States?",
+            "question": "Who is the leader of our country?",
             "options": [
                 "The mayor",
                 "The president",
@@ -65,15 +65,15 @@
         },
         {
             "id": 6,
-            "question": "Which example shows freedom of worship in the United States?",
+            "question": "Where do our freedoms come from?",
             "options": [
-                "A town chooses a church for every family",
-                "A school chooses everyone's prayers",
-                "A family chooses where to worship",
-                "A mayor chooses each family's beliefs"
+                "From school",
+                "From the store",
+                "From God",
+                "From TV"
             ],
             "correct": 2,
-            "explanation": "Freedom of worship lets families make religious choices for themselves. A government official does not make that choice for everyone."
+            "explanation": "The Declaration of Independence says our Creator gives us rights. In this lesson we learn that God gives each person worth."
         },
         {
             "id": 7,
@@ -89,7 +89,7 @@
         },
         {
             "id": 8,
-            "question": "Who helps lead many American cities and towns?",
+            "question": "Who is the leader of a city or town?",
             "options": [
                 "The president",
                 "The mayor",

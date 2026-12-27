@@ -83,6 +83,9 @@
                     <span class="btn btn-sm btn-outline" style="color: var(--primary); border-color: var(--primary); flex-shrink: 0;">{% if lesson.id in completed %}✓ Completed{% else %}View Lesson{% endif %}</span>
                 </a>
             </li>
+            {% for unit in course_data.units if unit.quiz_id and unit.lessons[-1] == lesson.id %}
+            <li><a class="btn btn-primary btn-sm" href="/quiz/unit/{{ grade }}/{{ subject }}/{{ unit.quiz_id }}">{{ unit.title }} unit quiz</a></li>
+            {% endfor %}
             {% endfor %}
         </ul>
 

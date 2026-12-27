@@ -1391,3 +1391,22 @@ header nav { flex-wrap: wrap; justify-content: center; }
     .report-totals, .activity-history li, .course-measure, .report-roster article { break-inside: avoid; }
     .activity-history li { padding-block: .5rem; }
 }
+
+/* Grade 1 teaching plan */
+.planner { line-height: 1.55; padding-bottom: 3rem; overflow-wrap: anywhere; }
+.planner h2, .planner nav { margin: 1.6rem 0 .8rem; }
+.planner p { margin: .45rem 0; }
+.planner a { color: var(--primary); text-decoration: underline; text-underline-offset: .18em; }
+.planner nav { display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; }
+.planner section, .planner article, #overview { scroll-margin-top: 7rem; }
+.plan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.plan-grid article { border: 1px solid #ccd5de; border-top: 4px solid var(--primary); padding: 1rem; border-radius: .45rem; }
+.plan-grid h4 { margin-top: 1rem; }
+.plan-grid a { display: block; padding: .25rem 0; }
+@media print {
+    .planner nav, .planner section > a { display: none; }
+    .planner section { break-before: page; }
+    .plan-grid { display: block; }
+    .plan-grid article { break-inside: avoid; margin: .6rem 0; padding: .5rem; }
+    .planner { font-size: 10pt; line-height: 1.2; }
+}

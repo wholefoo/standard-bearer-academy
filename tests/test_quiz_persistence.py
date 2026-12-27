@@ -608,6 +608,21 @@ class QuizPersistenceTest(IsolatedPostgresTest):
         for key, value in dict(**course, **expected, answers=answers, student_id=10).items():
             self.assertEqual(history[0][key], value, key)
 
+    def test_unit_scores_are_distinct_even_with_same_attempt_key(self):
+        client = self.learner()
+        attempt = str(uuid4())
+        for quiz_id in ("joining", "stories"):
+            questions = load_quiz("grade1", "math", quiz_id)["questions"]
+            payload = dict(grade="grade1", subject="math", quiz_id=quiz_id, selection=self.selection,
+                           answers={str(q["id"]): q["correct"] for q in questions}, attempt_id=attempt)
+            for _ in range(2):
+                result = client.post("/api/quiz/submit", json=payload).get_json()
+                self.assertTrue(result["saved"])
+                self.assertEqual(result["percentage"], 100)
+        rows = db.get_quiz_history(10, grade="grade1", subject="math")
+        self.assertCountEqual([r["quiz_id"] for r in rows if r["quiz_id"] in ("joining", "stories")],
+                              ["joining", "stories"])
+
     def test_submission_rolled_back(self):
         before = db.get_quiz_history(10)
         conn = db.get_db()

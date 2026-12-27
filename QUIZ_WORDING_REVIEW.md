@@ -1,5 +1,7 @@
 # Quiz wording for owner review
 
+**Restoration update** · The original 23 prompts and the Honest Abe answer have been restored locally. The tables below document earlier revisions. See the [84 Sprint 2 comparisons](SPRINT_2_QUIZ_REVIEW.md) for current decisions.
+
 The 23 prompts below changed between `cb19818` and Sprint 1 (`2451d2b`). The last column shows the Sprint 2 baseline on GitHub (`a58da9f`) wherever it differs from Sprint 1. Question numbers come from the quiz files. “Same” means the Sprint 1 wording remained in Sprint 2.
 
 ## Questions

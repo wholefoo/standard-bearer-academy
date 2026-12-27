@@ -6,7 +6,7 @@ A comprehensive K-12 Homeschool Resource Platform built with Python/Flask. The p
 ## Architecture
 - **Backend**: Python 3.11 + Flask
 - **Database**: PostgreSQL (stores student progress, quiz scores)
-- **Content**: 905 JSON files in `lessons/` directory (file-based curriculum)
+- **Content**: 907 JSON files in `lessons/` directory (file-based curriculum)
 - **Frontend**: Jinja2 templates with vanilla CSS/JS
 - **Server**: Flask dev server on port 5000
 

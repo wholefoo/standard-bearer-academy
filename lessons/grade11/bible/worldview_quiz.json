@@ -53,7 +53,7 @@
         },
         {
             "id": 5,
-            "question": "Why is the command “Everyone has a moral duty to reject all absolute moral duties” self-contradictory?",
+            "question": "Why is the statement 'There are no absolute moral truths' self-refuting?",
             "options": [
                 "Because it is itself presented as an absolute moral truth",
                 "Because morality is always culturally determined",
@@ -65,7 +65,7 @@
         },
         {
             "id": 6,
-            "question": "Which view of truth does the lesson criticize in its discussion of postmodernism?",
+            "question": "What is postmodernism's central claim about truth?",
             "options": [
                 "That truth can only be discovered through science",
                 "That truth is found in ancient traditions",

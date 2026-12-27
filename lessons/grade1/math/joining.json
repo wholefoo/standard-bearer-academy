@@ -1,0 +1,59 @@
+{
+    "id": "joining",
+    "title": "Counting and addition Quiz",
+    "description": "Use counters or draw a picture. Explain one answer aloud.",
+    "questions": [
+        {
+            "id": 1,
+            "lesson_id": "counting_review",
+            "question": "You count 16 shells. You spread them farther apart without adding any. How many shells are there?",
+            "options": [
+                "14",
+                "16",
+                "17",
+                "18"
+            ],
+            "correct": 1,
+            "explanation": "Each shell is still there. Count each one once and you still get 16."
+        },
+        {
+            "id": 2,
+            "lesson_id": "addition_basics",
+            "question": "Five blue tiles touch two yellow tiles. How many tiles are in the group?",
+            "options": [
+                "3",
+                "5",
+                "6",
+                "7"
+            ],
+            "correct": 3,
+            "explanation": "Start at five and count on two steps, six and seven. That makes seven tiles."
+        },
+        {
+            "id": 3,
+            "lesson_id": "addition_practice",
+            "question": "You have 8 counters. How many more fill a frame with 10 spaces?",
+            "options": [
+                "2",
+                "3",
+                "8",
+                "10"
+            ],
+            "correct": 0,
+            "explanation": "Fill the ninth and tenth spaces. Two counters bring eight up to ten."
+        },
+        {
+            "id": 4,
+            "lesson_id": "addition_practice",
+            "question": "To add 9 and 5, move one of the five to the nine. Which sum shows the new groups?",
+            "options": [
+                "10 + 5",
+                "9 + 4",
+                "10 + 4",
+                "8 + 5"
+            ],
+            "correct": 2,
+            "explanation": "Nine gains one and becomes ten. Five gives up one and becomes four. The total is still fourteen."
+        }
+    ]
+}
